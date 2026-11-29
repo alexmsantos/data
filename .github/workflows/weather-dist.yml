@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '10,40 * * * *'
 
+  workflow_run:
+    workflows: ['Fetch News Digest PT']
+    types: [completed]
+    branches: [main]
 permissions:
   contents: write
 
@@ -14,18 +18,37 @@ concurrency:
 
 jobs:
   fetch:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'repository_dispatch' &&
+      github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
+      - name: Check forecast publication age
+        id: freshness
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          published_at=$(gh api --method GET "repos/$GITHUB_REPOSITORY/commits" \
+            -f sha=main -f path=weather-dist.json -F per_page=1 \
+            --jq '.[0].commit.committer.date // empty')
+          if [[ -z "$published_at" ]] || (( $(date +%s) - $(date -d "$published_at" +%s) >= 1800 )); then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v5
+        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         with:
           ref: main
           fetch-depth: 1
       - name: Collect forecast
+        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         env:
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
         run: timeout 42s python3 .github/collect-weather-dist.py collect "$RUNNER_TEMP/weather-dist-updates.json"
       - name: Publish weather-dist.json
+        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         shell: bash
         run: |
           set -euo pipefail
