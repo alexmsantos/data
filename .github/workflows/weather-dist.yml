@@ -1,0 +1,50 @@
+name: Fetch weather for Última Hora
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 0,3,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-weather-dist
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Collect forecast
+        env:
+          OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
+        run: timeout 42s python3 .github/collect-weather-dist.py collect "$RUNNER_TEMP/weather-dist-updates.json"
+      - name: Publish weather-dist.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp .github/collect-weather-dist.py "$RUNNER_TEMP/collect-weather-dist.py"
+          for attempt in 1 2 3; do
+            if timeout 10s git fetch --no-tags --depth=1 origin refs/heads/main; then
+              git reset --hard FETCH_HEAD
+              python3 "$RUNNER_TEMP/collect-weather-dist.py" merge weather-dist.json "$RUNNER_TEMP/weather-dist-updates.json" weather-dist.json
+              git add -- weather-dist.json
+              if git diff --cached --quiet; then
+                exit 0
+              fi
+              git commit -m "Update Última Hora weather forecast"
+              if timeout 10s git push origin HEAD:refs/heads/main; then
+                exit 0
+              fi
+            fi
+            echo "::warning::Weather publication attempt $attempt failed."
+          done
+          exit 1
