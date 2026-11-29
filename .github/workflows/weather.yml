@@ -25,8 +25,23 @@ jobs:
       shell: bash
       run: |
         set -euo pipefail
-        curl --fail --silent --show-error --location --connect-timeout 8 --max-time 15 "https://api.open-meteo.com/v1/forecast?latitude=38.74&longitude=-9.28&daily=weathercode,temperature_2m_max,temperature_2m_min&current_weather=true&forecast_days=1&timezone=Europe%2FLondon" |
-          jq -cs 'if length == 1 and (.[0] | type == "object" and (.current_weather | type == "object") and (.daily | type == "object")) then .[0] else error("Invalid feed: weather.json") end' > "$RUNNER_TEMP/weather.json"
+        url="https://api.open-meteo.com/v1/forecast?latitude=38.74&longitude=-9.28&daily=weathercode,temperature_2m_max,temperature_2m_min&current_weather=true&forecast_days=1&timezone=Europe%2FLondon"
+        raw="$RUNNER_TEMP/weather-download.json"
+        for attempt in 1 2; do
+          if curl --fail --silent --show-error --location --connect-timeout 10 --max-time 15 --output "$raw" "$url"; then
+            if jq -cs 'if length == 1 and (.[0] | type == "object" and (.current_weather | type == "object") and (.daily | type == "object")) then .[0] else error("Invalid feed: weather.json") end' "$raw" > "$RUNNER_TEMP/weather.json"; then
+              exit 0
+            fi
+            echo "::warning::Invalid weather response (attempt $attempt)."
+          else
+            echo "::warning::Weather download failed (attempt $attempt)."
+          fi
+          if [ "$attempt" -lt 2 ]; then
+            sleep 1
+          fi
+        done
+        echo "::error::Unable to retrieve valid weather data after two attempts; existing weather.json preserved."
+        exit 1
     - name: Commit and push changes
       shell: bash
       run: |
