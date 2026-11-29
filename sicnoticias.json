@@ -43,8 +43,25 @@
          "published": 1795950083000,
          "created": 1795950083000,
          "category": "Medicamentos",
-         "enclosures": [],
-         "media": {}
+         "enclosures": [
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-11-29-balanca-obesidade.jpg-2a6e48c3/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "length": "0"
+            },
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-11-29-balanca-obesidade.jpg-2a6e48c3/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         ],
+         "media": {
+            "thumbnail": {
+               "url": "https://images.impresa.pt/sicnot/2026-11-29-balanca-obesidade.jpg-2a6e48c3/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         }
       },
       {
          "id": "6b65f9e7-07b1-405b-9816-6cd97d2870a5",
