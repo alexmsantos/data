@@ -3,7 +3,7 @@ name: Fetch weather for Última Hora
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '10,40 * * * *'
 
 permissions:
   contents: write
