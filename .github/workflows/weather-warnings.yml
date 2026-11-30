@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '20 * * * *'
 
+  workflow_run:
+    workflows: ['Fetch News Digest PT']
+    types: [completed]
+    branches: [main]
+
 permissions:
   contents: write
 
@@ -14,16 +19,39 @@ concurrency:
 
 jobs:
   fetch:
+    # Sample the digest runs to keep the fallback checks lightweight.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'repository_dispatch' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      (endsWith(format('{0}', github.event.workflow_run.run_number), '0') ||
+      endsWith(format('{0}', github.event.workflow_run.run_number), '3') ||
+      endsWith(format('{0}', github.event.workflow_run.run_number), '6')))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
+      - name: Check whether an hourly refresh is due
+        id: freshness
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          published_at=$(timeout 8s gh api --method GET "repos/$GITHUB_REPOSITORY/commits" \
+            -f sha=main -f path=weather-warnings.json -F per_page=1 \
+            --jq '.[0].commit.committer.date // empty')
+          if [[ -z "$published_at" ]] || (( $(date +%s) - $(date -d "$published_at" +%s) >= 3600 )); then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v5
+        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         with:
           ref: main
           fetch-depth: 1
       - name: Collect warnings
+        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         run: timeout 12s python3 .github/collect-weather-warnings.py "$RUNNER_TEMP/weather-warnings.json"
       - name: Publish weather-warnings.json
+        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         shell: bash
         run: |
           set -euo pipefail
