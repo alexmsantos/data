@@ -1,10 +1,31 @@
 {
-   "title": "Notícias ao Minuto - País",
+   "title": "Notícias ao Minuto - Desporto",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/desporto/3092702/sporting-de-braga-arranca-empate-em-rio-maior-com-golo-nos-descontos#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Sporting de Braga 'arranca' empate em Rio Maior com golo nos descontos",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/desporto/3092702/sporting-de-braga-arranca-empate-em-rio-maior-com-golo-nos-descontos#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796077465000,
+         "created": 1796077465000,
+         "category": "Desporto",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0df749855ed.webp?crop_params=eyJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjk2MCwiY3JvcEhlaWdodCI6MTcwNywiY3JvcFgiOjc2NywiY3JvcFkiOjB9fQ==",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/pais/3092691/eurodreams-sem-sonhadores-por-ca-ha-terceiros-premios-de-quanto#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "EuroDreams sem sonhadores. Por cá, há terceiros prémios. De quanto?",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0c2e7e4ddb5.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3092016/portugal-bate-argentina-no-ultimo-jogo-do-torneio-de-espanha#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Portugal bate Argentina no último jogo do Torneio de Espanha",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3092016/portugal-bate-argentina-no-ultimo-jogo-do-torneio-de-espanha#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1795959346000,
-         "created": 1795959346000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0c2a4949e62.webp",
                "type": "image/jpeg",
                "length": "0"
             }
