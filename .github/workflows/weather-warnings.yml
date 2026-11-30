@@ -1,0 +1,51 @@
+name: Fetch IPMA weather warnings
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-weather-warnings
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Collect warnings
+        run: timeout 12s python3 .github/collect-weather-warnings.py "$RUNNER_TEMP/weather-warnings.json"
+      - name: Publish weather-warnings.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            if timeout 10s git fetch --no-tags --depth=1 origin refs/heads/main; then
+              git reset --hard FETCH_HEAD
+              if [ -f weather-warnings.json ] &&
+                jq -e -s '.[0].collectedAt >= .[1].collectedAt' weather-warnings.json "$RUNNER_TEMP/weather-warnings.json" >/dev/null; then
+                exit 0
+              fi
+              cp "$RUNNER_TEMP/weather-warnings.json" weather-warnings.json
+              git add -- weather-warnings.json
+              if git diff --cached --quiet; then
+                exit 0
+              fi
+              git commit -m "Update IPMA weather warnings"
+              if timeout 10s git push origin HEAD:refs/heads/main; then
+                exit 0
+              fi
+            fi
+            echo "::warning::Weather warnings publication attempt $attempt failed."
+          done
+          exit 1
