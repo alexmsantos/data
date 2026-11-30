@@ -1,10 +1,31 @@
 {
-   "title": "Notícias ao Minuto - Economia",
+   "title": "Notícias ao Minuto - País",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/pais/3092634/oposicao-chumba-orcamento-de-106-milhoes-em-castelo-branco#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Oposição chumba orçamento de 106 milhões em Castelo Branco",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/pais/3092634/oposicao-chumba-orcamento-de-106-milhoes-em-castelo-branco#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796064390000,
+         "created": 1796064390000,
+         "category": "País",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6ad28b3f260bf.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoxMDIwLCJjcm9wSGVpZ2h0Ijo1NzQsImNyb3BYIjowLCJjcm9wWSI6NTJ9LCJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjM4MywiY3JvcEhlaWdodCI6NjgwLCJjcm9wWCI6MTA5LCJjcm9wWSI6MH19",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/economia/3092632/euro-volta-a-cair-e-desce-para-o-patamar-dos-1-08-dolares#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Euro volta a cair e desce para o patamar dos 1,08 dólares",
@@ -19,7 +40,7 @@
          "content": "",
          "enclosures": [
             {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_54c8b5f08db44.webp",
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_54c8b5f08db44.webp?crop_params=eyJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjEyOTIsImNyb3BIZWlnaHQiOjIyOTYsImNyb3BYIjoxMDE0LCJjcm9wWSI6MH19",
                "type": "image/jpeg",
                "length": "0"
             }
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0bcc5944e78.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjo5NzAsImNyb3BIZWlnaHQiOjU0NiwiY3JvcFgiOjAsImNyb3BZIjo2NjB9LCJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjM2MywiY3JvcEhlaWdodCI6NjQ2LCJjcm9wWCI6NjA3LCJjcm9wWSI6NTU5fX0=",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3091244/o-rumor-da-semana-saida-de-pavlidis-do-benfica-esta-para-breve#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "O rumor da semana: Saída de Pavlidis do Benfica está para breve?",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3091244/o-rumor-da-semana-saida-de-pavlidis-do-benfica-esta-para-breve#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1795937441000,
-         "created": 1795937441000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0973c63ca58.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNTYxLCJjcm9wSGVpZ2h0IjoxNDQxLCJjcm9wWCI6LTEsImNyb3BZIjoxMDE4fSwic3RhbXAiOnsiY2F0ZWdvcnkiOiJkZXNwb3J0byIsImxhYmVsIjoicnVtb3JfZGFfc2VtYW5hIiwiY29sb3IiOiJicmFuY28iLCJwb3NpdGlvbiI6ImJvdHRvbS1yaWdodCJ9fQ==",
                "type": "image/jpeg",
                "length": "0"
             }
