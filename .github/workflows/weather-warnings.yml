@@ -26,7 +26,7 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       (endsWith(format('{0}', github.event.workflow_run.run_number), '0') ||
       endsWith(format('{0}', github.event.workflow_run.run_number), '3') ||
-      endsWith(format('{0}', github.event.workflow_run.run_number), '6')))
+      endsWith(format('{0}', github.event.workflow_run.run_number), '7')))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
