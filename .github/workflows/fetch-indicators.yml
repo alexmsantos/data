@@ -1,0 +1,40 @@
+name: Fetch Indicators
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_indicators.py
+      - .github/workflows/fetch-indicators.yml
+permissions:
+  contents: write
+concurrency:
+  group: fetch-indicators-main
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/fetch_indicators.py
+            digest/indicators.json
+          sparse-checkout-cone-mode: false
+      - name: Fetch official data
+        run: python3 scripts/fetch_indicators.py
+      - name: Publish only changed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add digest/indicators.json
+          if git diff --cached --quiet; then
+            echo "No new data"
+            exit 0
+          fi
+          git commit -m "Update Eurostat indicators"
+          git pull --rebase origin main
+          git push origin HEAD:main
