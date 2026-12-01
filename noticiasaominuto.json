@@ -1,10 +1,31 @@
 {
-   "title": "Notícias ao Minuto - Mundo",
+   "title": "Notícias ao Minuto - País",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/pais/3092901/dadores-de-sangue-acusam-estado-de-falhas-no-sistema-de-colheitas#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Dadores de sangue acusam Estado de falhas no sistema de colheitas",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/pais/3092901/dadores-de-sangue-acusam-estado-de-falhas-no-sistema-de-colheitas#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796136357000,
+         "created": 1796136357000,
+         "category": "País",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_565427de9aabc.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/mundo/3092903/eisenkot-e-benet-anunciam-coligacao-para-formar-governo-em-israel#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Eisenkot e Bénet anunciam coligação para formar governo em Israel",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0d2b2b30d42.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNTA5LCJjcm9wSGVpZ2h0IjoxNDExLCJjcm9wWCI6MzgsImNyb3BZIjo3OH0sInBvcnRyYWl0Ijp7ImNyb3BXaWR0aCI6OTYzLCJjcm9wSGVpZ2h0IjoxNzEyLCJjcm9wWCI6MzQ2LCJjcm9wWSI6NTd9fQ==",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3092244/doutor-coragem-e-a-arte-de-bem-capar-um-leao#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Doutor Coragem e a arte de bem capar um leão",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3092244/doutor-coragem-e-a-arte-de-bem-capar-um-leao#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796025081000,
-         "created": 1796025081000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0d234a93edc.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyMDQ4LCJjcm9wSGVpZ2h0IjoxMTUyLCJjcm9wWCI6Mjk3LCJjcm9wWSI6NjQ4fSwic3RhbXAiOnsiY2F0ZWdvcnkiOiJtaXNjIiwibGFiZWwiOiJhcnRpZ29fZGVfb3BpbmlhbyIsImNvbG9yIjoiYnJhbmNvIiwicG9zaXRpb24iOiJib3R0b20tbGVmdCJ9fQ==",
                "type": "image/jpeg",
                "length": "0"
             }
