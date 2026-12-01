@@ -1,10 +1,31 @@
 {
-   "title": "Notícias ao Minuto - Fama",
+   "title": "Notícias ao Minuto - Auto",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/auto/3092855/ford-encerra-producao-de-automoveis-na-alemanha-em-2028#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Ford encerra produção de automóveis na Alemanha em 2028",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/auto/3092855/ford-encerra-producao-de-automoveis-na-alemanha-em-2028#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796126488000,
+         "created": 1796126488000,
+         "category": "Auto",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0eb68846b1e.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/fama/3090707/a-receita-simples-rica-em-proteina-e-low-carb-de-laura-figueiredo#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "A receita \"simples, rica em proteína e low carb\" de Laura Figueiredo",
@@ -41,27 +62,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_66e97134a3da3.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/auto/3092855/ford-encerra-producao-de-carros-na-alemanha-em-2028#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Ford encerra produção de carros na Alemanha em 2028",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/auto/3092855/ford-encerra-producao-de-carros-na-alemanha-em-2028#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796126308000,
-         "created": 1796126308000,
-         "category": "Auto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0eb68846b1e.webp",
                "type": "image/jpeg",
                "length": "0"
             }
