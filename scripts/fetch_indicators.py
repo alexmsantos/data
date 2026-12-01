@@ -4,13 +4,24 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.parse import urlencode
 from concurrent.futures import ThreadPoolExecutor
+import sys
 
 BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 SERIES = {
     "inflation": ("prc_hicp_minr", "Inflação (IHPC)", {"unit": "RCH_A", "coicop18": "TOTAL"}, 24),
     "unemployment": ("une_rt_m", "Taxa de desemprego", {"unit": "PC_ACT", "sex": "T", "age": "TOTAL", "s_adj": "SA", "freq": "M"}, 24),
     "gdp": ("namq_10_gdp", "PIB — variação homóloga em volume", {"unit": "CLV_PCH_SM", "na_item": "B1GQ", "s_adj": "SCA"}, 20),
+    "population": ("demo_gind", "População residente", {"freq": "A", "indic_de": "JAN"}, 10),
+    "birth_rate": ("demo_gind", "Taxa de natalidade", {"freq": "A", "indic_de": "GBIRTHRT"}, 10),
+    "fertility": ("demo_find", "Índice de fecundidade", {"freq": "A", "indic_de": "TOTFERRT"}, 10),
+    "life_expectancy": ("demo_mlexpec", "Esperança média de vida à nascença", {"freq": "A", "unit": "YR", "age": "Y_LT1", "sex": "T"}, 10),
+    "house_prices": ("prc_hpi_q", "Preços das casas — variação homóloga", {"freq": "Q", "unit": "RCH_A", "purchase": "TOTAL"}, 20),
+    "rents": ("prc_hicp_minr", "Rendas — variação homóloga", {"unit": "RCH_A", "coicop18": "CP041"}, 24),
+    "annual_salary": ("nama_10_fte", "Salário médio anual (tempo inteiro)", {"freq": "A", "unit": "EUR"}, 10),
 }
+UNITS = {"population": "habitantes", "birth_rate": "‰", "fertility": "filhos por mulher", "life_expectancy": "anos", "annual_salary": "€"}
+GROUPS = {"population": "demography", "birth_rate": "demography", "fertility": "demography", "life_expectancy": "demography", "house_prices": "housing", "rents": "housing"}
+CORE = {"inflation", "unemployment", "gdp"}
 
 def fetch(item):
     key, (dataset, label, filters, limit) = item
@@ -40,18 +51,34 @@ def fetch(item):
             history.append(row)
     if len(history) < 2:
         raise ValueError(f"{key}: insufficient valid observations")
-    return key, {"label": label, "unit": "%", "source": "Eurostat", "dataset": dataset, "url": url, "latest": history[-1], "previous": history[-2], "history": history}
+    return key, {"label": label, "unit": UNITS.get(key, "%"), "source": "Eurostat", "dataset": dataset, "url": url, "latest": history[-1], "previous": history[-2], "history": history}
 
 def main():
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        indicators = dict(pool.map(fetch, SERIES.items()))
     path = Path("digest/indicators.json")
+    old = json.loads(path.read_text(encoding="utf-8")).get("indicators", {}) if path.exists() else {}
+    indicators = dict(old)
+    def safe_fetch(item):
+        try:
+            return fetch(item)
+        except Exception as exc:
+            print(f"::warning::{item[0]}: {exc}", file=sys.stderr)
+            return item[0], None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for key, result in pool.map(safe_fetch, SERIES.items()):
+            if result is not None:
+                indicators[key] = result
+    if not CORE.issubset(indicators):
+        raise ValueError("Missing core indicators; existing file left untouched")
+    for key, row in indicators.items():
+        row["category"] = GROUPS.get(key, "economy")
+        row["frequency"] = "monthly" if key in {"inflation", "unemployment", "rents"} else "quarterly" if key in {"gdp", "house_prices"} else "annual"
+    print(f"Available indicators: {len(indicators)} of {len(SERIES)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({"country": "PT", "indicators": indicators}, ensure_ascii=False, indent=2) + "\n"
     tmp = path.with_suffix(".tmp")
     tmp.write_text(payload, encoding="utf-8")
     tmp.replace(path)
-    print("All three series validated structurally.")
+    print("Indicator file written.")
 
 if __name__ == "__main__":
     main()
