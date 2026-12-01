@@ -1,10 +1,31 @@
 {
-   "title": "Notícias ao Minuto - Desporto",
+   "title": "Notícias ao Minuto - Tech",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/tech/3092744/nvidia-anuncia-reforco-massivo-da-sua-infraestrutura-em-ia-em-israel#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Nvidia anuncia reforço \"massivo\" da sua infraestrutura em IA em Israel",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/tech/3092744/nvidia-anuncia-reforco-massivo-da-sua-infraestrutura-em-ia-em-israel#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796107357000,
+         "created": 1796107357000,
+         "category": "Tech",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6af2cc3948807.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/desporto/3092273/os-quatro-segredos-da-vitoria-categorica-do-fc-porto-contra-o-sporting#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Os quatro segredos da vitória categórica do FC Porto contra o Sporting",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0c660b16534.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/pais/3092083/milhares-marcham-em-lisboa-em-apoio-ao-povo-palestiniano#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Milhares marcham em Lisboa em apoio ao povo palestiniano",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/pais/3092083/milhares-marcham-em-lisboa-em-apoio-ao-povo-palestiniano#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1795974460000,
-         "created": 1795974460000,
-         "category": "País",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0c65530d794.webp",
                "type": "image/jpeg",
                "length": "0"
             }
