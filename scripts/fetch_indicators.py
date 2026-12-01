@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 SERIES = {
     "inflation": ("prc_hicp_minr", "Inflação (IHPC)", {"unit": "RCH_A", "coicop18": "TOTAL"}, 24),
-    "unemployment": ("une_rt_m", "Taxa de desemprego", {"unit": "PC_ACT", "sex": "T", "age": "Y15-74", "s_adj": "SA"}, 24),
+    "unemployment": ("une_rt_m", "Taxa de desemprego", {"unit": "PC_ACT", "sex": "T", "age": "TOTAL", "s_adj": "SA", "freq": "M"}, 24),
     "gdp": ("namq_10_gdp", "PIB — variação homóloga em volume", {"unit": "CLV_PCH_SM", "na_item": "B1GQ", "s_adj": "SCA"}, 20),
 }
 
@@ -20,7 +20,7 @@ def fetch(item):
     ids, sizes = data["id"], data["size"]
     t = ids.index("time")
     if any(n != 1 for i, n in enumerate(sizes) if i != t):
-        raise ValueError(f"{key}: unexpected dimensions")
+        raise ValueError(f"{key}: unexpected dimensions {dict(zip(ids, sizes))}; categories: { {d: data['dimension'][d]['category']['index'] for d in ids if d != 'time'} }")
     idx = data["dimension"]["time"]["category"]["index"]
     if isinstance(idx, list):
         idx = {period: i for i, period in enumerate(idx)}
