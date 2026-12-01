@@ -1,10 +1,52 @@
 {
-   "title": "Notícias ao Minuto - Auto",
+   "title": "Notícias ao Minuto - Fama",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/fama/3090707/a-receita-simples-rica-em-proteina-e-low-carb-de-laura-figueiredo#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "A receita \"simples, rica em proteína e low carb\" de Laura Figueiredo",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/fama/3090707/a-receita-simples-rica-em-proteina-e-low-carb-de-laura-figueiredo#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796126400000,
+         "created": 1796126400000,
+         "category": "Fama",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b08460fc8765.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoxMDQ1LCJjcm9wSGVpZ2h0Ijo1ODgsImNyb3BYIjoxMCwiY3JvcFkiOjY2fX0=",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
+      {
+         "id": "https://www.noticiasaominuto.com/mundo/3092758/israel-eua-destacam-avancos-em-gaza-e-consideram-prioritario-desarmar-o-hamas#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "EUA destacam avanços em Gaza e consideram prioritário desarmar o Hamas",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/mundo/3092758/israel-eua-destacam-avancos-em-gaza-e-consideram-prioritario-desarmar-o-hamas#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796126382000,
+         "created": 1796126382000,
+         "category": "Mundo",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_66e97134a3da3.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/auto/3092855/ford-encerra-producao-de-carros-na-alemanha-em-2028#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Ford encerra produção de carros na Alemanha em 2028",
@@ -10247,48 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0caa5e8e02e.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/mundo/3092174/sanchez-reconhece-vitoria-do-pp-e-afirma-socialistas-voltarao-a-governar#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Sánchez reconhece vitória do PP e afirma socialistas voltarão a governar",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/mundo/3092174/sanchez-reconhece-vitoria-do-pp-e-afirma-socialistas-voltarao-a-governar#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1795992093000,
-         "created": 1795992093000,
-         "category": "Mundo",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0caa0c810f1.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3092164/tensao-golos-e-muita-pirotecnia-o-fc-porto-sporting-que-nao-viu-na-tv#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Tensão, golos e (muita) pirotecnia. O FC Porto-Sporting que não viu na TV",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3092164/tensao-golos-e-muita-pirotecnia-o-fc-porto-sporting-que-nao-viu-na-tv#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1795991789000,
-         "created": 1795991789000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0c9d89d32a2.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNTYwLCJjcm9wSGVpZ2h0IjoxNDQwLCJjcm9wWCI6MCwiY3JvcFkiOjB9LCJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjk2MCwiY3JvcEhlaWdodCI6MTcwNywiY3JvcFgiOjEwMzksImNyb3BZIjowfX0=",
                "type": "image/jpeg",
                "length": "0"
             }
