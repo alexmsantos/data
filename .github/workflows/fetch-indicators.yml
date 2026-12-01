@@ -1,0 +1,30 @@
+name: Fetch Indicators (experiment)
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/indicators]
+    paths:
+      - scripts/fetch_indicators.py
+      - .github/workflows/fetch-indicators.yml
+permissions:
+  contents: read
+concurrency:
+  group: indicators-test
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/fetch_indicators.py
+          sparse-checkout-cone-mode: false
+      - name: Fetch official data
+        run: python3 scripts/fetch_indicators.py
+      - name: Show result
+        run: cat digest/indicators.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indicators
+          path: digest/indicators.json
