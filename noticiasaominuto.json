@@ -1,10 +1,52 @@
 {
-   "title": "Notícias ao Minuto - Mundo",
+   "title": "Notícias ao Minuto - País",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/pais/3092860/aeronave-falha-descolagem-no-aeroporto-de-lisboa-e-deixa-pista-danificada#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Aeronave falha descolagem no aeroporto de Lisboa e deixa pista danificada",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/pais/3092860/aeronave-falha-descolagem-no-aeroporto-de-lisboa-e-deixa-pista-danificada#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796127515000,
+         "created": 1796127515000,
+         "category": "País",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_68986761243e4.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
+      {
+         "id": "https://www.noticiasaominuto.com/desporto/3092861/a-comunhao-entre-os-jogadores-e-os-adeptos-do-benfica-apos-goleada-na-luz#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "A comunhão entre os jogadores e os adeptos do Benfica após goleada na Luz",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/desporto/3092861/a-comunhao-entre-os-jogadores-e-os-adeptos-do-benfica-apos-goleada-na-luz#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796127506000,
+         "created": 1796127506000,
+         "category": "Desporto",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0ebabb03774.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/mundo/3092843/espanhaeleicoes-mudanca-na-politica-externa-espanhola-e-dado-adquirido#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Mudança na política externa espanhola é \"dado adquirido\"",
@@ -10247,48 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0cb046df2ba.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3092185/paulo-fonseca-retira-sporting-da-luta-pelo-titulo-e-quase-impossivel#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Paulo Fonseca retira Sporting da luta pelo título: \"É quase impossível\"",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3092185/paulo-fonseca-retira-sporting-da-luta-pelo-titulo-e-quase-impossivel#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1795993532000,
-         "created": 1795993532000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0c98f38faca.webp?crop_params=eyJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjkzOSwiY3JvcEhlaWdodCI6MTY2OSwiY3JvcFgiOjExMDIsImNyb3BZIjowfX0=",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3092183/fc-porto-trouxe-energia-ao-dragao-com-malucos-da-cabeca-e-o-nosso-adn#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "\"FC Porto trouxe energia ao Dragão, com malucos da cabeça. É o nosso ADN\"",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3092183/fc-porto-trouxe-energia-ao-dragao-com-malucos-da-cabeca-e-o-nosso-adn#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1795993385000,
-         "created": 1795993385000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0c964ac98f7.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNTYwLCJjcm9wSGVpZ2h0IjoxNDQwLCJjcm9wWCI6MCwiY3JvcFkiOjc2fSwicG9ydHJhaXQiOnsiY3JvcFdpZHRoIjo5NjAsImNyb3BIZWlnaHQiOjE3MDcsImNyb3BYIjo4OTYsImNyb3BZIjowfX0=",
                "type": "image/jpeg",
                "length": "0"
             }
