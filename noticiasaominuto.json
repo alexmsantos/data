@@ -1,10 +1,31 @@
 {
-   "title": "Notícias ao Minuto - Desporto",
+   "title": "Notícias ao Minuto - País",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/pais/3093098/entre-jogos-e-nao-ceder-seguro-deixa-recados-a-partidos-e-governo#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Entre \"jogos\" e \"não ceder\", Seguro deixa recados a partidos e Governo",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/pais/3093098/entre-jogos-e-nao-ceder-seguro-deixa-recados-a-partidos-e-governo#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796200087000,
+         "created": 1796200087000,
+         "category": "País",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0fc9e7238fc.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoxNzQxLCJjcm9wSGVpZ2h0Ijo5NzksImNyb3BYIjoyNywiY3JvcFkiOjE0Mn0sInBvcnRyYWl0Ijp7ImNyb3BXaWR0aCI6NjY4LCJjcm9wSGVpZ2h0IjoxMTg4LCJjcm9wWCI6NTMwLCJjcm9wWSI6Mn19",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/desporto/3093113/la-fora-novo-choque-no-manchester-united-e-la-liga-ao-rubro#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Lá fora: Novo choque no Manchester United e La Liga ao rubro",
@@ -133,7 +154,7 @@
       },
       {
          "id": "https://www.noticiasaominuto.com/tech/3093105/de-fio-a-pavio-como-foi-a-ida-do-lider-da-nvidia-ao-congresso-dos-eua#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Após polémica, tudo o que disse o CEO da Nvidia ao Congresso dos EUA",
+         "title": "Após polémica, tudo o que disse o CEO da Nvidia no Congresso dos EUA",
          "description": "",
          "link": "https://www.noticiasaominuto.com/tech/3093105/de-fio-a-pavio-como-foi-a-ida-do-lider-da-nvidia-ao-congresso-dos-eua#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "author": {
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0d9219a5c01.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/pais/3092473/governo-assina-acordo-com-seis-estruturas-da-psp-e-gnr-para-aumentos-nos-proximos-2-anos#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Governo assina acordo com seis estruturas da PSP e GNR para aumentos",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/pais/3092473/governo-assina-acordo-com-seis-estruturas-da-psp-e-gnr-para-aumentos-nos-proximos-2-anos#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796051327000,
-         "created": 1796051327000,
-         "category": "País",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6751af14eb325.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNDU0LCJjcm9wSGVpZ2h0IjoxMzgwLCJjcm9wWCI6MzIsImNyb3BZIjoyMTh9LCJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjk2MCwiY3JvcEhlaWdodCI6MTcwNywiY3JvcFgiOjEyNzUsImNyb3BZIjowfX0=",
                "type": "image/jpeg",
                "length": "0"
             }
