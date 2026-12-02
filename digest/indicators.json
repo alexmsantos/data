@@ -6,7 +6,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "prc_hicp_minr",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&geo=PT&lastTimePeriod=24&unit=RCH_A&coicop18=TOTAL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=24&unit=RCH_A&coicop18=TOTAL",
       "latest": {
         "period": "2026-11",
         "value": 3.4,
@@ -115,6 +115,117 @@
           "status": "e"
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2026-10",
+          "value": 4.0
+        },
+        "history": [
+          {
+            "period": "2024-12",
+            "value": 2.7
+          },
+          {
+            "period": "2025-01",
+            "value": 2.8
+          },
+          {
+            "period": "2025-02",
+            "value": 2.7
+          },
+          {
+            "period": "2025-03",
+            "value": 2.5
+          },
+          {
+            "period": "2025-04",
+            "value": 2.4
+          },
+          {
+            "period": "2025-05",
+            "value": 2.2
+          },
+          {
+            "period": "2025-06",
+            "value": 2.3
+          },
+          {
+            "period": "2025-07",
+            "value": 2.4
+          },
+          {
+            "period": "2025-08",
+            "value": 2.4
+          },
+          {
+            "period": "2025-09",
+            "value": 2.6
+          },
+          {
+            "period": "2025-10",
+            "value": 2.5
+          },
+          {
+            "period": "2025-11",
+            "value": 2.4
+          },
+          {
+            "period": "2025-12",
+            "value": 2.3
+          },
+          {
+            "period": "2026-01",
+            "value": 2.0
+          },
+          {
+            "period": "2026-02",
+            "value": 2.1
+          },
+          {
+            "period": "2026-03",
+            "value": 2.8
+          },
+          {
+            "period": "2026-04",
+            "value": 3.2
+          },
+          {
+            "period": "2026-05",
+            "value": 3.3
+          },
+          {
+            "period": "2026-06",
+            "value": 2.9
+          },
+          {
+            "period": "2026-07",
+            "value": 3.0
+          },
+          {
+            "period": "2026-08",
+            "value": 3.2
+          },
+          {
+            "period": "2026-09",
+            "value": 3.8
+          },
+          {
+            "period": "2026-10",
+            "value": 4.0
+          }
+        ],
+        "common_period": "2026-10",
+        "portugal": {
+          "period": "2026-10",
+          "value": 3.9
+        },
+        "eu": {
+          "period": "2026-10",
+          "value": 4.0
+        }
+      },
       "category": "economy",
       "frequency": "monthly"
     },
@@ -123,7 +234,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "une_rt_m",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=PT&lastTimePeriod=24&unit=PC_ACT&sex=T&age=TOTAL&s_adj=SA&freq=M",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=24&unit=PC_ACT&sex=T&age=TOTAL&s_adj=SA&freq=M",
       "latest": {
         "period": "2026-10",
         "value": 5.7
@@ -230,6 +341,121 @@
           "value": 5.7
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2026-10",
+          "value": 6.2
+        },
+        "history": [
+          {
+            "period": "2024-11",
+            "value": 5.9
+          },
+          {
+            "period": "2024-12",
+            "value": 5.9
+          },
+          {
+            "period": "2025-01",
+            "value": 6.0
+          },
+          {
+            "period": "2025-02",
+            "value": 6.0
+          },
+          {
+            "period": "2025-03",
+            "value": 6.0
+          },
+          {
+            "period": "2025-04",
+            "value": 6.0
+          },
+          {
+            "period": "2025-05",
+            "value": 6.0
+          },
+          {
+            "period": "2025-06",
+            "value": 6.0
+          },
+          {
+            "period": "2025-07",
+            "value": 6.0
+          },
+          {
+            "period": "2025-08",
+            "value": 6.0
+          },
+          {
+            "period": "2025-09",
+            "value": 6.0
+          },
+          {
+            "period": "2025-10",
+            "value": 6.0
+          },
+          {
+            "period": "2025-11",
+            "value": 6.0
+          },
+          {
+            "period": "2025-12",
+            "value": 6.0
+          },
+          {
+            "period": "2026-01",
+            "value": 6.0
+          },
+          {
+            "period": "2026-02",
+            "value": 6.1
+          },
+          {
+            "period": "2026-03",
+            "value": 6.1
+          },
+          {
+            "period": "2026-04",
+            "value": 6.1
+          },
+          {
+            "period": "2026-05",
+            "value": 6.1
+          },
+          {
+            "period": "2026-06",
+            "value": 6.2
+          },
+          {
+            "period": "2026-07",
+            "value": 6.2
+          },
+          {
+            "period": "2026-08",
+            "value": 6.2
+          },
+          {
+            "period": "2026-09",
+            "value": 6.2
+          },
+          {
+            "period": "2026-10",
+            "value": 6.2
+          }
+        ],
+        "common_period": "2026-10",
+        "portugal": {
+          "period": "2026-10",
+          "value": 5.7
+        },
+        "eu": {
+          "period": "2026-10",
+          "value": 6.2
+        }
+      },
       "category": "economy",
       "frequency": "monthly"
     },
@@ -238,7 +464,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "namq_10_gdp",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&geo=PT&lastTimePeriod=20&unit=CLV_PCH_SM&na_item=B1GQ&s_adj=SCA",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=20&unit=CLV_PCH_SM&na_item=B1GQ&s_adj=SCA",
       "latest": {
         "period": "2026-Q3",
         "value": 2.4,
@@ -338,6 +564,106 @@
           "status": "p"
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2026-Q3",
+          "value": 1.5
+        },
+        "history": [
+          {
+            "period": "2021-Q4",
+            "value": 5.8
+          },
+          {
+            "period": "2022-Q1",
+            "value": 5.6
+          },
+          {
+            "period": "2022-Q2",
+            "value": 4.3
+          },
+          {
+            "period": "2022-Q3",
+            "value": 3.0
+          },
+          {
+            "period": "2022-Q4",
+            "value": 1.9
+          },
+          {
+            "period": "2023-Q1",
+            "value": 1.1
+          },
+          {
+            "period": "2023-Q2",
+            "value": 0.4
+          },
+          {
+            "period": "2023-Q3",
+            "value": 0.2
+          },
+          {
+            "period": "2023-Q4",
+            "value": 0.4
+          },
+          {
+            "period": "2024-Q1",
+            "value": 1.1
+          },
+          {
+            "period": "2024-Q2",
+            "value": 1.2
+          },
+          {
+            "period": "2024-Q3",
+            "value": 1.4
+          },
+          {
+            "period": "2024-Q4",
+            "value": 1.8
+          },
+          {
+            "period": "2025-Q1",
+            "value": 1.7
+          },
+          {
+            "period": "2025-Q2",
+            "value": 1.5
+          },
+          {
+            "period": "2025-Q3",
+            "value": 1.4
+          },
+          {
+            "period": "2025-Q4",
+            "value": 1.3
+          },
+          {
+            "period": "2026-Q1",
+            "value": 0.9
+          },
+          {
+            "period": "2026-Q2",
+            "value": 1.4
+          },
+          {
+            "period": "2026-Q3",
+            "value": 1.5
+          }
+        ],
+        "common_period": "2026-Q3",
+        "portugal": {
+          "period": "2026-Q3",
+          "value": 2.4,
+          "status": "p"
+        },
+        "eu": {
+          "period": "2026-Q3",
+          "value": 1.5
+        }
+      },
       "category": "economy",
       "frequency": "quarterly"
     },
@@ -406,7 +732,7 @@
       "unit": "‰",
       "source": "Eurostat",
       "dataset": "demo_gind",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=EN&geo=PT&lastTimePeriod=10&freq=A&indic_de=GBIRTHRT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&indic_de=GBIRTHRT",
       "latest": {
         "period": "2025",
         "value": 7.7
@@ -454,6 +780,72 @@
           "value": 7.7
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2025",
+          "value": 7.7,
+          "status": "ep"
+        },
+        "history": [
+          {
+            "period": "2017",
+            "value": 9.7,
+            "status": "be"
+          },
+          {
+            "period": "2018",
+            "value": 9.5,
+            "status": "be"
+          },
+          {
+            "period": "2019",
+            "value": 9.3,
+            "status": "bep"
+          },
+          {
+            "period": "2020",
+            "value": 9.1,
+            "status": "be"
+          },
+          {
+            "period": "2021",
+            "value": 9.2,
+            "status": "be"
+          },
+          {
+            "period": "2022",
+            "value": 8.7,
+            "status": "be"
+          },
+          {
+            "period": "2023",
+            "value": 8.2,
+            "status": "bep"
+          },
+          {
+            "period": "2024",
+            "value": 7.9,
+            "status": "ep"
+          },
+          {
+            "period": "2025",
+            "value": 7.7,
+            "status": "ep"
+          }
+        ],
+        "common_period": "2025",
+        "portugal": {
+          "period": "2025",
+          "value": 7.7
+        },
+        "eu": {
+          "period": "2025",
+          "value": 7.7,
+          "status": "ep"
+        }
+      },
       "category": "demography",
       "frequency": "annual"
     },
@@ -462,7 +854,7 @@
       "unit": "filhos por mulher",
       "source": "Eurostat",
       "dataset": "demo_find",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?lang=EN&geo=PT&lastTimePeriod=10&freq=A&indic_de=TOTFERRT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&indic_de=TOTFERRT",
       "latest": {
         "period": "2024",
         "value": 1.27
@@ -514,6 +906,61 @@
           "value": 1.27
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2021",
+          "value": 1.53,
+          "status": "bep"
+        },
+        "history": [
+          {
+            "period": "2015",
+            "value": 1.54,
+            "status": "b"
+          },
+          {
+            "period": "2016",
+            "value": 1.57
+          },
+          {
+            "period": "2017",
+            "value": 1.56,
+            "status": "b"
+          },
+          {
+            "period": "2018",
+            "value": 1.54,
+            "status": "ep"
+          },
+          {
+            "period": "2019",
+            "value": 1.53,
+            "status": "bep"
+          },
+          {
+            "period": "2020",
+            "value": 1.51,
+            "status": "bep"
+          },
+          {
+            "period": "2021",
+            "value": 1.53,
+            "status": "bep"
+          }
+        ],
+        "common_period": "2021",
+        "portugal": {
+          "period": "2021",
+          "value": 1.35
+        },
+        "eu": {
+          "period": "2021",
+          "value": 1.53,
+          "status": "bep"
+        }
+      },
       "category": "demography",
       "frequency": "annual"
     },
@@ -522,7 +969,7 @@
       "unit": "anos",
       "source": "Eurostat",
       "dataset": "demo_mlexpec",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=YR&age=Y_LT1&sex=T",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=YR&age=Y_LT1&sex=T",
       "latest": {
         "period": "2024",
         "value": 82.8
@@ -574,6 +1021,77 @@
           "value": 82.8
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2024",
+          "value": 81.5,
+          "status": "ep"
+        },
+        "history": [
+          {
+            "period": "2015",
+            "value": 80.5,
+            "status": "b"
+          },
+          {
+            "period": "2016",
+            "value": 80.7,
+            "status": "be"
+          },
+          {
+            "period": "2017",
+            "value": 80.7,
+            "status": "be"
+          },
+          {
+            "period": "2018",
+            "value": 80.8,
+            "status": "e"
+          },
+          {
+            "period": "2019",
+            "value": 81.1,
+            "status": "be"
+          },
+          {
+            "period": "2020",
+            "value": 80.3,
+            "status": "bep"
+          },
+          {
+            "period": "2021",
+            "value": 80.0,
+            "status": "bep"
+          },
+          {
+            "period": "2022",
+            "value": 80.6,
+            "status": "bep"
+          },
+          {
+            "period": "2023",
+            "value": 81.2,
+            "status": "bep"
+          },
+          {
+            "period": "2024",
+            "value": 81.5,
+            "status": "ep"
+          }
+        ],
+        "common_period": "2024",
+        "portugal": {
+          "period": "2024",
+          "value": 82.8
+        },
+        "eu": {
+          "period": "2024",
+          "value": 81.5,
+          "status": "ep"
+        }
+      },
       "category": "demography",
       "frequency": "annual"
     },
@@ -582,7 +1100,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "prc_hpi_q",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=EN&geo=PT&lastTimePeriod=20&freq=Q&unit=RCH_A&purchase=TOTAL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=20&freq=Q&unit=RCH_A&purchase=TOTAL",
       "latest": {
         "period": "2026-Q2",
         "value": 16.5
@@ -673,6 +1191,105 @@
           "value": 16.5
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2026-Q2",
+          "value": 4.7
+        },
+        "history": [
+          {
+            "period": "2021-Q3",
+            "value": 9.5
+          },
+          {
+            "period": "2021-Q4",
+            "value": 10.3
+          },
+          {
+            "period": "2022-Q1",
+            "value": 10.7
+          },
+          {
+            "period": "2022-Q2",
+            "value": 10.0
+          },
+          {
+            "period": "2022-Q3",
+            "value": 7.6
+          },
+          {
+            "period": "2022-Q4",
+            "value": 3.9
+          },
+          {
+            "period": "2023-Q1",
+            "value": 0.9
+          },
+          {
+            "period": "2023-Q2",
+            "value": -0.9
+          },
+          {
+            "period": "2023-Q3",
+            "value": -1.2
+          },
+          {
+            "period": "2023-Q4",
+            "value": 0.1
+          },
+          {
+            "period": "2024-Q1",
+            "value": 1.5
+          },
+          {
+            "period": "2024-Q2",
+            "value": 3.0
+          },
+          {
+            "period": "2024-Q3",
+            "value": 4.0
+          },
+          {
+            "period": "2024-Q4",
+            "value": 4.9
+          },
+          {
+            "period": "2025-Q1",
+            "value": 5.8
+          },
+          {
+            "period": "2025-Q2",
+            "value": 5.4
+          },
+          {
+            "period": "2025-Q3",
+            "value": 5.5
+          },
+          {
+            "period": "2025-Q4",
+            "value": 5.4
+          },
+          {
+            "period": "2026-Q1",
+            "value": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "value": 4.7
+          }
+        ],
+        "common_period": "2026-Q2",
+        "portugal": {
+          "period": "2026-Q2",
+          "value": 16.5
+        },
+        "eu": {
+          "period": "2026-Q2",
+          "value": 4.7
+        }
+      },
       "category": "housing",
       "frequency": "quarterly"
     },
@@ -681,7 +1298,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "prc_hicp_minr",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&geo=PT&lastTimePeriod=24&unit=RCH_A&coicop18=CP041",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=24&unit=RCH_A&coicop18=CP041",
       "latest": {
         "period": "2026-10",
         "value": 5.1
@@ -784,6 +1401,117 @@
           "value": 5.1
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2026-10",
+          "value": 2.9
+        },
+        "history": [
+          {
+            "period": "2024-12",
+            "value": 3.2
+          },
+          {
+            "period": "2025-01",
+            "value": 3.2
+          },
+          {
+            "period": "2025-02",
+            "value": 3.2
+          },
+          {
+            "period": "2025-03",
+            "value": 3.1
+          },
+          {
+            "period": "2025-04",
+            "value": 3.2
+          },
+          {
+            "period": "2025-05",
+            "value": 3.2
+          },
+          {
+            "period": "2025-06",
+            "value": 3.2
+          },
+          {
+            "period": "2025-07",
+            "value": 3.1
+          },
+          {
+            "period": "2025-08",
+            "value": 3.2
+          },
+          {
+            "period": "2025-09",
+            "value": 3.1
+          },
+          {
+            "period": "2025-10",
+            "value": 3.1
+          },
+          {
+            "period": "2025-11",
+            "value": 3.2
+          },
+          {
+            "period": "2025-12",
+            "value": 3.2
+          },
+          {
+            "period": "2026-01",
+            "value": 3.1
+          },
+          {
+            "period": "2026-02",
+            "value": 3.0
+          },
+          {
+            "period": "2026-03",
+            "value": 2.9
+          },
+          {
+            "period": "2026-04",
+            "value": 3.0
+          },
+          {
+            "period": "2026-05",
+            "value": 3.0
+          },
+          {
+            "period": "2026-06",
+            "value": 3.0
+          },
+          {
+            "period": "2026-07",
+            "value": 3.0
+          },
+          {
+            "period": "2026-08",
+            "value": 2.9
+          },
+          {
+            "period": "2026-09",
+            "value": 2.9
+          },
+          {
+            "period": "2026-10",
+            "value": 2.9
+          }
+        ],
+        "common_period": "2026-10",
+        "portugal": {
+          "period": "2026-10",
+          "value": 5.1
+        },
+        "eu": {
+          "period": "2026-10",
+          "value": 2.9
+        }
+      },
       "category": "housing",
       "frequency": "monthly"
     },
@@ -792,7 +1520,7 @@
       "unit": "€",
       "source": "Eurostat",
       "dataset": "nama_10_fte",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=EUR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=EUR",
       "latest": {
         "period": "2025",
         "value": 26202
@@ -843,6 +1571,65 @@
           "value": 26202
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2025",
+          "value": 41464
+        },
+        "history": [
+          {
+            "period": "2016",
+            "value": 30392
+          },
+          {
+            "period": "2017",
+            "value": 31113
+          },
+          {
+            "period": "2018",
+            "value": 31799
+          },
+          {
+            "period": "2019",
+            "value": 32784
+          },
+          {
+            "period": "2020",
+            "value": 32522
+          },
+          {
+            "period": "2021",
+            "value": 33927
+          },
+          {
+            "period": "2022",
+            "value": 35671
+          },
+          {
+            "period": "2023",
+            "value": 37879
+          },
+          {
+            "period": "2024",
+            "value": 39773
+          },
+          {
+            "period": "2025",
+            "value": 41464
+          }
+        ],
+        "common_period": "2025",
+        "portugal": {
+          "period": "2025",
+          "value": 26202
+        },
+        "eu": {
+          "period": "2025",
+          "value": 41464
+        }
+      },
       "category": "economy",
       "frequency": "annual"
     },
@@ -851,7 +1638,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "gov_10q_ggdebt",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?lang=EN&geo=PT&lastTimePeriod=20&freq=Q&unit=PC_GDP&sector=S13&na_item=GD",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=20&freq=Q&unit=PC_GDP&sector=S13&na_item=GD",
       "latest": {
         "period": "2026-Q2",
         "value": 92.5,
@@ -946,6 +1733,128 @@
           "status": "p"
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2026-Q2",
+          "value": 82.9,
+          "status": "p"
+        },
+        "history": [
+          {
+            "period": "2021-Q3",
+            "value": 88.6,
+            "status": "p"
+          },
+          {
+            "period": "2021-Q4",
+            "value": 86.6,
+            "status": "p"
+          },
+          {
+            "period": "2022-Q1",
+            "value": 86.0,
+            "status": "p"
+          },
+          {
+            "period": "2022-Q2",
+            "value": 84.8,
+            "status": "p"
+          },
+          {
+            "period": "2022-Q3",
+            "value": 83.4,
+            "status": "p"
+          },
+          {
+            "period": "2022-Q4",
+            "value": 82.3,
+            "status": "p"
+          },
+          {
+            "period": "2023-Q1",
+            "value": 82.1,
+            "status": "p"
+          },
+          {
+            "period": "2023-Q2",
+            "value": 81.7,
+            "status": "p"
+          },
+          {
+            "period": "2023-Q3",
+            "value": 81.1,
+            "status": "p"
+          },
+          {
+            "period": "2023-Q4",
+            "value": 80.3,
+            "status": "p"
+          },
+          {
+            "period": "2024-Q1",
+            "value": 80.7,
+            "status": "p"
+          },
+          {
+            "period": "2024-Q2",
+            "value": 80.9,
+            "status": "p"
+          },
+          {
+            "period": "2024-Q3",
+            "value": 80.8,
+            "status": "p"
+          },
+          {
+            "period": "2024-Q4",
+            "value": 80.3,
+            "status": "p"
+          },
+          {
+            "period": "2025-Q1",
+            "value": 81.0,
+            "status": "p"
+          },
+          {
+            "period": "2025-Q2",
+            "value": 81.4,
+            "status": "p"
+          },
+          {
+            "period": "2025-Q3",
+            "value": 81.7,
+            "status": "p"
+          },
+          {
+            "period": "2025-Q4",
+            "value": 81.5,
+            "status": "p"
+          },
+          {
+            "period": "2026-Q1",
+            "value": 82.5,
+            "status": "p"
+          },
+          {
+            "period": "2026-Q2",
+            "value": 82.9,
+            "status": "p"
+          }
+        ],
+        "common_period": "2026-Q2",
+        "portugal": {
+          "period": "2026-Q2",
+          "value": 92.5,
+          "status": "p"
+        },
+        "eu": {
+          "period": "2026-Q2",
+          "value": 82.9,
+          "status": "p"
+        }
+      },
       "category": "economy",
       "frequency": "quarterly"
     },
@@ -1010,7 +1919,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "ilc_li02",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&sex=T&age=TOTAL&statinfo=MED_EI&rskpovth=B_60",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=PC&sex=T&age=TOTAL&statinfo=MED_EI&rskpovth=B_60",
       "latest": {
         "period": "2025",
         "value": 15.4
@@ -1061,6 +1970,65 @@
           "value": 15.4
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2025",
+          "value": 16.3
+        },
+        "history": [
+          {
+            "period": "2016",
+            "value": 17.5
+          },
+          {
+            "period": "2017",
+            "value": 16.9
+          },
+          {
+            "period": "2018",
+            "value": 16.8
+          },
+          {
+            "period": "2019",
+            "value": 16.5
+          },
+          {
+            "period": "2020",
+            "value": 16.7
+          },
+          {
+            "period": "2021",
+            "value": 16.8
+          },
+          {
+            "period": "2022",
+            "value": 16.5
+          },
+          {
+            "period": "2023",
+            "value": 16.2
+          },
+          {
+            "period": "2024",
+            "value": 16.2
+          },
+          {
+            "period": "2025",
+            "value": 16.3
+          }
+        ],
+        "common_period": "2025",
+        "portugal": {
+          "period": "2025",
+          "value": 15.4
+        },
+        "eu": {
+          "period": "2025",
+          "value": 16.3
+        }
+      },
       "category": "society",
       "frequency": "annual"
     },
@@ -1069,7 +2037,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "une_rt_m",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=PT&lastTimePeriod=24&unit=PC_ACT&sex=T&age=Y_LT25&s_adj=SA&freq=M",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=24&unit=PC_ACT&sex=T&age=Y_LT25&s_adj=SA&freq=M",
       "latest": {
         "period": "2026-10",
         "value": 19.3
@@ -1176,6 +2144,121 @@
           "value": 19.3
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2026-10",
+          "value": 15.9
+        },
+        "history": [
+          {
+            "period": "2024-11",
+            "value": 14.9
+          },
+          {
+            "period": "2024-12",
+            "value": 14.7
+          },
+          {
+            "period": "2025-01",
+            "value": 15.1
+          },
+          {
+            "period": "2025-02",
+            "value": 15.2
+          },
+          {
+            "period": "2025-03",
+            "value": 15.1
+          },
+          {
+            "period": "2025-04",
+            "value": 14.9
+          },
+          {
+            "period": "2025-05",
+            "value": 14.9
+          },
+          {
+            "period": "2025-06",
+            "value": 15.0
+          },
+          {
+            "period": "2025-07",
+            "value": 14.9
+          },
+          {
+            "period": "2025-08",
+            "value": 15.3
+          },
+          {
+            "period": "2025-09",
+            "value": 15.3
+          },
+          {
+            "period": "2025-10",
+            "value": 15.5
+          },
+          {
+            "period": "2025-11",
+            "value": 15.4
+          },
+          {
+            "period": "2025-12",
+            "value": 15.3
+          },
+          {
+            "period": "2026-01",
+            "value": 15.4
+          },
+          {
+            "period": "2026-02",
+            "value": 15.6
+          },
+          {
+            "period": "2026-03",
+            "value": 15.8
+          },
+          {
+            "period": "2026-04",
+            "value": 15.5
+          },
+          {
+            "period": "2026-05",
+            "value": 15.7
+          },
+          {
+            "period": "2026-06",
+            "value": 15.9
+          },
+          {
+            "period": "2026-07",
+            "value": 15.6
+          },
+          {
+            "period": "2026-08",
+            "value": 15.7
+          },
+          {
+            "period": "2026-09",
+            "value": 15.8
+          },
+          {
+            "period": "2026-10",
+            "value": 15.9
+          }
+        ],
+        "common_period": "2026-10",
+        "portugal": {
+          "period": "2026-10",
+          "value": 19.3
+        },
+        "eu": {
+          "period": "2026-10",
+          "value": 15.9
+        }
+      },
       "category": "economy",
       "frequency": "monthly"
     },
@@ -1283,7 +2366,7 @@
       "unit": "anos",
       "source": "Eurostat",
       "dataset": "yth_demo_030",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=AVG&sex=T",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=AVG&sex=T",
       "latest": {
         "period": "2025",
         "value": 28.8
@@ -1335,6 +2418,66 @@
           "value": 28.8
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2025",
+          "value": 26.3
+        },
+        "history": [
+          {
+            "period": "2016",
+            "value": 26.4
+          },
+          {
+            "period": "2017",
+            "value": 26.3
+          },
+          {
+            "period": "2018",
+            "value": 26.3
+          },
+          {
+            "period": "2019",
+            "value": 26.1
+          },
+          {
+            "period": "2020",
+            "value": 26.4
+          },
+          {
+            "period": "2021",
+            "value": 26.6,
+            "status": "b"
+          },
+          {
+            "period": "2022",
+            "value": 26.4
+          },
+          {
+            "period": "2023",
+            "value": 26.4
+          },
+          {
+            "period": "2024",
+            "value": 26.2
+          },
+          {
+            "period": "2025",
+            "value": 26.3
+          }
+        ],
+        "common_period": "2025",
+        "portugal": {
+          "period": "2025",
+          "value": 28.8
+        },
+        "eu": {
+          "period": "2025",
+          "value": 26.3
+        }
+      },
       "category": "housing",
       "frequency": "annual"
     },
@@ -1343,7 +2486,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "earn_gr_gpgr2",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_gr_gpgr2?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&nace_r2=B-S_X_O",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_gr_gpgr2?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=PC&nace_r2=B-S_X_O",
       "latest": {
         "period": "2024",
         "value": 7,
@@ -1398,6 +2541,70 @@
           "status": "p"
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2024",
+          "value": 11.1,
+          "status": "p"
+        },
+        "history": [
+          {
+            "period": "2015",
+            "value": 15.5
+          },
+          {
+            "period": "2016",
+            "value": 15.1
+          },
+          {
+            "period": "2017",
+            "value": 14.6
+          },
+          {
+            "period": "2018",
+            "value": 14.4
+          },
+          {
+            "period": "2019",
+            "value": 13.7
+          },
+          {
+            "period": "2020",
+            "value": 12.7
+          },
+          {
+            "period": "2021",
+            "value": 12.3
+          },
+          {
+            "period": "2022",
+            "value": 12.2
+          },
+          {
+            "period": "2023",
+            "value": 11.7,
+            "status": "p"
+          },
+          {
+            "period": "2024",
+            "value": 11.1,
+            "status": "p"
+          }
+        ],
+        "common_period": "2024",
+        "portugal": {
+          "period": "2024",
+          "value": 7,
+          "status": "p"
+        },
+        "eu": {
+          "period": "2024",
+          "value": 11.1,
+          "status": "p"
+        }
+      },
       "category": "society",
       "frequency": "annual"
     },
@@ -1406,7 +2613,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "edat_lfse_14",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&sex=T&age=Y18-24&wstatus=POP",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=PC&sex=T&age=Y18-24&wstatus=POP",
       "latest": {
         "period": "2025",
         "value": 6.1
@@ -1458,6 +2665,66 @@
           "value": 6.1
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2025",
+          "value": 9.1
+        },
+        "history": [
+          {
+            "period": "2016",
+            "value": 10.6
+          },
+          {
+            "period": "2017",
+            "value": 10.5
+          },
+          {
+            "period": "2018",
+            "value": 10.5
+          },
+          {
+            "period": "2019",
+            "value": 10.1
+          },
+          {
+            "period": "2020",
+            "value": 10.0
+          },
+          {
+            "period": "2021",
+            "value": 9.7,
+            "status": "b"
+          },
+          {
+            "period": "2022",
+            "value": 9.6
+          },
+          {
+            "period": "2023",
+            "value": 9.6
+          },
+          {
+            "period": "2024",
+            "value": 9.6
+          },
+          {
+            "period": "2025",
+            "value": 9.1
+          }
+        ],
+        "common_period": "2025",
+        "portugal": {
+          "period": "2025",
+          "value": 6.1
+        },
+        "eu": {
+          "period": "2025",
+          "value": 9.1
+        }
+      },
       "category": "society",
       "frequency": "annual"
     },
@@ -1466,7 +2733,7 @@
       "unit": "%",
       "source": "Eurostat",
       "dataset": "nrg_ind_ren",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&nrg_bal=REN",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=PC&nrg_bal=REN",
       "latest": {
         "period": "2025",
         "value": 36.7,
@@ -1519,6 +2786,69 @@
           "status": "p"
         }
       ],
+      "comparison": {
+        "geo": "EU27_2020",
+        "label": "União Europeia (UE-27)",
+        "latest": {
+          "period": "2025",
+          "value": 26.2,
+          "status": "p"
+        },
+        "history": [
+          {
+            "period": "2016",
+            "value": 17.978
+          },
+          {
+            "period": "2017",
+            "value": 18.411
+          },
+          {
+            "period": "2018",
+            "value": 19.096
+          },
+          {
+            "period": "2019",
+            "value": 19.887
+          },
+          {
+            "period": "2020",
+            "value": 22.038
+          },
+          {
+            "period": "2021",
+            "value": 21.897
+          },
+          {
+            "period": "2022",
+            "value": 23.003
+          },
+          {
+            "period": "2023",
+            "value": 24.579
+          },
+          {
+            "period": "2024",
+            "value": 25.241
+          },
+          {
+            "period": "2025",
+            "value": 26.2,
+            "status": "p"
+          }
+        ],
+        "common_period": "2025",
+        "portugal": {
+          "period": "2025",
+          "value": 36.7,
+          "status": "p"
+        },
+        "eu": {
+          "period": "2025",
+          "value": 26.2,
+          "status": "p"
+        }
+      },
       "category": "environment",
       "frequency": "annual"
     }
