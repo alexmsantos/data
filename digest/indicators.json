@@ -1063,6 +1063,464 @@
       ],
       "category": "society",
       "frequency": "annual"
+    },
+    "youth_unemployment": {
+      "label": "Desemprego jovem",
+      "unit": "%",
+      "source": "Eurostat",
+      "dataset": "une_rt_m",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=PT&lastTimePeriod=24&unit=PC_ACT&sex=T&age=Y_LT25&s_adj=SA&freq=M",
+      "latest": {
+        "period": "2026-10",
+        "value": 19.3
+      },
+      "previous": {
+        "period": "2026-09",
+        "value": 19.2
+      },
+      "history": [
+        {
+          "period": "2024-11",
+          "value": 21.0
+        },
+        {
+          "period": "2024-12",
+          "value": 20.5
+        },
+        {
+          "period": "2025-01",
+          "value": 20.3
+        },
+        {
+          "period": "2025-02",
+          "value": 20.7
+        },
+        {
+          "period": "2025-03",
+          "value": 20.4
+        },
+        {
+          "period": "2025-04",
+          "value": 19.7
+        },
+        {
+          "period": "2025-05",
+          "value": 19.5
+        },
+        {
+          "period": "2025-06",
+          "value": 19.0
+        },
+        {
+          "period": "2025-07",
+          "value": 19.4
+        },
+        {
+          "period": "2025-08",
+          "value": 18.8
+        },
+        {
+          "period": "2025-09",
+          "value": 18.6
+        },
+        {
+          "period": "2025-10",
+          "value": 18.9
+        },
+        {
+          "period": "2025-11",
+          "value": 18.8
+        },
+        {
+          "period": "2025-12",
+          "value": 18.5
+        },
+        {
+          "period": "2026-01",
+          "value": 18.3
+        },
+        {
+          "period": "2026-02",
+          "value": 18.5
+        },
+        {
+          "period": "2026-03",
+          "value": 19.0
+        },
+        {
+          "period": "2026-04",
+          "value": 17.9
+        },
+        {
+          "period": "2026-05",
+          "value": 19.8
+        },
+        {
+          "period": "2026-06",
+          "value": 19.9
+        },
+        {
+          "period": "2026-07",
+          "value": 21.0
+        },
+        {
+          "period": "2026-08",
+          "value": 19.9
+        },
+        {
+          "period": "2026-09",
+          "value": 19.2
+        },
+        {
+          "period": "2026-10",
+          "value": 19.3
+        }
+      ],
+      "category": "economy",
+      "frequency": "monthly"
+    },
+    "minimum_wage": {
+      "label": "Salário mínimo nacional (equivalente a 12 meses)",
+      "unit": "€",
+      "source": "Eurostat",
+      "dataset": "earn_mw_cur",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?lang=EN&geo=PT&lastTimePeriod=20&freq=S&currency=EUR",
+      "latest": {
+        "period": "2026-S2",
+        "value": 1073
+      },
+      "previous": {
+        "period": "2026-S1",
+        "value": 1073
+      },
+      "history": [
+        {
+          "period": "2017-S1",
+          "value": 650
+        },
+        {
+          "period": "2017-S2",
+          "value": 650
+        },
+        {
+          "period": "2018-S1",
+          "value": 677
+        },
+        {
+          "period": "2018-S2",
+          "value": 677
+        },
+        {
+          "period": "2019-S1",
+          "value": 700
+        },
+        {
+          "period": "2019-S2",
+          "value": 700
+        },
+        {
+          "period": "2020-S1",
+          "value": 741
+        },
+        {
+          "period": "2020-S2",
+          "value": 741
+        },
+        {
+          "period": "2021-S1",
+          "value": 776
+        },
+        {
+          "period": "2021-S2",
+          "value": 776
+        },
+        {
+          "period": "2022-S1",
+          "value": 823
+        },
+        {
+          "period": "2022-S2",
+          "value": 823
+        },
+        {
+          "period": "2023-S1",
+          "value": 887
+        },
+        {
+          "period": "2023-S2",
+          "value": 887
+        },
+        {
+          "period": "2024-S1",
+          "value": 957
+        },
+        {
+          "period": "2024-S2",
+          "value": 957
+        },
+        {
+          "period": "2025-S1",
+          "value": 1015
+        },
+        {
+          "period": "2025-S2",
+          "value": 1015
+        },
+        {
+          "period": "2026-S1",
+          "value": 1073
+        },
+        {
+          "period": "2026-S2",
+          "value": 1073
+        }
+      ],
+      "category": "economy",
+      "frequency": "semiannual"
+    },
+    "leaving_home_age": {
+      "label": "Idade de saída de casa dos pais",
+      "unit": "anos",
+      "source": "Eurostat",
+      "dataset": "yth_demo_030",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=AVG&sex=T",
+      "latest": {
+        "period": "2025",
+        "value": 28.8
+      },
+      "previous": {
+        "period": "2024",
+        "value": 28.9
+      },
+      "history": [
+        {
+          "period": "2016",
+          "value": 29.0
+        },
+        {
+          "period": "2017",
+          "value": 29.1
+        },
+        {
+          "period": "2018",
+          "value": 28.8
+        },
+        {
+          "period": "2019",
+          "value": 28.9
+        },
+        {
+          "period": "2020",
+          "value": 29.9
+        },
+        {
+          "period": "2021",
+          "value": 33.3,
+          "status": "b"
+        },
+        {
+          "period": "2022",
+          "value": 30.1
+        },
+        {
+          "period": "2023",
+          "value": 29.0
+        },
+        {
+          "period": "2024",
+          "value": 28.9
+        },
+        {
+          "period": "2025",
+          "value": 28.8
+        }
+      ],
+      "category": "housing",
+      "frequency": "annual"
+    },
+    "gender_pay_gap": {
+      "label": "Desigualdade salarial entre homens e mulheres",
+      "unit": "%",
+      "source": "Eurostat",
+      "dataset": "earn_gr_gpgr2",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_gr_gpgr2?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&nace_r2=B-S_X_O",
+      "latest": {
+        "period": "2024",
+        "value": 7,
+        "status": "p"
+      },
+      "previous": {
+        "period": "2023",
+        "value": 8.6,
+        "status": "p"
+      },
+      "history": [
+        {
+          "period": "2015",
+          "value": 16.0
+        },
+        {
+          "period": "2016",
+          "value": 13.9
+        },
+        {
+          "period": "2017",
+          "value": 10.8
+        },
+        {
+          "period": "2018",
+          "value": 8.9
+        },
+        {
+          "period": "2019",
+          "value": 9.4
+        },
+        {
+          "period": "2020",
+          "value": 8.3
+        },
+        {
+          "period": "2021",
+          "value": 7.1
+        },
+        {
+          "period": "2022",
+          "value": 6.3
+        },
+        {
+          "period": "2023",
+          "value": 8.6,
+          "status": "p"
+        },
+        {
+          "period": "2024",
+          "value": 7,
+          "status": "p"
+        }
+      ],
+      "category": "society",
+      "frequency": "annual"
+    },
+    "early_school_leaving": {
+      "label": "Abandono escolar precoce",
+      "unit": "%",
+      "source": "Eurostat",
+      "dataset": "edat_lfse_14",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&sex=T&age=Y18-24&wstatus=POP",
+      "latest": {
+        "period": "2025",
+        "value": 6.1
+      },
+      "previous": {
+        "period": "2024",
+        "value": 6.6
+      },
+      "history": [
+        {
+          "period": "2016",
+          "value": 13.9
+        },
+        {
+          "period": "2017",
+          "value": 12.6
+        },
+        {
+          "period": "2018",
+          "value": 11.6
+        },
+        {
+          "period": "2019",
+          "value": 10.5
+        },
+        {
+          "period": "2020",
+          "value": 9.1
+        },
+        {
+          "period": "2021",
+          "value": 6.4,
+          "status": "b"
+        },
+        {
+          "period": "2022",
+          "value": 6.3
+        },
+        {
+          "period": "2023",
+          "value": 8.1
+        },
+        {
+          "period": "2024",
+          "value": 6.6
+        },
+        {
+          "period": "2025",
+          "value": 6.1
+        }
+      ],
+      "category": "society",
+      "frequency": "annual"
+    },
+    "renewable_energy": {
+      "label": "Energias renováveis",
+      "unit": "%",
+      "source": "Eurostat",
+      "dataset": "nrg_ind_ren",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&nrg_bal=REN",
+      "latest": {
+        "period": "2025",
+        "value": 36.7,
+        "status": "p"
+      },
+      "previous": {
+        "period": "2024",
+        "value": 36.319
+      },
+      "history": [
+        {
+          "period": "2016",
+          "value": 30.864
+        },
+        {
+          "period": "2017",
+          "value": 30.611
+        },
+        {
+          "period": "2018",
+          "value": 30.203
+        },
+        {
+          "period": "2019",
+          "value": 30.623
+        },
+        {
+          "period": "2020",
+          "value": 33.982
+        },
+        {
+          "period": "2021",
+          "value": 33.982
+        },
+        {
+          "period": "2022",
+          "value": 34.675
+        },
+        {
+          "period": "2023",
+          "value": 35.154
+        },
+        {
+          "period": "2024",
+          "value": 36.319
+        },
+        {
+          "period": "2025",
+          "value": 36.7,
+          "status": "p"
+        }
+      ],
+      "category": "environment",
+      "frequency": "annual"
     }
   }
 }
