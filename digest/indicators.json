@@ -125,12 +125,12 @@
       "dataset": "une_rt_m",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=PT&lastTimePeriod=24&unit=PC_ACT&sex=T&age=TOTAL&s_adj=SA&freq=M",
       "latest": {
-        "period": "2026-09",
-        "value": 5.6
+        "period": "2026-10",
+        "value": 5.7
       },
       "previous": {
-        "period": "2026-08",
-        "value": 5.6
+        "period": "2026-09",
+        "value": 5.5
       },
       "history": [
         {
@@ -171,7 +171,7 @@
         },
         {
           "period": "2025-08",
-          "value": 5.8
+          "value": 5.9
         },
         {
           "period": "2025-09",
@@ -223,7 +223,11 @@
         },
         {
           "period": "2026-09",
-          "value": 5.6
+          "value": 5.5
+        },
+        {
+          "period": "2026-10",
+          "value": 5.7
         }
       ],
       "category": "economy",
@@ -238,7 +242,7 @@
       "latest": {
         "period": "2026-Q3",
         "value": 2.4,
-        "status": "e"
+        "status": "p"
       },
       "previous": {
         "period": "2026-Q2",
@@ -331,7 +335,7 @@
         {
           "period": "2026-Q3",
           "value": 2.4,
-          "status": "e"
+          "status": "p"
         }
       ],
       "category": "economy",
@@ -840,6 +844,224 @@
         }
       ],
       "category": "economy",
+      "frequency": "annual"
+    },
+    "public_debt": {
+      "label": "Dívida pública (% do PIB)",
+      "unit": "%",
+      "source": "Eurostat",
+      "dataset": "gov_10q_ggdebt",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?lang=EN&geo=PT&lastTimePeriod=20&freq=Q&unit=PC_GDP&sector=S13&na_item=GD",
+      "latest": {
+        "period": "2026-Q2",
+        "value": 92.5,
+        "status": "p"
+      },
+      "previous": {
+        "period": "2026-Q1",
+        "value": 90.4,
+        "status": "p"
+      },
+      "history": [
+        {
+          "period": "2021-Q3",
+          "value": 127.9
+        },
+        {
+          "period": "2021-Q4",
+          "value": 123.9
+        },
+        {
+          "period": "2022-Q1",
+          "value": 123.4
+        },
+        {
+          "period": "2022-Q2",
+          "value": 121.5
+        },
+        {
+          "period": "2022-Q3",
+          "value": 117.7
+        },
+        {
+          "period": "2022-Q4",
+          "value": 111.2
+        },
+        {
+          "period": "2023-Q1",
+          "value": 110.8
+        },
+        {
+          "period": "2023-Q2",
+          "value": 108.2
+        },
+        {
+          "period": "2023-Q3",
+          "value": 105.4
+        },
+        {
+          "period": "2023-Q4",
+          "value": 96.9
+        },
+        {
+          "period": "2024-Q1",
+          "value": 98.1
+        },
+        {
+          "period": "2024-Q2",
+          "value": 98.9
+        },
+        {
+          "period": "2024-Q3",
+          "value": 95.5
+        },
+        {
+          "period": "2024-Q4",
+          "value": 93.0
+        },
+        {
+          "period": "2025-Q1",
+          "value": 94.3
+        },
+        {
+          "period": "2025-Q2",
+          "value": 95.9
+        },
+        {
+          "period": "2025-Q3",
+          "value": 96.9
+        },
+        {
+          "period": "2025-Q4",
+          "value": 89.2
+        },
+        {
+          "period": "2026-Q1",
+          "value": 90.4,
+          "status": "p"
+        },
+        {
+          "period": "2026-Q2",
+          "value": 92.5,
+          "status": "p"
+        }
+      ],
+      "category": "economy",
+      "frequency": "quarterly"
+    },
+    "net_migration": {
+      "label": "Saldo migratório (com ajustamento estatístico)",
+      "unit": "pessoas",
+      "source": "Eurostat",
+      "dataset": "demo_gind",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=EN&geo=PT&lastTimePeriod=10&freq=A&indic_de=CNMIGRAT",
+      "latest": {
+        "period": "2025",
+        "value": 70862
+      },
+      "previous": {
+        "period": "2024",
+        "value": 216629
+      },
+      "history": [
+        {
+          "period": "2017",
+          "value": 14896
+        },
+        {
+          "period": "2018",
+          "value": 23757
+        },
+        {
+          "period": "2019",
+          "value": 67163
+        },
+        {
+          "period": "2020",
+          "value": 35091
+        },
+        {
+          "period": "2021",
+          "value": 72079
+        },
+        {
+          "period": "2022",
+          "value": 371277,
+          "status": "b"
+        },
+        {
+          "period": "2023",
+          "value": 307288
+        },
+        {
+          "period": "2024",
+          "value": 216629
+        },
+        {
+          "period": "2025",
+          "value": 70862
+        }
+      ],
+      "category": "demography",
+      "frequency": "annual"
+    },
+    "poverty_risk": {
+      "label": "Taxa de risco de pobreza",
+      "unit": "%",
+      "source": "Eurostat",
+      "dataset": "ilc_li02",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?lang=EN&geo=PT&lastTimePeriod=10&freq=A&unit=PC&sex=T&age=TOTAL&statinfo=MED_EI&rskpovth=B_60",
+      "latest": {
+        "period": "2025",
+        "value": 15.4
+      },
+      "previous": {
+        "period": "2024",
+        "value": 16.6
+      },
+      "history": [
+        {
+          "period": "2016",
+          "value": 19.0
+        },
+        {
+          "period": "2017",
+          "value": 18.3
+        },
+        {
+          "period": "2018",
+          "value": 17.3
+        },
+        {
+          "period": "2019",
+          "value": 17.2
+        },
+        {
+          "period": "2020",
+          "value": 16.2
+        },
+        {
+          "period": "2021",
+          "value": 18.4
+        },
+        {
+          "period": "2022",
+          "value": 16.4
+        },
+        {
+          "period": "2023",
+          "value": 17.0
+        },
+        {
+          "period": "2024",
+          "value": 16.6
+        },
+        {
+          "period": "2025",
+          "value": 15.4
+        }
+      ],
+      "category": "society",
       "frequency": "annual"
     }
   }
