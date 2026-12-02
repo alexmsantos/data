@@ -1,6 +1,7 @@
 name: Fetch News Digest PT
 on:
   repository_dispatch:
+    types: ['Fetch News Digest PT']
   #workflow_dispatch:
   #schedule:
   #  - cron:  '*/8 6-23 * * *'
