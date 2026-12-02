@@ -1,10 +1,31 @@
 {
-   "title": "Notícias ao Minuto - País",
+   "title": "Notícias ao Minuto - Mundo",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/mundo/3093338/pobreza-em-franca-atinge-niveis-recorde-antes-das-eleicoes-presidenciais#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Pobreza em França atinge níveis recorde antes das eleições presidenciais",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/mundo/3093338/pobreza-em-franca-atinge-niveis-recorde-antes-das-eleicoes-presidenciais#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796219051000,
+         "created": 1796219051000,
+         "category": "Mundo",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b1020e08eac5.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/pais/3093333/igreja-catolica-preocupada-com-instabilidade-nas-cadeias-devido-a-greve-dos-guardas#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Igreja católica preocupada com instabilidade nas cadeias devido a greve dos guardas",
@@ -83,6 +104,27 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_5d9731c492b70.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
+      {
+         "id": "https://www.noticiasaominuto.com/desporto/3093336/rui-costa-ouvir-alguem-do-fc-porto-falar-em-lei-e-de-rir#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Rui Costa: \"Ouvir alguém do FC Porto falar em lei é de rir\"",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/desporto/3093336/rui-costa-ouvir-alguem-do-fc-porto-falar-em-lei-e-de-rir#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796218341000,
+         "created": 1796218341000,
+         "category": "Desporto",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6a0e23c03b6ee.webp",
                "type": "image/jpeg",
                "length": "0"
             }
@@ -10247,48 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_68ec31c67bbee.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/mundo/3092673/vacina-contra-hepatite-b-entra-no-calendario-de-vacinacao-em-mocambique#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Vacina contra Hepatite B entra no calendário de vacinação em Moçambique",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/mundo/3092673/vacina-contra-hepatite-b-entra-no-calendario-de-vacinacao-em-mocambique#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796071019000,
-         "created": 1796071019000,
-         "category": "Mundo",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b0dde6f509ee.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/pais/3092669/montemor-o-velho-aprovou-por-maioria-orcamento-de-49-1-me#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Montemor-o-Velho aprovou por maioria orçamento de 49,1 milhões ",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/pais/3092669/montemor-o-velho-aprovou-por-maioria-orcamento-de-49-1-me#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796070891000,
-         "created": 1796070891000,
-         "category": "País",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b048838782e4.webp?crop_params=eyJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjk2MCwiY3JvcEhlaWdodCI6MTcwNywiY3JvcFgiOjQ4NCwiY3JvcFkiOjB9fQ==",
                "type": "image/jpeg",
                "length": "0"
             }
