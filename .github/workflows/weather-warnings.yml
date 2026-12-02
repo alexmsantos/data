@@ -2,6 +2,8 @@ name: Fetch IPMA weather warnings
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: ['Fetch IPMA weather warnings']
   schedule:
     - cron: '20 * * * *'
 
@@ -35,12 +37,29 @@ jobs:
         if: github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
+          SLOT_START: ${{ github.event.client_payload.slot_start }}
         run: |
           published_at=$(timeout 8s gh api --method GET "repos/$GITHUB_REPOSITORY/commits" \
             -f sha=main -f path=weather-warnings.json -F per_page=1 \
             --jq '.[0].commit.committer.date // empty')
-          if [[ -z "$published_at" ]] || (( $(date +%s) - $(date -d "$published_at" +%s) >= 3600 )); then
+          now=$(date +%s)
+          cutoff=$((now - 3600 + 1))
+          if [[ "$GITHUB_EVENT_NAME" == repository_dispatch ]]; then
+            if [[ ! "$SLOT_START" =~ ^[1-9][0-9]{9}$ ]] ||
+              (( SLOT_START % 3600 != 1500 || SLOT_START > now + 60 )); then
+              echo "::error::Invalid scheduler publication slot."
+              exit 1
+            fi
+            if (( SLOT_START + 3600 <= now )); then
+              echo "Skipping an expired scheduler publication slot."
+              exit 0
+            fi
+            cutoff=$((SLOT_START - 60))
+          fi
+          if [[ -z "$published_at" ]] || (( $(date -d "$published_at" +%s) < cutoff )); then
             echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Publication already exists for this refresh window."
           fi
       - uses: actions/checkout@v5
         if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
