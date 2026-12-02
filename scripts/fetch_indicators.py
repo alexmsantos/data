@@ -18,9 +18,12 @@ SERIES = {
     "house_prices": ("prc_hpi_q", "Preços das casas — variação homóloga", {"freq": "Q", "unit": "RCH_A", "purchase": "TOTAL"}, 20),
     "rents": ("prc_hicp_minr", "Rendas — variação homóloga", {"unit": "RCH_A", "coicop18": "CP041"}, 24),
     "annual_salary": ("nama_10_fte", "Salário médio anual (tempo inteiro)", {"freq": "A", "unit": "EUR"}, 10),
+    "public_debt": ("gov_10q_ggdebt", "Dívida pública (% do PIB)", {"freq": "Q", "unit": "PC_GDP", "sector": "S13", "na_item": "GD"}, 20),
+    "net_migration": ("demo_gind", "Saldo migratório (com ajustamento estatístico)", {"freq": "A", "indic_de": "CNMIGRAT"}, 10),
+    "poverty_risk": ("ilc_li02", "Taxa de risco de pobreza", {"freq": "A", "unit": "PC", "sex": "T", "age": "TOTAL", "statinfo": "MED_EI", "rskpovth": "B_60"}, 10),
 }
-UNITS = {"population": "habitantes", "birth_rate": "‰", "fertility": "filhos por mulher", "life_expectancy": "anos", "annual_salary": "€"}
-GROUPS = {"population": "demography", "birth_rate": "demography", "fertility": "demography", "life_expectancy": "demography", "house_prices": "housing", "rents": "housing"}
+UNITS = {"net_migration": "pessoas", "population": "habitantes", "birth_rate": "‰", "fertility": "filhos por mulher", "life_expectancy": "anos", "annual_salary": "€"}
+GROUPS = {"net_migration": "demography", "poverty_risk": "society", "population": "demography", "birth_rate": "demography", "fertility": "demography", "life_expectancy": "demography", "house_prices": "housing", "rents": "housing"}
 CORE = {"inflation", "unemployment", "gdp"}
 
 def fetch(item):
@@ -71,7 +74,7 @@ def main():
         raise ValueError("Missing core indicators; existing file left untouched")
     for key, row in indicators.items():
         row["category"] = GROUPS.get(key, "economy")
-        row["frequency"] = "monthly" if key in {"inflation", "unemployment", "rents"} else "quarterly" if key in {"gdp", "house_prices"} else "annual"
+        row["frequency"] = "monthly" if key in {"inflation", "unemployment", "rents"} else "quarterly" if key in {"gdp", "house_prices", "public_debt"} else "annual"
     print(f"Available indicators: {len(indicators)} of {len(SERIES)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({"country": "PT", "indicators": indicators}, ensure_ascii=False, indent=2) + "\n"
