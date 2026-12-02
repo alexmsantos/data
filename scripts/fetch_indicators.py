@@ -32,35 +32,59 @@ UNITS = {"minimum_wage": "€", "leaving_home_age": "anos", "net_migration": "pe
 GROUPS = {"leaving_home_age": "housing", "gender_pay_gap": "society", "early_school_leaving": "society", "renewable_energy": "environment", "net_migration": "demography", "poverty_risk": "society", "population": "demography", "birth_rate": "demography", "fertility": "demography", "life_expectancy": "demography", "house_prices": "housing", "rents": "housing"}
 CORE = {"inflation", "unemployment", "gdp"}
 
+EU_EXCLUDED = {"population", "net_migration", "minimum_wage"}
+
+def category_index(data, dim):
+    idx = data["dimension"][dim]["category"]["index"]
+    return {v: i for i, v in enumerate(idx)} if isinstance(idx, list) else idx
+
+def extract_history(data, geo):
+    ids, sizes = data["id"], data["size"]
+    geos = category_index(data, "geo")
+    if geo not in geos:
+        return []
+    values, status = data["value"], data.get("status", {})
+    history = []
+    for period, i in sorted(category_index(data, "time").items()):
+        position = 0
+        for dim, size in zip(ids, sizes):
+            coord = i if dim == "time" else geos[geo] if dim == "geo" else 0
+            position = position * size + coord
+        value = values[position] if isinstance(values, list) and position < len(values) else values.get(str(position)) if isinstance(values, dict) else None
+        if isinstance(value, (int, float)) and math.isfinite(value):
+            row = {"period": period, "value": value}
+            flag = status.get(str(position)) if isinstance(status, dict) else status[position] if isinstance(status, list) and position < len(status) else None
+            if flag:
+                row["status"] = flag
+            history.append(row)
+    return history
+
 def fetch(item):
     key, (dataset, label, filters, limit) = item
-    url = BASE + dataset + "?" + urlencode({"lang": "EN", "geo": "PT", "lastTimePeriod": limit, **filters})
+    geos = ["PT"] if key in EU_EXCLUDED else ["PT", "EU27_2020"]
+    url = BASE + dataset + "?" + urlencode({"lang": "EN", "geo": geos, "lastTimePeriod": limit, **filters}, doseq=True)
     with urlopen(Request(url, headers={"User-Agent": "UltimaHora/1.0"}), timeout=20) as response:
         data = json.load(response)
     ids, sizes = data["id"], data["size"]
-    t = ids.index("time")
-    if any(n != 1 for i, n in enumerate(sizes) if i != t):
-        raise ValueError(f"{key}: unexpected dimensions {dict(zip(ids, sizes))}; categories: { {d: data['dimension'][d]['category']['index'] for d in ids if d != 'time'} }")
-    for dimension, expected in {"geo": "PT", **filters}.items():
-        categories = data["dimension"][dimension]["category"]["index"]
-        if list(categories) != [expected]:
-            raise ValueError(f"{key}: unexpected {dimension}: {categories}")
-    idx = data["dimension"]["time"]["category"]["index"]
-    if isinstance(idx, list):
-        idx = {period: i for i, period in enumerate(idx)}
-    values = data["value"]
-    status = data.get("status", {})
-    history = []
-    for period, i in sorted(idx.items()):
-        value = values[i] if isinstance(values, list) else values.get(str(i))
-        if isinstance(value, (int, float)) and math.isfinite(value):
-            row = {"period": period, "value": value}
-            if isinstance(status, dict) and str(i) in status:
-                row["status"] = status[str(i)]
-            history.append(row)
+    if any(n != 1 for d, n in zip(ids, sizes) if d not in {"time", "geo"}):
+        raise ValueError(f"{key}: unexpected dimensions {dict(zip(ids, sizes))}")
+    for dimension, expected in filters.items():
+        if list(category_index(data, dimension)) != [expected]:
+            raise ValueError(f"{key}: unexpected {dimension}")
+    returned_geos = set(category_index(data, "geo"))
+    if "PT" not in returned_geos or not returned_geos.issubset(geos):
+        raise ValueError(f"{key}: unexpected geography {returned_geos}")
+    history = extract_history(data, "PT")
     if len(history) < 2:
         raise ValueError(f"{key}: insufficient valid observations")
-    return key, {"label": label, "unit": UNITS.get(key, "%"), "source": "Eurostat", "dataset": dataset, "url": url, "latest": history[-1], "previous": history[-2], "history": history}
+    result = {"label": label, "unit": UNITS.get(key, "%"), "source": "Eurostat", "dataset": dataset, "url": url, "latest": history[-1], "previous": history[-2], "history": history}
+    eu = extract_history(data, "EU27_2020")
+    if len(eu) >= 2:
+        common = set(row["period"] for row in history) & set(row["period"] for row in eu)
+        if common:
+            period = max(common)
+            result["comparison"] = {"geo": "EU27_2020", "label": "União Europeia (UE-27)", "latest": eu[-1], "history": eu, "common_period": period, "portugal": next(row for row in history if row["period"] == period), "eu": next(row for row in eu if row["period"] == period)}
+    return key, result
 
 def main():
     path = Path("digest/indicators.json")
