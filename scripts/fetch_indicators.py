@@ -21,9 +21,15 @@ SERIES = {
     "public_debt": ("gov_10q_ggdebt", "Dívida pública (% do PIB)", {"freq": "Q", "unit": "PC_GDP", "sector": "S13", "na_item": "GD"}, 20),
     "net_migration": ("demo_gind", "Saldo migratório (com ajustamento estatístico)", {"freq": "A", "indic_de": "CNMIGRAT"}, 10),
     "poverty_risk": ("ilc_li02", "Taxa de risco de pobreza", {"freq": "A", "unit": "PC", "sex": "T", "age": "TOTAL", "statinfo": "MED_EI", "rskpovth": "B_60"}, 10),
+    "youth_unemployment": ("une_rt_m", "Desemprego jovem", {"unit": "PC_ACT", "sex": "T", "age": "Y_LT25", "s_adj": "SA", "freq": "M"}, 24),
+    "minimum_wage": ("earn_mw_cur", "Salário mínimo nacional (equivalente a 12 meses)", {"freq": "S", "currency": "EUR"}, 20),
+    "leaving_home_age": ("yth_demo_030", "Idade de saída de casa dos pais", {"freq": "A", "unit": "AVG", "sex": "T"}, 10),
+    "gender_pay_gap": ("earn_gr_gpgr2", "Desigualdade salarial entre homens e mulheres", {"freq": "A", "unit": "PC", "nace_r2": "B-S_X_O"}, 10),
+    "early_school_leaving": ("edat_lfse_14", "Abandono escolar precoce", {"freq": "A", "unit": "PC", "sex": "T", "age": "Y18-24", "wstatus": "POP"}, 10),
+    "renewable_energy": ("nrg_ind_ren", "Energias renováveis", {"freq": "A", "unit": "PC", "nrg_bal": "REN"}, 10),
 }
-UNITS = {"net_migration": "pessoas", "population": "habitantes", "birth_rate": "‰", "fertility": "filhos por mulher", "life_expectancy": "anos", "annual_salary": "€"}
-GROUPS = {"net_migration": "demography", "poverty_risk": "society", "population": "demography", "birth_rate": "demography", "fertility": "demography", "life_expectancy": "demography", "house_prices": "housing", "rents": "housing"}
+UNITS = {"minimum_wage": "€", "leaving_home_age": "anos", "net_migration": "pessoas", "population": "habitantes", "birth_rate": "‰", "fertility": "filhos por mulher", "life_expectancy": "anos", "annual_salary": "€"}
+GROUPS = {"leaving_home_age": "housing", "gender_pay_gap": "society", "early_school_leaving": "society", "renewable_energy": "environment", "net_migration": "demography", "poverty_risk": "society", "population": "demography", "birth_rate": "demography", "fertility": "demography", "life_expectancy": "demography", "house_prices": "housing", "rents": "housing"}
 CORE = {"inflation", "unemployment", "gdp"}
 
 def fetch(item):
@@ -66,7 +72,7 @@ def main():
         except Exception as exc:
             print(f"::warning::{item[0]}: {exc}", file=sys.stderr)
             return item[0], None
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         for key, result in pool.map(safe_fetch, SERIES.items()):
             if result is not None:
                 indicators[key] = result
@@ -74,7 +80,7 @@ def main():
         raise ValueError("Missing core indicators; existing file left untouched")
     for key, row in indicators.items():
         row["category"] = GROUPS.get(key, "economy")
-        row["frequency"] = "monthly" if key in {"inflation", "unemployment", "rents"} else "quarterly" if key in {"gdp", "house_prices", "public_debt"} else "annual"
+        row["frequency"] = "monthly" if key in {"inflation", "unemployment", "rents", "youth_unemployment"} else "quarterly" if key in {"gdp", "house_prices", "public_debt"} else "semiannual" if key == "minimum_wage" else "annual"
     print(f"Available indicators: {len(indicators)} of {len(SERIES)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({"country": "PT", "indicators": indicators}, ensure_ascii=False, indent=2) + "\n"
