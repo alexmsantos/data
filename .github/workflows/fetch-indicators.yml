@@ -1,15 +1,18 @@
 name: Fetch Indicators
+run-name: ${{ github.event_name == 'repository_dispatch' && format('Indicadores {0}', github.event.client_payload.indicators_day) || 'Fetch Indicators' }}
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: ['Fetch Indicators']
   schedule:
     - cron: '23 7 * * *'
   push:
     branches: [main]
     paths:
       - scripts/fetch_indicators.py
-      - .github/workflows/fetch-indicators.yml
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: fetch-indicators-main
   cancel-in-progress: false
@@ -18,15 +21,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Check daily indicator publication
+        id: freshness
+        if: github.event_name == 'repository_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDICATORS_DAY: ${{ github.event.client_payload.indicators_day }}
+        shell: bash
+        run: |
+          if [[ ! "$INDICATORS_DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] ||
+            [[ "$(date -u -d "$INDICATORS_DAY" +%F)" != "$INDICATORS_DAY" ]]; then
+            echo "::error::Invalid indicator date."
+            exit 1
+          fi
+          previous=$(timeout 10s gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-indicators.yml/runs" \
+            -f branch=main -f event=repository_dispatch -f status=success \
+            -f created=">=${INDICATORS_DAY}T07:24:00Z" -F per_page=100 \
+            --jq ".workflow_runs[] | select(.display_title == \"Indicadores $INDICATORS_DAY\") | .id")
+          if [[ -z "$previous" ]]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Indicators already updated for $INDICATORS_DAY."
+          fi
       - uses: actions/checkout@v4
+        if: github.event_name != 'repository_dispatch' || steps.freshness.outputs.due == 'true'
         with:
           sparse-checkout: |
             scripts/fetch_indicators.py
             digest/indicators.json
           sparse-checkout-cone-mode: false
       - name: Fetch official data
+        if: github.event_name != 'repository_dispatch' || steps.freshness.outputs.due == 'true'
         run: python3 scripts/fetch_indicators.py
       - name: Publish only changed data
+        if: github.event_name != 'repository_dispatch' || steps.freshness.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
