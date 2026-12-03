@@ -4,13 +4,6 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: ['Fetch weather for Última Hora']
-  schedule:
-    - cron: '10,40 * * * *'
-
-  workflow_run:
-    workflows: ['Fetch News Digest PT']
-    types: [completed]
-    branches: [main]
 permissions:
   contents: write
 
@@ -20,10 +13,6 @@ concurrency:
 
 jobs:
   fetch:
-    if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.event == 'repository_dispatch' &&
-      github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
