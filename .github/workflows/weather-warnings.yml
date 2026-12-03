@@ -81,3 +81,46 @@ jobs:
             echo "::warning::Weather warnings publication attempt $attempt failed."
           done
           exit 1
+
+  dispatch-indicators:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Dispatch indicators once per UTC day
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLOT_START: ${{ github.event.client_payload.slot_start }}
+        shell: bash
+        run: |
+          now=$(date -u +%s)
+          if [[ ! "$SLOT_START" =~ ^[1-9][0-9]{9}$ ]] ||
+            (( SLOT_START % 3600 != 1500 || SLOT_START > now + 60 )); then
+            echo "::error::Invalid IPMA scheduler publication slot."
+            exit 1
+          fi
+
+          # A daily window starts at 07:25 UTC. Later sends can repair a failed
+          # or missed dispatch, while replays from a previous window expire.
+          day_offset=$((7 * 3600 + 25 * 60))
+          day=$(date -u -d "@$((SLOT_START - day_offset))" +%F)
+          current_day=$(date -u -d "@$((now + 60 - day_offset))" +%F)
+          if [[ "$day" != "$current_day" ]]; then
+            echo "Skipping expired indicator window $day."
+            exit 0
+          fi
+
+          existing=$(timeout 10s gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-indicators.yml/runs" \
+            -f branch=main -f event=repository_dispatch -f created=">=${day}T07:24:00Z" -F per_page=100 \
+            --jq ".workflow_runs[] | select(.display_title == \"Indicadores $day\" and (.status != \"completed\" or .conclusion == \"success\")) | .id")
+          if [[ -n "$existing" ]]; then
+            echo "Indicators already dispatched for $day."
+            exit 0
+          fi
+
+          jq -n --arg day "$day" '{event_type:"Fetch Indicators",client_payload:{indicators_day:$day}}' |
+            timeout 10s gh api --silent --method POST "repos/$GITHUB_REPOSITORY/dispatches" --input -
+          echo "GitHub accepted the indicators dispatch for $day."
