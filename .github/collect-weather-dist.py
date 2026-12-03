@@ -4,10 +4,13 @@ import argparse
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 import json
 import math
 import os
 from pathlib import Path
+import socket
+import ssl
 import sys
 import tempfile
 import time
@@ -62,13 +65,20 @@ FORECAST_DAYS = 3
 SCHEMA_VERSION = 1
 
 
+class ForecastValidationError(ValueError):
+    """Validation failure with a fixed, safe diagnostic."""
+
+
 def number(value):
-    return type(value) in (int, float) and math.isfinite(value)
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def instant(timestamp):
     if type(timestamp) is not int:
-        raise ValueError("Expected a Unix timestamp")
+        raise ForecastValidationError("Expected a Unix timestamp")
     return datetime.fromtimestamp(timestamp, timezone.utc)
 
 
@@ -81,17 +91,17 @@ def normalize(place, raw):
     daily = raw["daily"]
     times = daily["time"]
     if len(times) != FORECAST_DAYS or any(len(daily[field]) != len(times) for field in DAILY):
-        raise ValueError("Incomplete daily forecast")
+        raise ForecastValidationError("Incomplete daily forecast")
     if not all(number(current[field]) for field in CURRENT) or current["is_day"] not in (0, 1):
-        raise ValueError("Invalid current conditions")
+        raise ForecastValidationError("Invalid current conditions")
     zone = ZoneInfo(place.time_zone)
     response_offset = raw["utc_offset_seconds"]
     if type(response_offset) is not int:
-        raise ValueError("Invalid UTC offset")
+        raise ForecastValidationError("Invalid UTC offset")
     response_zone = timezone(timedelta(seconds=response_offset))
     current_time = instant(current["time"])
     if current_time > datetime.now(timezone.utc) + timedelta(hours=1):
-        raise ValueError("Future observation")
+        raise ForecastValidationError("Future observation")
     forecast = []
     for index, timestamp in enumerate(times):
         # Daily timestamps encode the forecast date in the API's fixed offset.
@@ -104,7 +114,7 @@ def normalize(place, raw):
                 or instant(sunrise).astimezone(zone).date() != date
                 or instant(sunset).astimezone(zone).date() != date or sunrise >= sunset
                 or (forecast and date.isoformat() <= forecast[-1]["date"])):
-            raise ValueError("Invalid daily forecast")
+            raise ForecastValidationError("Invalid daily forecast")
         forecast.append({
             "date": date.isoformat(), "weathercode": code, "min": low, "max": high,
             "sunrise": iso(sunrise), "sunset": iso(sunset),
@@ -137,12 +147,33 @@ def read_response(places, raw):
             continue
         try:
             updates[place.id] = normalize(place, candidates[0])
-        except (KeyError, TypeError, ValueError, OverflowError, OSError):
-            print(f"Invalid weather record for {place.id}", file=sys.stderr)
+        except ForecastValidationError as error:
+            print(f"Weather validation failed for {place.id}: {error}", file=sys.stderr)
+        except (KeyError, TypeError, ValueError, OverflowError, OSError) as error:
+            print(f"Weather validation failed for {place.id}: {type(error).__name__}", file=sys.stderr)
     return updates
 
 
-def download(places, deadline):
+def failure_result(error):
+    # Log only fixed categories and numeric HTTP codes. Exception strings,
+    # URLs, response headers and response bodies may contain credentials.
+    if isinstance(error, HTTPError):
+        return "rate_limited (HTTP 429)" if error.code == 429 else f"http_error (HTTP {error.code})"
+    reason = error.reason if isinstance(error, URLError) else error
+    if isinstance(reason, TimeoutError):
+        return "timeout"
+    if isinstance(reason, (socket.gaierror, socket.herror)):
+        return "dns_error"
+    if isinstance(reason, ssl.SSLError):
+        return "tls_error"
+    if isinstance(reason, (ConnectionError, URLError)) or isinstance(error, URLError):
+        return "connection_error"
+    if isinstance(reason, (ValueError, HTTPException)):
+        return "invalid_response"
+    return "connection_error"
+
+
+def download(places, deadline, attempt):
     api_key = os.environ.get("OPEN_METEO_API_KEY")
     host = "customer-api.open-meteo.com" if api_key else "api.open-meteo.com"
     params = {
@@ -156,9 +187,28 @@ def download(places, deadline):
         params["apikey"] = api_key
     remaining = deadline - time.monotonic()
     if remaining < 1:
+        print(f"Open-Meteo {attempt}: deadline exhausted before request", file=sys.stderr)
         raise TimeoutError
-    with urlopen(f"https://{host}/v1/forecast?{urlencode(params)}", timeout=min(8, remaining)) as response:
-        return read_response(places, json.load(response))
+    started = time.monotonic()
+    try:
+        with urlopen(f"https://{host}/v1/forecast?{urlencode(params)}", timeout=min(8, remaining)) as response:
+            raw = json.load(response)
+    except (OSError, ValueError, HTTPException) as error:
+        print(f"Open-Meteo {attempt}: {failure_result(error)}; "
+              f"{time.monotonic() - started:.2f}s; 0/{len(places)} valid", file=sys.stderr)
+        if isinstance(error, HTTPError):
+            error.close()
+        raise
+
+    if not isinstance(raw, (dict, list)) or (isinstance(raw, dict) and raw.get("error") is True):
+        updates, result = {}, "invalid_response"
+    else:
+        updates = read_response(places, raw)
+        result = "success" if len(updates) == len(places) else "partial" if updates else "validation_failed"
+    print(f"Open-Meteo {attempt}: {result}; "
+          f"{time.monotonic() - started:.2f}s; {len(updates)}/{len(places)} valid",
+          file=sys.stderr if result != "success" else sys.stdout)
+    return updates
 
 
 def collect():
@@ -167,17 +217,19 @@ def collect():
     rejected = False
     for attempt in range(2):
         try:
-            updates = download(LOCATIONS, deadline)
+            updates = download(LOCATIONS, deadline, f"batch attempt {attempt + 1}/2")
             break
         except HTTPError as error:
-            print(f"Open-Meteo returned HTTP {error.code}", file=sys.stderr)
             if error.code == 400:
                 rejected = True
                 break
             if error.code < 500:
                 return updates
         except (URLError, TimeoutError, ValueError):
-            print("Weather batch unavailable", file=sys.stderr)
+            pass
+        except (OSError, HTTPException):
+            # These failures previously terminated collection immediately.
+            return updates
         if attempt == 1:
             return updates
         time.sleep(1)
@@ -196,15 +248,14 @@ def collect():
         if deadline - time.monotonic() < 1:
             return False
         try:
-            updates.update(download(places, deadline))
+            updates.update(download(places, deadline, f"recovery ({places[0].time_zone})"))
         except HTTPError as error:
             if error.code != 400:
-                print(f"Weather recovery stopped at HTTP {error.code}", file=sys.stderr)
                 return False
             if len(places) > 1:
                 middle = len(places) // 2
                 return recover(places[:middle]) and recover(places[middle:])
-        except (URLError, TimeoutError, ValueError):
+        except (OSError, ValueError, HTTPException):
             return False
         return True
 
@@ -254,17 +305,29 @@ def main():
         updates = collect()
         missing = [place.id for place in LOCATIONS if place.id not in updates]
         if missing:
-            print("No new data for: " + ", ".join(missing), file=sys.stderr)
+            print("No valid response for: " + ", ".join(missing), file=sys.stderr)
         if not updates:
+            print(f"Weather collection failed: 0/{len(LOCATIONS)} valid locations; publication skipped",
+                  file=sys.stderr)
             return 1
         write_json(args.output, updates)
-        print(f"Collected {len(updates)}/{len(LOCATIONS)} locations")
+        result = "partial" if missing else "successful"
+        print(f"Weather collection {result}: {len(updates)}/{len(LOCATIONS)} valid locations")
     else:
         previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous.exists() else {
             "schemaVersion": SCHEMA_VERSION, "locations": {},
         }
         updates = json.loads(args.updates.read_text(encoding="utf-8"))
-        write_json(args.output, merge(previous, updates))
+        merged = merge(previous, updates)
+        old_locations = previous["locations"]
+        changed = sum(merged["locations"][place_id] != old_locations.get(place_id)
+                      for place_id in updates if place_id in merged["locations"])
+        write_json(args.output, merged)
+        if merged == previous:
+            print("Weather publication: valid collection, no data changes")
+        else:
+            print(f"Weather publication: {changed}/{len(LOCATIONS)} locations updated "
+                  f"from {len(updates)} valid responses")
     return 0
 
 
