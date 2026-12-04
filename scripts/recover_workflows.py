@@ -1,5 +1,7 @@
 """Read-only assessment by default. Only retry a typed, fully transient indicator failure."""
 import argparse
+from base64 import b64decode
+from hashlib import sha256
 from datetime import datetime, timedelta, timezone
 import io
 import json
@@ -23,11 +25,12 @@ def decision(run, siblings, status, now):
     if run["event"] != "repository_dispatch" or run["run_attempt"] != 1:
         return "not_first_automatic_attempt"
     if any(row["id"] != run["id"] and (row["status"] != "completed" or
-           (moment(row["created_at"]) > moment(run["created_at"]) and row["conclusion"] == "success"))
+           (moment(row["created_at"]) > moment(run["created_at"]) and
+            (row["conclusion"] == "success" or row["event"] == "repository_dispatch")))
            for row in siblings):
         return "active_or_newer_successful_run"
     age = now - moment(run["updated_at"])
-    if not timedelta(0) <= age <= timedelta(hours=3):
+    if not timedelta(0) <= age <= timedelta(minutes=40):
         return "outside_recovery_window"
     if name != "fetch-indicators":
         return "cause_not_confirmed"
@@ -98,9 +101,11 @@ def main():
     status = client.indicator_status(run) if name == "fetch-indicators" else None
     outcome = decision(run, siblings, status, datetime.now(timezone.utc))
     if run["run_attempt"] > 1 and name == "fetch-indicators":
-        outcome = ("recovery_verified_collection" if run["conclusion"] == "success" and status
-                   and status.get("successfulCollectionAt") and (status.get("updated") or status.get("unchanged"))
-                   else "recovery_requires_review")
+        outcome = "recovery_requires_review"
+        if run["conclusion"] == "success" and status and status.get("successfulCollectionAt") and status.get("snapshotSha256"):
+            snapshot = client.get("/contents/digest/indicators.json?ref=main")
+            if sha256(b64decode(snapshot["content"])).hexdigest() == status["snapshotSha256"]:
+                outcome = "recovery_verified_collection"
     elif safe and outcome == "eligible":
         # Re-read before mutation. The workflow concurrency group serializes this job.
         fresh = client.get(f"/actions/runs/{args.run_id}")

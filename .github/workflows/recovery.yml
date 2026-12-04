@@ -36,6 +36,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
         run: python3 scripts/recover_workflows.py "$RUN_ID"
+      - name: Notify when a retried collection cannot be verified
+        if: github.event_name == 'workflow_run' && steps.assess.outputs.outcome == 'recovery_requires_review'
+        run: |
+          echo "::error::Retried indicator collection requires review"
+          exit 1
 
   rerun:
     needs: assess

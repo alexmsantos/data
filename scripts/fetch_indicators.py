@@ -1,3 +1,4 @@
+from hashlib import sha256
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 import os
@@ -113,8 +114,10 @@ def main():
     for key, row in indicators.items():
         row["category"] = GROUPS.get(key, "economy")
         row["frequency"] = "monthly" if key in {"inflation", "unemployment", "rents", "youth_unemployment"} else "quarterly" if key in {"gdp", "house_prices", "public_debt"} else "semiannual" if key == "minimum_wage" else "annual"
+    payload = json.dumps({"country": "PT", "indicators": indicators}, ensure_ascii=False, indent=2) + "\n"
     summary = {
         "attemptedAt": attempted_at,
+        "snapshotSha256": sha256(payload.encode()).hexdigest() if success else None,
         "successfulCollectionAt": datetime.now(timezone.utc).isoformat() if success else None,
         "updated": sorted(key for key in success if indicators[key] != old.get(key)),
         "unchanged": sorted(key for key in success if indicators[key] == old.get(key)),
@@ -135,7 +138,6 @@ def main():
         raise ValueError("Missing core indicators; existing file left untouched")
     print(f"Available indicators: {len(indicators)} of {len(SERIES)}")
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps({"country": "PT", "indicators": indicators}, ensure_ascii=False, indent=2) + "\n"
     tmp = path.with_suffix(".tmp")
     tmp.write_text(payload, encoding="utf-8")
     tmp.replace(path)
