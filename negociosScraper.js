@@ -1,3 +1,4 @@
+const { parsePublication } = require('./scripts/news-time.cjs');
 const { writeFile } = require('node:fs/promises');
 const { join } = require('node:path');
 const cheerio = require('cheerio');
@@ -26,7 +27,7 @@ async function readFeed() {
     const item = $(element);
     const url = articleUrl(item.children('link').text().trim() || item.children('guid').text().trim());
     const title = item.children('title').text().trim();
-    const published = Date.parse(item.children('pubDate').text().trim());
+    const published = parsePublication(item.children('pubDate').text().trim());
     if (url && title && Number.isFinite(published)) {
       articles.set(url, {
         title,

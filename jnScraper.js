@@ -1,3 +1,4 @@
+const { parsePublication } = require('./scripts/news-time.cjs');
 const { execFile } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
 const { rename, rm, writeFile } = require('node:fs/promises');
@@ -22,7 +23,7 @@ async function download(url, retries = 2) {
 function normalizeArticles(entries, articleOrigin = origin) {
   const articles = new Map();
   for (const { title, href, date } of entries) {
-    const published = Date.parse(date);
+    const published = parsePublication(date);
     if (!title || !href || !Number.isFinite(published) || !URL.canParse(href, latest)) continue;
     const url = new URL(href, latest);
     if (url.origin !== articleOrigin) continue;

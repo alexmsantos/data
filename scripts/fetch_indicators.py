@@ -1,3 +1,6 @@
+from datetime import datetime, timezone
+from urllib.error import HTTPError, URLError
+import os
 import json
 import math
 from pathlib import Path
@@ -90,21 +93,46 @@ def main():
     path = Path("digest/indicators.json")
     old = json.loads(path.read_text(encoding="utf-8")).get("indicators", {}) if path.exists() else {}
     indicators = dict(old)
+    attempted_at = datetime.now(timezone.utc).isoformat()
+
     def safe_fetch(item):
         try:
-            return fetch(item)
+            return *fetch(item), None
         except Exception as exc:
-            print(f"::warning::{item[0]}: {exc}", file=sys.stderr)
-            return item[0], None
+            transient = (isinstance(exc, HTTPError) and exc.code in {500, 502, 503, 504}
+                         and not exc.headers.get("Retry-After")) or isinstance(exc, TimeoutError) or (
+                         isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError))
+            print(f"::warning::{item[0]}: {type(exc).__name__}", file=sys.stderr)
+            return item[0], None, "transient_upstream" if transient else "unclassified"
+
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for key, result in pool.map(safe_fetch, SERIES.items()):
-            if result is not None:
-                indicators[key] = result
-    if not CORE.issubset(indicators):
-        raise ValueError("Missing core indicators; existing file left untouched")
+        results = list(pool.map(safe_fetch, SERIES.items()))
+    failed = {key: error for key, _, error in results if error}
+    success = {key: row for key, row, _ in results if row is not None}
+    indicators.update(success)
     for key, row in indicators.items():
         row["category"] = GROUPS.get(key, "economy")
         row["frequency"] = "monthly" if key in {"inflation", "unemployment", "rents", "youth_unemployment"} else "quarterly" if key in {"gdp", "house_prices", "public_debt"} else "semiannual" if key == "minimum_wage" else "annual"
+    summary = {
+        "attemptedAt": attempted_at,
+        "successfulCollectionAt": datetime.now(timezone.utc).isoformat() if success else None,
+        "updated": sorted(key for key in success if indicators[key] != old.get(key)),
+        "unchanged": sorted(key for key in success if indicators[key] == old.get(key)),
+        "preserved": sorted(failed.keys() & old.keys()),
+        "failed": failed,
+        "referencePeriods": {key: row["latest"]["period"] for key, row in indicators.items()},
+    }
+    if status_path := os.getenv("INDICATORS_STATUS"):
+        Path(status_path).write_text(json.dumps(summary, ensure_ascii=False))
+    if step_summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(step_summary, "a") as output:
+            output.write("### Indicators collection\n\n```json\n" + json.dumps(summary, indent=2) + "\n```\n")
+    if not success:
+        if set(failed.values()) == {"transient_upstream"}:
+            print("ULTIMAHORA_RETRYABLE:INDICATORS_ALL_UPSTREAM_TRANSIENT")
+        raise SystemExit("No indicator series were collected. Existing data preserved.")
+    if not CORE.issubset(indicators):
+        raise ValueError("Missing core indicators; existing file left untouched")
     print(f"Available indicators: {len(indicators)} of {len(SERIES)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({"country": "PT", "indicators": indicators}, ensure_ascii=False, indent=2) + "\n"

@@ -50,7 +50,16 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Fetch official data
         if: github.event_name != 'repository_dispatch' || steps.freshness.outputs.due == 'true'
+        env:
+          INDICATORS_STATUS: ${{ runner.temp }}/indicator-status.json
         run: python3 scripts/fetch_indicators.py
+      - uses: actions/upload-artifact@v4
+        if: always() && (github.event_name != 'repository_dispatch' || steps.freshness.outputs.due == 'true')
+        with:
+          name: indicator-collection-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/indicator-status.json
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Publish only changed data
         if: github.event_name != 'repository_dispatch' || steps.freshness.outputs.due == 'true'
         run: |

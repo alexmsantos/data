@@ -1,3 +1,4 @@
+const { parsePublication } = require('./scripts/news-time.cjs');
 const { randomUUID } = require('node:crypto');
 const { rename, rm, writeFile } = require('node:fs/promises');
 const { join } = require('node:path');
@@ -34,7 +35,7 @@ function articleUrl(href) {
 }
 
 function publicationDate(value) {
-  const timestamp = Date.parse(value);
+  const timestamp = parsePublication(value);
   if (Number.isFinite(timestamp)) return new Date(timestamp).toISOString();
 }
 

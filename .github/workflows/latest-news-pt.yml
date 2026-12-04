@@ -56,21 +56,19 @@ jobs:
     - name: RSS to JSON Económico
       run: node rss-to-json--economico.js
       continue-on-error: true
-    - name: Fix Timezone Offset in eco.json
-      run: |-
-        sed -i 's/.000Z/+00:00/g' eco.json
-      continue-on-error: true
     - name: Download Público Feed
       run: |-
-        curl "https://www.publico.pt/api/list/ultimas?size=12?$(date +%s)" | jq '.[:10] | map(.title = .titulo | .date_published = .data | del(.titulo, .data)) | map({title, url, date_published, media: "Público"})' | jq -r tostring > digest/latest--publico.json
+        set -o pipefail
+        curl --fail --silent --show-error --max-time 10 "https://www.publico.pt/api/list/ultimas?size=12&ts=$(date +%s)" | jq '[.[:10][] | {title: .titulo, url, date_published: .data, media: "Público"}]' > digest/latest--publico.json
       continue-on-error: true
     - name: Download Observador Feed
       run: |-
-        curl "https://api.observador.pt/wp/lists/latest/?$(date +%s)" | jq '.[:10] | map(.date_published = .pubDate | del(.pubDate)) | map({title, links, date_published, media: "Observador"})' | jq -r tostring > digest/latest--observador.json
+        set -o pipefail
+        curl --fail --silent --show-error --max-time 10 "https://api.observador.pt/wp/lists/latest/?$(date +%s)" | jq '[.[:10][] | {title, url: .links.webUri, date_published: .pubDate, media: "Observador"}]' > digest/latest--observador.json
       continue-on-error: true
     - name: Edit eco.json
       run: |-
-        jq '[{title: ."0", url: ."1", date_published: ."2", media: "Eco"},{title: ."3", url: ."4", date_published: ."5", media: "Eco"},{title: ."6", url: ."7", date_published: ."8", media: "Eco"},{title: ."9", url: ."10", date_published: ."11", media: "Eco"},{title: ."12", url: ."13", date_published: ."14", media: "Eco"},{title: ."15", url: ."16", date_published: ."17", media: "Eco"},{title: ."18", url: ."19", date_published: ."20", media: "Eco"},{title: ."21", url: ."22", date_published: ."23", media: "Eco"},{title: ."24", url: ."25", date_published: ."26", media: "Eco"},{title: ."27", url: ."28", date_published: ."29", media: "Eco"}]' eco.json >digest/latest--eco.json
+        jq '[{title: ."0", url: ."1", date_published: ."2", media: "Eco"},{title: ."3", url: ."4", date_published: ."5", media: "Eco"},{title: ."6", url: ."7", date_published: ."8", media: "Eco"},{title: ."9", url: ."10", date_published: ."11", media: "Eco"},{title: ."12", url: ."13", date_published: ."14", media: "Eco"},{title: ."15", url: ."16", date_published: ."17", media: "Eco"},{title: ."18", url: ."19", date_published: ."20", media: "Eco"},{title: ."21", url: ."22", date_published: ."23", media: "Eco"},{title: ."24", url: ."25", date_published: ."26", media: "Eco"},{title: ."27", url: ."28", date_published: ."29", media: "Eco"}] | map(select(.title != null and .url != null and .date_published != null))' eco.json >digest/latest--eco.json
       continue-on-error: true
     - name: Edit dn.json
       run: |-
@@ -104,14 +102,6 @@ jobs:
       run: |-
         jq '.items[:10] | map(.date_published = .published | .url = .link | del(.published, .link)) | map({title, url, date_published: (if .date_published then (.date_published / 1000 | strftime("%Y-%m-%dT%H:%M:%S+00:00")) else empty end), media: "Económico"})' economico.json >digest/latest--economico.json
       continue-on-error: true
-    - name: Sed links to url in observador.json
-      run: |-
-        sed -i 's/"links":{"webUri":/"url":/g' digest/latest--observador.json
-      continue-on-error: true
-    - name: Sed links close tab in observador.json
-      run: |-
-        sed -i 's/},"date_published":/,"date_published":/g' digest/latest--observador.json
-      continue-on-error: true
     - name: Merge files
       env:
         DIGEST_FILES: >-
@@ -132,21 +122,7 @@ jobs:
           digest/latest--sol.json
       run: |-
         read -r -a digest_files <<< "$DIGEST_FILES"
-        empty_digest=$(mktemp)
-        trap 'rm -f "$empty_digest"' EXIT
-        echo '[]' > "$empty_digest"
-        for index in "${!digest_files[@]}"; do
-          file="${digest_files[index]}"
-          case "$file" in
-            digest/latest--jn.json|digest/latest--renascenca.json|digest/latest--sol.json)
-              if ! jq -es 'length == 1 and (.[0] | type == "array")' "$file" >/dev/null 2>&1; then
-                echo "::warning::$file em falta ou inválido. A usar uma lista vazia na agregação."
-                digest_files[index]="$empty_digest"
-              fi
-              ;;
-          esac
-        done
-        jq -cs . "${digest_files[@]}" > digest/digestpt.json
+        python3 scripts/guard_news.py "${digest_files[@]}"
     - name: Commit and push changes
       timeout-minutes: 2
       run: |-

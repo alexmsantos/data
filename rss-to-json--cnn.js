@@ -1,9 +1,9 @@
-const { parse } = require('rss-to-json');
+const { parseNewsFeed } = require('./scripts/news-time.cjs');
 const fs = require('fs');
 // async await
 (async () => {
 
-    var rss = await parse('https://cnnportugal.iol.pt/rss.xml');
+    var rss = await parseNewsFeed('https://cnnportugal.iol.pt/rss.xml');
 
     let jsonStringify = JSON.stringify(rss, null, 3);
 

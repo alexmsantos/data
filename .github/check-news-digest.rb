@@ -35,6 +35,8 @@ report = []
 # A fresh directory prevents stale snapshots from passing the check.
 Dir.mktmpdir('news-digest-') do |directory|
   FileUtils.cp(Dir.glob('*.js'), directory)
+  FileUtils.mkdir_p(File.join(directory, 'scripts'))
+  FileUtils.cp(Dir.glob('scripts/*.cjs'), File.join(directory, 'scripts'))
   File.symlink(File.expand_path('node_modules'), File.join(directory, 'node_modules'))
   Dir.mkdir(File.join(directory, 'digest'))
 

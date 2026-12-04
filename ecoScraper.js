@@ -1,3 +1,4 @@
+const { publisherTime } = require('./scripts/news-time.cjs');
 const rp = require('request-promise');
 const fs = require('fs');
 const cheerio = require('cheerio');
@@ -8,15 +9,15 @@ rp(url)
     const $ = cheerio.load(html);
 
     const articles = [];
-    for (let i = 0; i < 12; i++) {
-      const articleTitle = $('.card__info > a > h3.card__title').eq(i);
-      const articleUrl = $('.card__info > a', html)[i];
-      const articleDate = $('.meta__time > time', html)[i];
-      articles.push(articleTitle.text());
-      articles.push(articleUrl.attribs.href);
-      const toISOString = new Date(articleDate.attribs.datetime).toISOString();
-      articles.push(toISOString);
-    }
+    $('.card__info > a > h3.card__title').slice(0, 12).each((i, title) => {
+      const articleUrl = $('.card__info > a').eq(i).attr('href');
+      const published = $('.meta__time > time').eq(i).attr('datetime');
+      const timestamp = publisherTime(published);
+      if (articleUrl && Number.isFinite(timestamp)) {
+        articles.push($(title).text(), articleUrl, new Date(timestamp).toISOString());
+      }
+    });
+    if (!articles.length) throw new Error('ECO: nenhuma data válida');
     console.log(articles);
 
     const jsonString = JSON.stringify(Object.assign({}, articles))
@@ -26,5 +27,6 @@ rp(url)
 
   })
   .catch(function(err){
-    console.log(err);
+    console.error(err.message);
+    process.exitCode = 1;
   });

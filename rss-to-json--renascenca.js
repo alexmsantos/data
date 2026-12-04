@@ -1,4 +1,4 @@
-const { parse } = require('rss-to-json');
+const { parseNewsFeed, parsePublication } = require('./scripts/news-time.cjs');
 const { execFile } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
 const { rename, rm, writeFile } = require('node:fs/promises');
@@ -48,7 +48,10 @@ async function resolveGoogleArticle(link, timeout) {
         const end = stdout.lastIndexOf('\n');
         const pageUrl = new URL(stdout.slice(end + 1));
         if (!publisherHosts.has(pageUrl.host)) return;
-        return canonicalArticle(cheerio.load(stdout.slice(0, end)), pageUrl.href);
+        const $ = cheerio.load(stdout.slice(0, end));
+        const article = canonicalArticle($, pageUrl.href);
+        const published = parsePublication($('meta[property="article:published_time"]').first().attr('content'));
+        if (article) return { link: article, published };
     } catch {
         return undefined;
     }
@@ -59,7 +62,7 @@ async function scrapeArticle(link, timeout) {
     link = canonicalArticle($, link);
     const meta = name => $(`meta[property="${name}"], meta[name="${name}"]`).first().attr('content');
     const title = (meta('og:title') || $('h1').first().text()).trim();
-    const published = Date.parse(meta('article:published_time') || $('time[datetime]').first().attr('datetime'));
+    const published = parsePublication(meta('article:published_time') || $('time[datetime]').first().attr('datetime'));
     if (!isValidTitle(title) || !Number.isFinite(published)) {
         throw new Error(`Título ou data de publicação em falta em ${link}`);
     }
@@ -137,8 +140,7 @@ async function readNewsFeed(allowGoogleLinks) {
         const publisher = source.attr('url');
         if (!URL.canParse(publisher) || !publisherHosts.has(new URL(publisher).host)) return;
         const link = item.children('link').text().trim();
-        // Google Notícias reports Renascença timestamps one hour before the publisher.
-        const published = Date.parse(item.children('pubDate').text().trim()) + 60 * 60 * 1000;
+        const published = parsePublication(item.children('pubDate').text().trim());
         if (!link.startsWith('https://news.google.com/rss/articles/') || !Number.isFinite(published)) return;
 
         const headline = item.children('title').text().trim();
@@ -160,8 +162,11 @@ async function readNewsFeed(allowGoogleLinks) {
         if (timeout <= 0) break;
         const batch = candidates.slice(index, index + 5);
         const links = await Promise.all(batch.map(item => resolveGoogleArticle(item.link, timeout)));
-        for (const [index, link] of links.entries()) {
-            if (link && !resolved.has(link)) resolved.set(link, { ...batch[index], id: link, link });
+        for (const [index, result] of links.entries()) {
+            if (!result || resolved.has(result.link)) continue;
+            const { link, published } = result;
+            const stamp = Number.isFinite(published) ? published : batch[index].published;
+            resolved.set(link, { ...batch[index], id: link, link, published: stamp, created: stamp });
         }
     }
     if (!resolved.size) {
@@ -174,7 +179,7 @@ async function readNewsFeed(allowGoogleLinks) {
 
 async function getLatest(allowGoogleLinks) {
     try {
-        const feed = await parse(feedUrl, { timeout: 8000 });
+        const feed = await parseNewsFeed(feedUrl);
         const items = feed.items?.flatMap(item => {
             const link = articleUrl(item.link);
             return link && isValidArticle(item) ? [{ ...item, link }] : [];

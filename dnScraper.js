@@ -1,3 +1,4 @@
+const { parsePublication } = require('./scripts/news-time.cjs');
 const { writeFile } = require('node:fs/promises');
 const { join } = require('node:path');
 const cheerio = require('cheerio');
@@ -7,7 +8,7 @@ const source = 'https://freenewsapi.ai/sources/dn-pt';
 const sitemap = 'https://www.dn.pt/news_sitemap.xml';
 
 function addArticle(articles, title, href, date) {
-  const published = Date.parse(date);
+  const published = parsePublication(date);
   if (!title || !href || !Number.isFinite(published)) return;
 
   const url = new URL(href);

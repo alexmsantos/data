@@ -1,0 +1,57 @@
+name: Última Hora recovery
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+        type: number
+  workflow_run:
+    workflows: [Fetch News Digest PT, Fetch weather for Última Hora, Fetch IPMA weather warnings, Fetch Indicators]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ultimahora-recovery
+  cancel-in-progress: false
+
+jobs:
+  assess:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.run_attempt > 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      outcome: ${{ steps.assess.outputs.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assess completed run
+        id: assess
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+        run: python3 scripts/recover_workflows.py "$RUN_ID"
+
+  rerun:
+    needs: assess
+    if: vars.MAINTENANCE_ENABLE_WORKFLOW_RERUNS == 'true' && needs.assess.outputs.outcome == 'eligible' && github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recheck and retry once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          MAINTENANCE_ENABLE_WORKFLOW_RERUNS: ${{ vars.MAINTENANCE_ENABLE_WORKFLOW_RERUNS }}
+        run: python3 scripts/recover_workflows.py "$RUN_ID" --execute

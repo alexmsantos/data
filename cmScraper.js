@@ -7,22 +7,7 @@ const source = new URL('https://www.cmjornal.pt/cm-ao-minuto');
 const limit = 10;
 
 // The listing displays publication times in mainland Portugal time.
-process.env.TZ = 'Europe/Lisbon';
-
-function publicationDate(label, now) {
-  const match = label.match(/^(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})$/);
-  if (!match) return null;
-
-  const [day, month, hour, minute] = match.slice(1).map(Number);
-  const year = now.getFullYear() - Number(month > now.getMonth() + 1);
-  const date = new Date(year, month - 1, day, hour, minute);
-
-  if (date.getMonth() !== month - 1 || date.getDate() !== day || hour > 23 || minute > 59) {
-    return null;
-  }
-
-  return date.toISOString();
-}
+const { publicationDate } = require('./scripts/lisbon-local.cjs');
 
 async function scrapeLatest() {
   const articles = new Map();
