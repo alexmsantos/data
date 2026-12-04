@@ -1,0 +1,22 @@
+name: Última Hora maintenance watchdog
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 9,21 * * *'
+
+permissions:
+  actions: read
+
+jobs:
+  heartbeat:
+    if: github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_ENABLE_SCHEDULE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require a recent completed observation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/maintenance.yml/artifacts?per_page=20" \
+            --jq '[.artifacts[] | select(.name == "maintenance-status" and .expired == false) | (.created_at | fromdateiso8601)] | max // 0' \
+            | awk -v now="$(date -u +%s)" '{ if (now - $1 > 32*3600) { print "::error::No recent maintenance report"; exit 1 } }'

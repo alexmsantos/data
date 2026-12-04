@@ -1,0 +1,49 @@
+name: Última Hora maintenance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 0 * * *'
+    - cron: '7 1-23 * * *'
+    - cron: '37 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ultimahora-maintenance
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    if: github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_ENABLE_SCHEDULE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: .maintenance/state.json
+          key: maintenance-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: maintenance-v1-
+      - name: Observe production
+        id: health
+        env:
+          MAINTENANCE_ENABLE_READ_RETRIES: ${{ vars.MAINTENANCE_ENABLE_READ_RETRIES }}
+        run: python3 scripts/maintenance.py
+      - uses: actions/cache/save@v4
+        with:
+          path: .maintenance/state.json
+          key: maintenance-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '7 0 * * *'
+        with:
+          name: maintenance-status
+          path: .maintenance/maintenance-status.json
+          retention-days: 2
+      - name: Notify on a newly persistent incident
+        if: steps.health.outputs.new_alert == 'true'
+        run: |
+          echo "::error::New persistent health incident. See the run summary."
+          exit 1
