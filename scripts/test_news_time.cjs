@@ -48,3 +48,16 @@ test('missing publication never becomes the time of collection', () => {
   assert.ok(output.includes('2026-03-29T01:03:00.000Z'))
   assert.ok(!output.includes('Invalid'))
 })
+
+test('recorded publication formats from the 15 active sources', () => {
+  const fixtures = require('./fixtures/news-timestamps.json')
+  assert.deepEqual(Object.keys(fixtures), Object.keys(contracts))
+  for (const [media, value] of Object.entries(fixtures)) {
+    const format = contracts[media]
+    const instant = format === 'cm'
+      ? Date.parse(publicationDate(value, new Date('2026-12-04T16:00:00Z')))
+      : format === 'local' ? publisherTime(value) : parsePublication(value)
+    assert.ok(instant >= Date.parse('2026-12-03T00:00:00Z') &&
+      instant < Date.parse('2026-12-05T00:00:00Z'), media)
+  }
+})
