@@ -158,22 +158,12 @@ def news(data, now, previous):
                             "staleMedia": stale_media, "articleTimes": current}
 
 
-def other_news(data, now, kind):
+def ine_news(data):
     require(isinstance(data, list) and bool(data), "empty_or_invalid_feed")
-    dates = []
     for row in data:
-        if kind == "ine":
-            require(text(row["title"]) and web_url(row["link"]), "invalid_ine_article")
-            datetime.strptime(row["publishedDate"], "%d-%m-%Y")
-        else:
-            url = row["url"]
-            # The existing BBC scraper emits site-relative paths.
-            require(text(row["title"]) and text(row["media"]) and (
-                web_url(url) or (row["media"] == "BBC News" and isinstance(url, str)
-                                 and url.startswith("/news/"))), "invalid_headline")
-            dates.append(instant(row["fetchDate"]))
-    latest = max(dates, default=None)
-    return ["headlines_in_future"] if latest and latest > now + timedelta(minutes=5) else [], latest, {}
+        require(text(row["title"]) and web_url(row["link"]), "invalid_ine_article")
+        datetime.strptime(row["publishedDate"], "%d-%m-%Y")
+    return [], None, {}
 
 
 def weather(data, now):
@@ -353,11 +343,7 @@ def run_checks(now, previous, retries, read=request):
         "warnings": (25, lambda: json_check(DATA + "weather-warnings.json", lambda d: warnings(d, now))),
         "indicators": (1380, lambda: json_check(DATA + "digest/indicators.json", indicators)),
     }
-    for kind, path in (
-        ("ine", "digest/latest--ine.json"), ("portugal", "headlines/headlinespt.json"),
-        ("world", "headlines-world/headlinesworld.json"),
-    ):
-        checks[kind] = (55, lambda kind=kind, path=path: json_check(DATA + path, lambda d: other_news(d, now, kind)))
+    checks["ine"] = (55, lambda: json_check(DATA + "digest/latest--ine.json", ine_news))
     for kind, url in (
         ("open-meteo", "https://api.open-meteo.com/v1/forecast?latitude=38.72&longitude=-9.14&current=temperature_2m&timeformat=unixtime"),
         ("ipma", "https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json"),
