@@ -1,16 +1,45 @@
 {
-   "title": "SIC Notícias",
+   "title": "SIC Not&#xed;cias",
    "description": "Informação nacional e internacional, sociedade, política, economia, desporto, cultura, saúde, opinião, programação e guia TV, reportagem",
    "link": "https://sicnoticias.pt/",
    "image": "https://sicnoticias.pt/assets/touch-icon-192x192.png",
    "category": [],
    "items": [
       {
+         "id": "bf3edfd1-98cb-4266-bd08-6a851d1c7ce3",
+         "title": "Morreu Jos&#xe9; Augusto Marques, antigo jornalista e figura de destaque na editoria de desporto da SIC",
+         "description": "<p><span>José Augusto Marques foi uma das figuras de destaque na editoria de desporto, tendo acompanhado alguns dos principais momentos da Seleção Nacional, do campeonato de futebol e em finais europeias de clubes, enquanto jornalista e também comentador.</span></p>",
+         "link": "https://sicnoticias.pt/pais/2026-12-04-video-morreu-jose-augusto-marques-antigo-jornalista-e-figura-de-destaque-na-editoria-de-desporto-da-sic-ee4ab032",
+         "author": "SIC Not&#xed;cias",
+         "published": 1796393403000,
+         "created": 1796393403000,
+         "category": "Pa&#xed;s",
+         "enclosures": [
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-12-04-jose-augusto-marques-9074b9a7/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "length": "0"
+            },
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-12-04-jose-augusto-marques-9074b9a7/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         ],
+         "media": {
+            "thumbnail": {
+               "url": "https://images.impresa.pt/sicnot/2026-12-04-jose-augusto-marques-9074b9a7/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         }
+      },
+      {
          "id": "89d4826f-067d-4ef7-8ff4-55cfc76cc47d",
-         "title": "Delta lança cápsulas compatíveis com Nespresso e expande-se a (mais) cinco mercados europeus",
+         "title": "Tem m&#xe1;quina de caf&#xe9;? Delta lan&#xe7;a c&#xe1;psulas compat&#xed;veis com Nespresso",
          "description": "<p><span>A nova oferta de cápsulas conta com quatro gamas</span><span> e, nesta primeira fase, as cápsulas compatíveis da Delta Cafés estarão disponíveis em dezembro exclusivamente no mercado nacional, através da loja online The Delta House</span><span>, no retalho e no canal grossista. Mas a partir do primeiro trimestre de 2027 a comercialização será alargada.</span></p>",
          "link": "https://sicnoticias.pt/economia/2026-12-04-delta-lanca-capsulas-compativeis-com-nespresso-e-expande-se-a--mais--cinco-mercados-europeus-24ec67e0",
-         "author": "SIC Notícias",
+         "author": "SIC Not&#xed;cias",
          "published": 1796392084000,
          "created": 1796392084000,
          "category": "Economia",
@@ -36,10 +65,10 @@
       },
       {
          "id": "a38bedd5-f7bc-4c0e-9295-193eddfb966f",
-         "title": "Protestos em Beirute: dirigente ameaça \"cortar a mão\" a quem atacar membros do Hezbollah",
+         "title": "Protestos em Beirute: dirigente amea&#xe7;a \"cortar a m&#xe3;o\" a quem atacar membros do Hezbollah",
          "description": "<p><span>A advertência de Wafiq Safa surge num \"Dia de Fúria\" convocado contra a decisão do Governo libanês de remeter ao mais alto tribunal de exceção do país um processo relativo à apreensão de meia tonelada de explosivos pertencentes ao movimento pró-iraniano.</span></p>",
          "link": "https://sicnoticias.pt/mundo/2026-12-04-protestos-em-beirute-dirigente-ameaca-cortar-a-mao-a-quem-atacar-membros-do-hezbollah-87e8e745",
-         "author": "SIC Notícias",
+         "author": "SIC Not&#xed;cias",
          "published": 1796391801000,
          "created": 1796391801000,
          "category": "Mundo",
@@ -94,7 +123,7 @@
       },
       {
          "id": "b779ed02-4e21-4fe5-82dc-7775c660f99a",
-         "title": "Estudante de ciências forenses que cometeu homicídio inspirado na série \"Dexter\" condenado a prisão perpétua",
+         "title": "Estudante de ci&#xea;ncias forenses que cometeu homic&#xed;dio inspirado na s&#xe9;rie \"Dexter\" condenado a pris&#xe3;o perp&#xe9;tua",
          "description": "<p><span>Polícia diz que o estudante ficou obcecado pela série de televisão norte-americana e assassinou uma prostituta inspirado na personagem.</span></p>",
          "link": "https://sicnoticias.pt/mundo/2026-12-04-estudante-de-ciencias-forenses-que-cometeu-homicidio-inspirado-na-serie-dexter-condenado-a-prisao-perpetua-9eedb454",
          "author": "Carolina Rico",
@@ -123,13 +152,13 @@
       },
       {
          "id": "4b846db7-3c85-4c96-94e8-b82bd6551acd",
-         "title": "Incêndio em instalação nuclear na Rússia foi provocado por explosão de munição convencional",
+         "title": "Inc&#xea;ndio em instala&#xe7;&#xe3;o nuclear na R&#xfa;ssia foi provocado por explos&#xe3;o de muni&#xe7;&#xe3;o convencional",
          "description": "<p><span>A agência nuclear russa Rosatom revela que o acidente em Sarov, que causou a morte de cinco funcionários numa oficina de produção não nuclear, resultou da explosão de uma carga de pólvora.</span></p>",
          "link": "https://sicnoticias.pt/especiais/guerra-russia-ucrania/2026-12-04-video-incendio-em-instalacao-nuclear-na-russia-foi-provocado-por-explosao-de-municao-convencional-425f5345",
-         "author": "SIC Notícias",
+         "author": "SIC Not&#xed;cias",
          "published": 1796391229000,
          "created": 1796391229000,
-         "category": "Guerra Rússia-Ucrânia",
+         "category": "Guerra R&#xfa;ssia-Ucr&#xe2;nia",
          "enclosures": [
             {
                "url": "https://images.impresa.pt/sicnot/2023-01-20-Rosatom.JPG-6d3a1c08/1.91x1/mw-1200?outputFormat=jpeg",
@@ -152,13 +181,13 @@
       },
       {
          "id": "ddfef601-5bce-45cf-bb4c-e5d9c67efcf2",
-         "title": "Câmara de Lagos autorizada a instalar mais de 100 câmaras de videovigilância",
+         "title": "C&#xe2;mara de Lagos autorizada a instalar mais de 100 c&#xe2;maras de videovigil&#xe2;ncia",
          "description": "<p><span>O despacho publicado em Diário da República eleva para 128 o total de equipamentos previstos para o concelho algarvio, somando-se às 23 já aprovadas para a zona da GNR e permitindo avançar para o concurso público após a instalação das comunicações.</span></p>",
          "link": "https://sicnoticias.pt/pais/2026-12-04-camara-de-lagos-autorizada-a-instalar-mais-de-100-camaras-de-videovigilancia-db033203",
-         "author": "SIC Notícias",
+         "author": "SIC Not&#xed;cias",
          "published": 1796391147000,
          "created": 1796391147000,
-         "category": "País",
+         "category": "Pa&#xed;s",
          "enclosures": [
             {
                "url": "https://images.impresa.pt/sicnot/2024-04-12-camaras-videovigilancia-6a454c9f/1.91x1/mw-1200?outputFormat=jpeg",
@@ -181,13 +210,13 @@
       },
       {
          "id": "8d0c5b70-2dde-4172-a9e0-e9887450f13c",
-         "title": "Incêndio consome fábrica de produtos químicos em Águeda",
+         "title": "Inc&#xea;ndio consome f&#xe1;brica de produtos qu&#xed;micos em &#xc1;gueda",
          "description": "<p><span>O incêndio não provocou vítimas e os bombeiros conseguiram impedir a propagação das chamas a outras duas empresas que funcionam em instalações contíguas. </span></p>",
          "link": "https://sicnoticias.pt/pais/2026-12-04-incendio-consome-fabrica-de-produtos-quimicos-em-agueda-a589e1e4",
-         "author": "SIC Notícias",
+         "author": "SIC Not&#xed;cias",
          "published": 1796390353000,
          "created": 1796390353000,
-         "category": "País",
+         "category": "Pa&#xed;s",
          "enclosures": [
             {
                "url": "https://images.impresa.pt/sicnot/2026-12-04-incendio-fabrica-agueda-8d026b33/1.91x1/mw-1200?outputFormat=jpeg",
@@ -210,10 +239,10 @@
       },
       {
          "id": "b344e882-155b-4fc6-b7f3-33e1f13d38d7",
-         "title": "Ciclista francês Aurélien Paret-Peintre diagnosticado com um linfoma",
+         "title": "Ciclista franc&#xea;s Aur&#xe9;lien Paret-Peintre diagnosticado com um linfoma",
          "description": "<p><span>O ciclista, de 30 anos, já iniciou os tratamentos e mantém-se positivo quanto ao regresso à competição, após a equipa anunciar esta sexta-feira o diagnóstico da doença.</span></p>",
          "link": "https://sicnoticias.pt/desporto/modalidades/2026-12-04-ciclista-frances-aurelien-paret-peintre-diagnosticado-com-um-linfoma-1e6a0f62",
-         "author": "SIC Notícias",
+         "author": "SIC Not&#xed;cias",
          "published": 1796389774000,
          "created": 1796389774000,
          "category": "Modalidades",
@@ -242,7 +271,7 @@
          "title": "Artur Jorge eleito o melhor treinador do Campeonato Brasileiro de 2026",
          "description": "<p><span>O técnico português levou o Cruzeiro da última posição ao terceiro lugar do pódio num campeonato dominado por treinadores lusos, numa gala da CBF em que Samuel Lino, do Flamengo, foi distinguido como o melhor jogador.</span></p>",
          "link": "https://sicnoticias.pt/desporto/futebol-internacional/2026-12-04-artur-jorge-eleito-o-melhor-treinador-do-campeonato-brasileiro-de-2026-0f7258f9",
-         "author": "SIC Notícias",
+         "author": "SIC Not&#xed;cias",
          "published": 1796389674000,
          "created": 1796389674000,
          "category": "Futebol Internacional",
@@ -261,35 +290,6 @@
          "media": {
             "thumbnail": {
                "url": "https://images.impresa.pt/sicnot/2026-12-04-artur-jorge-83b1d41f/1.91x1/mw-1200?outputFormat=jpeg",
-               "type": "image/jpeg",
-               "medium": "image"
-            }
-         }
-      },
-      {
-         "id": "aac9b0e2-88c8-476c-8774-d0fa73d0d66f",
-         "title": "Fede Valverde prolonga contrato com o Real Madrid até 2031",
-         "description": "<p><span>O médio uruguaio continua a ser uma das peças fundamentais dos merengues e vai permanecer no clube espanhol por mais duas temporadas do que estava inicialmente previsto.</span></p>",
-         "link": "https://sicnoticias.pt/desporto/futebol-internacional/2026-12-04-fede-valverde-prolonga-contrato-com-o-real-madrid-ate-2031-bbf7c640",
-         "author": "SIC Notícias",
-         "published": 1796388360000,
-         "created": 1796388360000,
-         "category": "Futebol Internacional",
-         "enclosures": [
-            {
-               "url": "https://images.impresa.pt/sicnot/2026-12-04-fede-valverde-83e7906b/1.91x1/mw-1200?outputFormat=jpeg",
-               "type": "image/jpeg",
-               "length": "0"
-            },
-            {
-               "url": "https://images.impresa.pt/sicnot/2026-12-04-fede-valverde-83e7906b/1.91x1/mw-1200?outputFormat=jpeg",
-               "type": "image/jpeg",
-               "medium": "image"
-            }
-         ],
-         "media": {
-            "thumbnail": {
-               "url": "https://images.impresa.pt/sicnot/2026-12-04-fede-valverde-83e7906b/1.91x1/mw-1200?outputFormat=jpeg",
                "type": "image/jpeg",
                "medium": "image"
             }
