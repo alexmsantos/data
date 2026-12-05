@@ -13,6 +13,8 @@ concurrency:
 
 jobs:
   fetch:
+    outputs:
+      private_snapshot: ${{ steps.private_snapshot.outputs.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -79,13 +81,17 @@ jobs:
             echo "::warning::Weather publication attempt $attempt failed."
           done
           exit 1
-      - name: Mirror validated snapshot to private pilot
+      - name: Select successful public snapshot
+        id: private_snapshot
         if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true') && (vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE == 'all' || vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE == 'weather-indicators')
-        continue-on-error: true
-        timeout-minutes: 1
-        env:
-          ULTIMAHORA_PRIVATE_PUBLISH_PHASE: ${{ vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE }}
-          ULTIMAHORA_WRITER_APP_ID: ${{ vars.ULTIMAHORA_WRITER_APP_ID }}
-          ULTIMAHORA_WRITER_INSTALLATION: ${{ vars.ULTIMAHORA_WRITER_INSTALLATION }}
-          ULTIMAHORA_WRITER_PEM: ${{ secrets.ULTIMAHORA_WRITER_PEM }}
-        run: node scripts/publish_private_feed.mjs weather
+        run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  mirror-private:
+    needs: fetch
+    if: needs.fetch.outputs.private_snapshot != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-private-preview.yml
+    with:
+      feed: weather
+      snapshot_sha: ${{ needs.fetch.outputs.private_snapshot }}
