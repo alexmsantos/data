@@ -124,3 +124,13 @@ jobs:
           jq -n --arg day "$day" '{event_type:"Fetch Indicators",client_payload:{indicators_day:$day}}' |
             timeout 10s gh api --silent --method POST "repos/$GITHUB_REPOSITORY/dispatches" --input -
           echo "GitHub accepted the indicators dispatch for $day."
+      - name: Mirror validated snapshot to private pilot
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true') && (vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE == 'all')
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          ULTIMAHORA_PRIVATE_PUBLISH_PHASE: ${{ vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE }}
+          ULTIMAHORA_WRITER_APP_ID: ${{ vars.ULTIMAHORA_WRITER_APP_ID }}
+          ULTIMAHORA_WRITER_INSTALLATION: ${{ vars.ULTIMAHORA_WRITER_INSTALLATION }}
+          ULTIMAHORA_WRITER_PEM: ${{ secrets.ULTIMAHORA_WRITER_PEM }}
+        run: node scripts/publish_private_feed.mjs warnings

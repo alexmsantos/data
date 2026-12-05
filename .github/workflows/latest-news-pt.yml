@@ -14,6 +14,23 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DIGEST_FILES: >-
+        digest/latest--publico.json
+        digest/latest--observador.json
+        digest/latest--expresso.json
+        digest/latest--rtp.json
+        digest/latest--economico.json
+        digest/latest--noticiasaominuto.json
+        digest/latest--sicnoticias.json
+        digest/latest--eco.json
+        digest/latest--cnnportugal.json
+        digest/latest--dn.json
+        digest/latest--cm.json
+        digest/latest--jn.json
+        digest/latest--negocios.json
+        digest/latest--renascenca.json
+        digest/latest--sol.json
     steps:
     - name: Check out repo
       uses: actions/checkout@v2
@@ -103,23 +120,6 @@ jobs:
         jq '.items[:10] | map(.date_published = .published | .url = .link | del(.published, .link)) | map({title, url, date_published: (if .date_published then (.date_published / 1000 | strftime("%Y-%m-%dT%H:%M:%S+00:00")) else empty end), media: "Económico"})' economico.json >digest/latest--economico.json
       continue-on-error: true
     - name: Merge files
-      env:
-        DIGEST_FILES: >-
-          digest/latest--publico.json
-          digest/latest--observador.json
-          digest/latest--expresso.json
-          digest/latest--rtp.json
-          digest/latest--economico.json
-          digest/latest--noticiasaominuto.json
-          digest/latest--sicnoticias.json
-          digest/latest--eco.json
-          digest/latest--cnnportugal.json
-          digest/latest--dn.json
-          digest/latest--cm.json
-          digest/latest--jn.json
-          digest/latest--negocios.json
-          digest/latest--renascenca.json
-          digest/latest--sol.json
       run: |-
         read -r -a digest_files <<< "$DIGEST_FILES"
         python3 scripts/guard_news.py "${digest_files[@]}"
@@ -128,7 +128,12 @@ jobs:
       run: |-
         git config user.name "Automated"
         git config user.email "---"
-        git add -A
+        read -r -a digest_files <<< "$DIGEST_FILES"
+        outputs=(eco.json dn.json cm.json expresso.json sicnoticias.json cnnportugal.json
+          noticiasaominuto.json rtp.json economico.json renascenca.json digest/digestpt.json "${digest_files[@]}")
+        for output in "${outputs[@]}"; do
+          if [[ -f "$output" ]]; then git add -- "$output"; fi
+        done
         if git diff --cached --quiet; then
           echo "No changes to publish."
           exit 0
@@ -139,3 +144,13 @@ jobs:
           timeout 20s git pull --rebase origin main
           timeout 20s git push origin HEAD:main
         fi
+    - name: Mirror validated snapshot to private pilot
+      if: github.ref == 'refs/heads/main' && (vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE == 'all')
+      continue-on-error: true
+      timeout-minutes: 1
+      env:
+        ULTIMAHORA_PRIVATE_PUBLISH_PHASE: ${{ vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE }}
+        ULTIMAHORA_WRITER_APP_ID: ${{ vars.ULTIMAHORA_WRITER_APP_ID }}
+        ULTIMAHORA_WRITER_INSTALLATION: ${{ vars.ULTIMAHORA_WRITER_INSTALLATION }}
+        ULTIMAHORA_WRITER_PEM: ${{ secrets.ULTIMAHORA_WRITER_PEM }}
+      run: node scripts/publish_private_feed.mjs news

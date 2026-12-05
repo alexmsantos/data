@@ -63,7 +63,6 @@ readSitemap()
   .then(async articles => {
     const fields = articles.flatMap(({ title, url, date }) => [title, url, date]);
     await writeFile(join(__dirname, 'dn.json'), JSON.stringify({ ...fields }));
-    console.log(JSON.stringify(articles, null, 2));
   })
   .catch(error => {
     const message = error.statusCode ? `HTTP ${error.statusCode} ao consultar ${source}` : error.message;
