@@ -54,7 +54,7 @@ export async function publish({ feed, content, token, request = fetch }) {
     const current = await github(request, path + '?ref=main', token)
     // The pilot is pre-seeded. A missing file may indicate a wrong repository,
     // branch or permission and must never be treated as a successful read.
-    if (!current.ok) throw new Error('Private snapshot lookup failed')
+    if (!current.ok) throw new Error(`Private snapshot lookup HTTP ${current.status}`)
     const body = await current.json()
     if (!/^[a-f0-9]{40}$/.test(body.sha) || body.type !== 'file') throw new Error('Unexpected snapshot metadata')
     if (body.sha === sha) return 'unchanged'
@@ -65,7 +65,7 @@ export async function publish({ feed, content, token, request = fetch }) {
       message: `Update ${feed} snapshot`,
     })
     if (saved.ok) return 'published'
-    if (saved.status !== 409) throw new Error('Private publication failed')
+    if (saved.status !== 409) throw new Error(`Private snapshot write HTTP ${saved.status}`)
   }
   throw new Error('Private publication conflict')
 }
@@ -95,11 +95,17 @@ async function main() {
   if (!snapshot.ok) throw new Error('Public baseline unavailable')
   const content = Buffer.from(await snapshot.arrayBuffer())
   if (content.length > 512_000 || !valid[feed](JSON.parse(content))) throw new Error('Invalid snapshot')
+  let assertion
+  try {
+    assertion = jwt(ULTIMAHORA_WRITER_APP_ID, ULTIMAHORA_WRITER_PEM)
+  } catch {
+    throw new Error('Invalid private publisher PEM')
+  }
   const response = await github(fetch, `/app/installations/${ULTIMAHORA_WRITER_INSTALLATION}/access_tokens`,
-    jwt(ULTIMAHORA_WRITER_APP_ID, ULTIMAHORA_WRITER_PEM), 'POST', {
+    assertion, 'POST', {
       repositories: ['ultimahora-data'], permissions: { contents: 'write' },
     })
-  if (!response.ok) throw new Error('Unable to authenticate private publisher')
+  if (!response.ok) throw new Error(`Private publisher authentication HTTP ${response.status}`)
   const { token } = await response.json()
   if (typeof token !== 'string' || !token) throw new Error('Invalid private publisher token')
   try {
@@ -110,9 +116,17 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch(() => {
-    // Third-party response bodies and credential material must never appear in public logs.
-    console.error('::error::Private feed publication failed')
+  main().catch(error => {
+    // Only messages produced by the publisher are allowed into public logs.
+    const expected = new Set([
+      'Untrusted publication context', 'Unknown feed', 'Missing private publisher configuration',
+      'Invalid public revision', 'Public baseline unavailable', 'Invalid snapshot',
+      'Invalid private publisher PEM', 'Invalid private publisher token',
+      'Unexpected snapshot metadata', 'Private publication conflict',
+    ])
+    const detail = expected.has(error.message) || /^Private (?:publisher authentication|snapshot lookup|snapshot write) HTTP [1-5][0-9]{2}$/.test(error.message)
+      ? error.message : 'Unexpected private feed publication failure'
+    console.error('::error::' + detail)
     process.exitCode = 1
   })
 }
