@@ -84,6 +84,11 @@ jobs:
           done
           exit 1
 
+      - name: Select successful public snapshot
+        id: private_snapshot
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true') && (vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE == 'all')
+        run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   dispatch-indicators:
     if: github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
@@ -126,11 +131,6 @@ jobs:
           jq -n --arg day "$day" '{event_type:"Fetch Indicators",client_payload:{indicators_day:$day}}' |
             timeout 10s gh api --silent --method POST "repos/$GITHUB_REPOSITORY/dispatches" --input -
           echo "GitHub accepted the indicators dispatch for $day."
-      - name: Select successful public snapshot
-        id: private_snapshot
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true') && (vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE == 'all')
-        run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
   mirror-private:
     needs: fetch
     if: needs.fetch.outputs.private_snapshot != ''

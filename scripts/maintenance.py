@@ -325,21 +325,25 @@ ACTIONS_RUNS = "https://api.github.com/repos/alexmsantos/data/actions/runs/"
 
 
 def mirror_status(runs, read_jobs, instant, since):
-    run = next((row for row in runs if row["conclusion"] == "success"), None)
-    if run is None or instant(run["created_at"]) < since:
-        # A collection failure stays with the upstream checks. No publication was expected.
-        return [], None, {"verified": False}
-    jobs = read_jobs(run["id"])
-    mirror = next((job for job in jobs if job["name"].startswith("mirror-private / ")), None)
-    step = next((step for step in (mirror or {}).get("steps", [])
-                 if step["name"] == "Private snapshot verified"), None)
-    if not step or step["conclusion"] != "success":
-        return ["mirror_unconfirmed"], None, {"verified": False}
-    end = instant(step["completed_at"])
-    collection_end = max((instant(job["completed_at"]) for job in jobs
-                          if job["conclusion"] == "success" and job is not mirror), default=end)
-    delay = max(0, round((end - collection_end).total_seconds()))
-    return ["mirror_slow"] if delay > 90 else [], end, {"verified": True, "publisherLagSeconds": delay}
+    for run in runs:
+        if run["conclusion"] != "success" or instant(run["created_at"]) < since:
+            continue
+        jobs = read_jobs(run["id"])
+        selected = next((step for job in jobs for step in job.get("steps", [])
+                         if step["name"] == "Select successful public snapshot"), None)
+        if selected and selected["conclusion"] == "skipped":
+            # The hourly collector can legitimately skip an already published slot.
+            continue
+        mirror = next((job for job in jobs if job["name"].startswith("mirror-private / ")), None)
+        step = next((step for step in (mirror or {}).get("steps", [])
+                     if step["name"] == "Private snapshot verified"), None)
+        if not step or step["conclusion"] != "success" or not selected:
+            return ["mirror_unconfirmed"], None, {"verified": False}
+        end = instant(step["completed_at"])
+        delay = max(0, round((end - instant(selected["completed_at"])).total_seconds()))
+        return ["mirror_slow"] if delay > 90 else [], end, {"verified": True, "publisherLagSeconds": delay}
+    # Collection failures stay with the upstream checks. No mirror was expected.
+    return [], None, {"verified": False}
 
 
 def read_actions_json(url, token):
