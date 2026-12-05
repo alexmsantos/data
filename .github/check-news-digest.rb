@@ -7,13 +7,14 @@ require 'uri'
 require 'yaml'
 
 workflow = YAML.load_file('.github/workflows/latest-news-pt.yml')
-steps = workflow.fetch('jobs').fetch('build').fetch('steps')
+build = workflow.fetch('jobs').fetch('build')
+steps = build.fetch('steps')
 merge_index = steps.index { |step| step['name'] == 'Merge files' }
 abort 'Passo de merge do digest em falta' unless merge_index
 
 collection_steps = steps.take(merge_index).select { |step| step.key?('run') }
 # Read the same source list as the publish workflow, including any muted media.
-digest_files = steps.fetch(merge_index).fetch('env').fetch('DIGEST_FILES').split
+digest_files = build.fetch('env').fetch('DIGEST_FILES').split
 unless digest_files.any? && digest_files.all? { |path| path.match?(%r{\Adigest/latest--[a-z0-9-]+\.json\z}) }
   abort 'Não foi possível identificar os ficheiros do digest no passo de merge'
 end

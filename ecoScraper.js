@@ -18,7 +18,6 @@ rp(url)
       }
     });
     if (!articles.length) throw new Error('ECO: nenhuma data válida');
-    console.log(articles);
 
     const jsonString = JSON.stringify(Object.assign({}, articles))
     fs.writeFile('eco.json', jsonString, function(err){

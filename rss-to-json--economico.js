@@ -7,7 +7,6 @@ const fs = require('fs');
 
     let jsonStringify = JSON.stringify(rss, null, 3);
 
-    console.log(jsonStringify);
 
     fs.writeFile('economico.json', jsonStringify, function(err){
       console.log('File successfully written');
