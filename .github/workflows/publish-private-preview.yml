@@ -2,6 +2,9 @@ name: Publish private data pilot
 
 on:
   workflow_call:
+    secrets:
+      ULTIMAHORA_WRITER_PEM:
+        required: true
     inputs:
       feed:
         required: true

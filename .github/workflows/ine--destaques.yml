@@ -65,6 +65,8 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/publish-private-preview.yml
+    secrets:
+      ULTIMAHORA_WRITER_PEM: ${{ secrets.ULTIMAHORA_WRITER_PEM }}
     with:
       feed: ine
       snapshot_sha: ${{ needs.build.outputs.private_snapshot }}
