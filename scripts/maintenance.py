@@ -316,7 +316,49 @@ def upstream(data, kind):
     return [], None, {}
 
 
-def run_checks(now, previous, retries, read=request):
+MIRROR_WORKFLOWS = {
+    "news": ("latest-news-pt", 25), "weather": ("weather-dist", 25),
+    "warnings": ("weather-warnings", 55), "indicators": ("fetch-indicators", 1380),
+    "ine": ("ine--destaques", 55),
+}
+ACTIONS_RUNS = "https://api.github.com/repos/alexmsantos/data/actions/runs/"
+
+
+def mirror_status(runs, read_jobs, instant, since):
+    run = next((row for row in runs if row["conclusion"] == "success"), None)
+    if run is None or instant(run["created_at"]) < since:
+        # A collection failure stays with the upstream checks. No publication was expected.
+        return [], None, {"verified": False}
+    jobs = read_jobs(run["id"])
+    mirror = next((job for job in jobs if job["name"].startswith("mirror-private / ")), None)
+    step = next((step for step in (mirror or {}).get("steps", [])
+                 if step["name"] == "Private snapshot verified"), None)
+    if not step or step["conclusion"] != "success":
+        return ["mirror_unconfirmed"], None, {"verified": False}
+    end = instant(step["completed_at"])
+    collection_end = max((instant(job["completed_at"]) for job in jobs
+                          if job["conclusion"] == "success" and job is not mirror), default=end)
+    delay = max(0, round((end - collection_end).total_seconds()))
+    return ["mirror_slow"] if delay > 90 else [], end, {"verified": True, "publisherLagSeconds": delay}
+
+
+def read_actions_json(url, token):
+    # Keep the read-only credential on GitHub's exact API host, without redirects.
+    require(url.startswith((ACTIONS, ACTIONS_RUNS)), "unexpected_actions_url")
+    opener = build_opener(ObserveRedirect()).open
+    req = Request(url, headers={"Authorization": "Bearer " + token,
+                                "Accept": "application/vnd.github+json",
+                                "User-Agent": "UltimaHora-Maintenance/1.0"})
+    try:
+        with opener(req, timeout=5) as response:
+            payload = response.read(2_000_001)
+            require(len(payload) <= 2_000_000, "unexpected_response_size")
+            return json.loads(payload)
+    except (HTTPError, URLError, TimeoutError) as error:
+        raise CheckError("mirror_actions_unavailable") from error
+
+
+def run_checks(now, previous, retries, read=request, mirror_window=None, actions_read=None):
     def get(url, **options):
         return read(url, retries=retries, **options)
 
@@ -355,6 +397,16 @@ def run_checks(now, previous, retries, read=request):
         checks["actions/" + name] = (25 if name == "latest-news-pt" else 55,
             lambda name=name: json_check(ACTIONS + name + ".yml/runs?branch=main&per_page=10",
                                          lambda d: workflow(d, name, now)))
+
+    if mirror_window and actions_read:
+        def mirror_check(workflow_name):
+            runs = actions_read(ACTIONS + workflow_name + ".yml/runs?branch=main&status=completed&per_page=5")
+            return mirror_status(runs["workflow_runs"],
+                                 lambda run_id: actions_read(ACTIONS_RUNS + f"{int(run_id)}/jobs")["jobs"],
+                                 instant, mirror_window[0])
+
+        for feed, (workflow_name, minutes) in MIRROR_WORKFLOWS.items():
+            checks["preview-mirror/" + feed] = (minutes, lambda name=workflow_name: mirror_check(name))
 
     def check(item):
         name, (minutes, probe) = item
@@ -402,7 +454,12 @@ def main():
     # Do not count observations from an abandoned or expired cache as consecutive.
     previous = saved.get("checks", {}) if saved and now - instant(saved["checkedAt"]) < timedelta(hours=4) else {}
     retries = os.getenv("MAINTENANCE_ENABLE_READ_RETRIES") == "true"
-    checks = run_checks(now, previous, retries)
+    start = os.getenv("ULTIMAHORA_PREVIEW_OBSERVATION_START")
+    window = (instant(start), instant(start) + timedelta(hours=72)) if start else None
+    token = os.getenv("MAINTENANCE_ACTIONS_TOKEN")
+    active = window and window[0] <= now <= window[1]
+    checks = run_checks(now, previous, retries, mirror_window=window if active else None,
+                        actions_read=(lambda url: read_actions_json(url, token)) if token else None)
     states = ("intervencao_humana", "falha_persistente", "degradacao_parcial", "falha_temporaria",
               "resolvido_automaticamente", "operacional")
     state = next(s for s in states if any(row["state"] == s for row in checks.values()))
@@ -412,6 +469,9 @@ def main():
         row["metrics"].pop("articleTimes", None)
     report = {"schemaVersion": 1, "checkedAt": now.isoformat(), "mode": "observation",
               "readRetries": retries, "state": state, "checks": checks}
+    if window:
+        report["previewObservation"] = {"startsAt": window[0].isoformat(),
+                                        "endsAt": window[1].isoformat(), "active": bool(active)}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 
@@ -428,6 +488,11 @@ def main():
     for name, row in checks.items():
         issues = ", ".join(f"{key} ({count})" for key, count in row["issues"].items())
         summary.append(f"| {name} | {row['state']} | {issues} |")
+    if window:
+        summary.extend(["", f"Preview · {window[0].isoformat()} / {window[1].isoformat()}"])
+        for name, row in checks.items():
+            if name.startswith("preview-mirror/") and row["metrics"].get("verified"):
+                summary.append(f"- {name} · {row['metrics']['publisherLagSeconds']} s")
     output = "\n".join(summary) + "\n"
     print(output)
     if os.getenv("GITHUB_STEP_SUMMARY"):

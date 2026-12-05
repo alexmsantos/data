@@ -26,7 +26,7 @@ test('skips unchanged snapshots and validates before contacting GitHub', async (
 })
 
 test('publishes the whole snapshot with the previous SHA', async () => {
-  const { calls, request } = fake(json(previous), json(sha, 200))
+  const { calls, request } = fake(json(previous), Response.json({ content: { sha } }, { status: 200 }))
   assert.equal(await publish({ feed: 'warnings', content, token: 'test-token', request }), 'published')
   assert.equal(calls[1].options.method, 'PUT')
   assert.deepEqual(Buffer.from(JSON.parse(calls[1].options.body).content, 'base64'), content)
@@ -40,4 +40,10 @@ test('does not replace a competing update or a snapshot it cannot read', async (
   const denied = fake(json(previous, 403))
   await assert.rejects(publish({ feed: 'warnings', content, token: 'test-token', request: denied.request }))
   assert.equal(denied.calls.length, 1)
+})
+
+test('does not report verification for an unconfirmed write', async () => {
+  const { request } = fake(json(previous), Response.json({ content: { sha: previous } }))
+  await assert.rejects(publish({ feed: 'warnings', content, token: 'test-token', request }),
+    /Unconfirmed private snapshot write/)
 })

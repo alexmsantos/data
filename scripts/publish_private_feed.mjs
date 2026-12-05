@@ -1,3 +1,4 @@
+import { appendFileSync } from 'node:fs'
 import { createHash, sign } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 
@@ -64,7 +65,10 @@ export async function publish({ feed, content, token, request = fetch }) {
       branch: 'main', sha: previous, content: content.toString('base64'),
       message: `Update ${feed} snapshot`,
     })
-    if (saved.ok) return 'published'
+    if (saved.ok) {
+      if ((await saved.json()).content?.sha !== sha) throw new Error('Unconfirmed private snapshot write')
+      return 'published'
+    }
     if (saved.status !== 409) throw new Error(`Private snapshot write HTTP ${saved.status}`)
   }
   throw new Error('Private publication conflict')
@@ -109,7 +113,11 @@ async function main() {
   const { token } = await response.json()
   if (typeof token !== 'string' || !token) throw new Error('Invalid private publisher token')
   try {
-    console.log('Private snapshot:', await publish({ feed, content, token }))
+    const result = await publish({ feed, content, token })
+    console.log('Private snapshot:', result)
+    if (process.env.GITHUB_OUTPUT && result !== 'superseded') {
+      appendFileSync(process.env.GITHUB_OUTPUT, 'verified=true\n')
+    }
   } finally {
     await github(fetch, '/installation/token', token, 'DELETE').catch(() => {})
   }

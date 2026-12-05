@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ultimahora-maintenance
@@ -27,9 +28,11 @@ jobs:
           path: .maintenance/state.json
           key: maintenance-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: maintenance-v1-
-      - name: Observe production
+      - name: Observe production and Preview mirror
         id: health
         env:
+          MAINTENANCE_ACTIONS_TOKEN: ${{ github.token }}
+          ULTIMAHORA_PREVIEW_OBSERVATION_START: ${{ vars.ULTIMAHORA_PREVIEW_OBSERVATION_START }}
           MAINTENANCE_ENABLE_READ_RETRIES: ${{ vars.MAINTENANCE_ENABLE_READ_RETRIES }}
         run: python3 scripts/maintenance.py
       - uses: actions/cache/save@v4

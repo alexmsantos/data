@@ -29,6 +29,7 @@ jobs:
           sparse-checkout: scripts/publish_private_feed.mjs
           sparse-checkout-cone-mode: false
       - name: Mirror validated snapshot from the exact published revision
+        id: mirror
         continue-on-error: true
         env:
           FEED: ${{ inputs.feed }}
@@ -38,3 +39,6 @@ jobs:
           ULTIMAHORA_WRITER_INSTALLATION: ${{ vars.ULTIMAHORA_WRITER_INSTALLATION }}
           ULTIMAHORA_WRITER_PEM: ${{ secrets.ULTIMAHORA_WRITER_PEM }}
         run: node scripts/publish_private_feed.mjs "$FEED"
+      - name: Private snapshot verified
+        if: steps.mirror.outputs.verified == 'true'
+        run: ':'
