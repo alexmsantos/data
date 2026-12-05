@@ -1,5 +1,4 @@
 import { createHash, sign } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
 const repository = 'alexmsantos/ultimahora-data'
@@ -74,7 +73,7 @@ export async function publish({ feed, content, token, request = fetch }) {
 async function main() {
   const feed = process.argv[2]
   const { GITHUB_REF, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, ULTIMAHORA_PRIVATE_PUBLISH_PHASE,
-    ULTIMAHORA_WRITER_APP_ID, ULTIMAHORA_WRITER_INSTALLATION, ULTIMAHORA_WRITER_PEM } = process.env
+    ULTIMAHORA_WRITER_APP_ID, ULTIMAHORA_WRITER_INSTALLATION, ULTIMAHORA_WRITER_PEM, SNAPSHOT_SHA } = process.env
   if (GITHUB_REF !== 'refs/heads/main' || GITHUB_REPOSITORY !== 'alexmsantos/data' ||
       !['workflow_dispatch', 'repository_dispatch', 'schedule', 'push'].includes(GITHUB_EVENT_NAME)) {
     throw new Error('Untrusted publication context')
@@ -88,7 +87,13 @@ async function main() {
   if (!/^\d+$/.test(ULTIMAHORA_WRITER_INSTALLATION ?? '') || !ULTIMAHORA_WRITER_APP_ID || !ULTIMAHORA_WRITER_PEM) {
     throw new Error('Missing private publisher configuration')
   }
-  const content = await readFile(paths[feed])
+  if (!/^[a-f0-9]{40}$/.test(SNAPSHOT_SHA ?? '')) throw new Error('Invalid public revision')
+  // During the parallel phase the accepted snapshot has already been published.
+  // Read only that immutable revision, with no private credential in the request.
+  const source = `https://raw.githubusercontent.com/alexmsantos/data/${SNAPSHOT_SHA}/${paths[feed]}`
+  const snapshot = await fetch(source, { redirect: 'error', signal: AbortSignal.timeout(6000) })
+  if (!snapshot.ok) throw new Error('Public baseline unavailable')
+  const content = Buffer.from(await snapshot.arrayBuffer())
   if (content.length > 512_000 || !valid[feed](JSON.parse(content))) throw new Error('Invalid snapshot')
   const response = await github(fetch, `/app/installations/${ULTIMAHORA_WRITER_INSTALLATION}/access_tokens`,
     jwt(ULTIMAHORA_WRITER_APP_ID, ULTIMAHORA_WRITER_PEM), 'POST', {

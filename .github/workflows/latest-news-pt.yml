@@ -13,6 +13,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      private_snapshot: ${{ steps.private_snapshot.outputs.sha }}
     runs-on: ubuntu-latest
     env:
       DIGEST_FILES: >-
@@ -144,13 +146,17 @@ jobs:
           timeout 20s git pull --rebase origin main
           timeout 20s git push origin HEAD:main
         fi
-    - name: Mirror validated snapshot to private pilot
+    - name: Select successful public snapshot
+      id: private_snapshot
       if: github.ref == 'refs/heads/main' && (vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE == 'all')
-      continue-on-error: true
-      timeout-minutes: 1
-      env:
-        ULTIMAHORA_PRIVATE_PUBLISH_PHASE: ${{ vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE }}
-        ULTIMAHORA_WRITER_APP_ID: ${{ vars.ULTIMAHORA_WRITER_APP_ID }}
-        ULTIMAHORA_WRITER_INSTALLATION: ${{ vars.ULTIMAHORA_WRITER_INSTALLATION }}
-        ULTIMAHORA_WRITER_PEM: ${{ secrets.ULTIMAHORA_WRITER_PEM }}
-      run: node scripts/publish_private_feed.mjs news
+      run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  mirror-private:
+    needs: build
+    if: needs.build.outputs.private_snapshot != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-private-preview.yml
+    with:
+      feed: news
+      snapshot_sha: ${{ needs.build.outputs.private_snapshot }}

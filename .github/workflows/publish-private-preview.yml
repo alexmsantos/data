@@ -1,0 +1,37 @@
+name: Publish private data pilot
+
+on:
+  workflow_call:
+    inputs:
+      feed:
+        required: true
+        type: string
+      snapshot_sha:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'alexmsantos/data' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: ultimahora-private-publisher
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/publish_private_feed.mjs
+          sparse-checkout-cone-mode: false
+      - name: Mirror validated snapshot from the exact published revision
+        continue-on-error: true
+        env:
+          FEED: ${{ inputs.feed }}
+          SNAPSHOT_SHA: ${{ inputs.snapshot_sha }}
+          ULTIMAHORA_PRIVATE_PUBLISH_PHASE: ${{ vars.ULTIMAHORA_PRIVATE_PUBLISH_PHASE }}
+          ULTIMAHORA_WRITER_APP_ID: ${{ vars.ULTIMAHORA_WRITER_APP_ID }}
+          ULTIMAHORA_WRITER_INSTALLATION: ${{ vars.ULTIMAHORA_WRITER_INSTALLATION }}
+          ULTIMAHORA_WRITER_PEM: ${{ secrets.ULTIMAHORA_WRITER_PEM }}
+        run: node scripts/publish_private_feed.mjs "$FEED"
