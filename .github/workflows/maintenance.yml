@@ -1,50 +1,95 @@
 name: Última Hora maintenance
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Fetch weather for Última Hora']
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: '7 0 * * *'
-    - cron: '7 1-23 * * *'
-    - cron: '37 * * * *'
+    - cron: '27,57 * * * *'
 
 permissions:
   contents: read
   actions: read
 
-concurrency:
-  group: ultimahora-maintenance
-  cancel-in-progress: false
-
 jobs:
   observe:
-    if: github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_ENABLE_SCHEDULE == 'true'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (vars.MAINTENANCE_ENABLE_SCHEDULE == 'true' &&
+        (github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_run' &&
+            github.event.workflow_run.event == 'repository_dispatch' &&
+            github.event.workflow_run.head_repository.full_name == github.repository)))
+    concurrency:
+      group: ultimahora-maintenance
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Admit one observation per UTC half-hour
+        id: window
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEATHER_CREATED_AT: ${{ github.event.workflow_run.created_at }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          slot=$((now / 1800 * 1800))
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            source=$(date -u -d "$WEATHER_CREATED_AT" +%s)
+            if (( source < slot || source > now )); then
+              echo "Forecast run belongs to a different UTC window."
+              exit 0
+            fi
+          fi
+
+          name="maintenance-window-$(date -u -d "@$slot" +%Y%m%dT%H%MZ)"
+          existing=$(gh api --method GET "/repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name="$name" --jq '[.artifacts[] | select(.expired == false)] | length')
+          if [[ "$existing" != 0 ]]; then
+            echo "Observation already published for $name."
+            exit 0
+          fi
+          echo "artifact=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.window.outputs.artifact != ''
         with:
           persist-credentials: false
       - uses: actions/cache/restore@v4
+        if: steps.window.outputs.artifact != ''
         with:
           path: .maintenance/state.json
           key: maintenance-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: maintenance-v1-
       - name: Observe production and Preview mirror
         id: health
+        if: steps.window.outputs.artifact != ''
         env:
           MAINTENANCE_ACTIONS_TOKEN: ${{ github.token }}
           ULTIMAHORA_PREVIEW_OBSERVATION_START: ${{ vars.ULTIMAHORA_PREVIEW_OBSERVATION_START }}
           MAINTENANCE_ENABLE_READ_RETRIES: ${{ vars.MAINTENANCE_ENABLE_READ_RETRIES }}
         run: python3 scripts/maintenance.py
       - uses: actions/cache/save@v4
+        if: steps.window.outputs.artifact != ''
         with:
           path: .maintenance/state.json
           key: maintenance-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '7 0 * * *'
+        if: steps.window.outputs.artifact != ''
         with:
           name: maintenance-status
           path: .maintenance/maintenance-status.json
           retention-days: 2
+          if-no-files-found: error
+      - name: Mark UTC window complete
+        uses: actions/upload-artifact@v4
+        if: steps.window.outputs.artifact != ''
+        with:
+          name: ${{ steps.window.outputs.artifact }}
+          path: .maintenance/maintenance-status.json
+          retention-days: 2
+          if-no-files-found: error
       - name: Notify on a newly persistent incident
         if: steps.health.outputs.new_alert == 'true'
         run: |
