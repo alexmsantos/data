@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Desporto",
+   "title": "Not&#xed;cias ao Minuto - Mundo",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/mundo/3095865/breve-licao-mne-ucraniano-critica-professor-portugues-e-kyiv#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "\"Breve lição\". MNE ucraniano critica professor português: \"É Kyiv\"",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/mundo/3095865/breve-licao-mne-ucraniano-critica-professor-portugues-e-kyiv#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796667765000,
+         "created": 1796667765000,
+         "category": "Mundo",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_68243ef54fbff.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNTYwLCJjcm9wSGVpZ2h0IjoxNDQwLCJjcm9wWCI6MCwiY3JvcFkiOjB9LCJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjk0OCwiY3JvcEhlaWdodCI6MTY4NSwiY3JvcFgiOjg5MCwiY3JvcFkiOjB9fQ==",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/desporto/3095762/em-direto-siga-a-antevisao-de-paulo-fonseca-e-doumbia-ao-roma-sporting#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "EM DIRETO: Siga a antevisão de Paulo Fonseca e Doumbia ao Roma-Sporting",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_68d67a352f1a9.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3095136/inter-milao-recupera-desvantagem-de-tres-golos-para-empatar-a-4-4-com-frosinone#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Recuperação épica. Inter perdia por 4-1, mas empatou frente à Frosinone",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3095136/inter-milao-recupera-desvantagem-de-tres-golos-para-empatar-a-4-4-com-frosinone#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796508035000,
-         "created": 1796508035000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b1488fadef49.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNTYwLCJjcm9wSGVpZ2h0IjoxNDQwLCJjcm9wWCI6MCwiY3JvcFkiOi0xfSwicG9ydHJhaXQiOnsiY3JvcFdpZHRoIjoxMDMzLCJjcm9wSGVpZ2h0IjoxODM2LCJjcm9wWCI6NjMxLCJjcm9wWSI6LTF9fQ==",
                "type": "image/jpeg",
                "length": "0"
             }
