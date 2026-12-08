@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Pa&#xed;s",
+   "title": "Not&#xed;cias ao Minuto - Mundo",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/mundo/3096126/gaza-pelo-menos-13-mortos-num-mes-em-gaza-devido-ao-frio-e-a-chuva#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Pelo menos 13 mortos num mês em Gaza devido ao frio e à chuva",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/mundo/3096126/gaza-pelo-menos-13-mortos-num-mes-em-gaza-devido-ao-frio-e-a-chuva#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796731459000,
+         "created": 1796731459000,
+         "category": "Mundo",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6579c559da916.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/pais/3096121/mau-tempo-presidente-da-camara-da-lagoa-reitera-prejuizos-em-cinco-a-seis-milhoes-de-euros#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Presidente da Câmara da Lagoa reitera prejuízos em cinco a seis milhões",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b15e6265be95.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNTYwLCJjcm9wSGVpZ2h0IjoxNDQwLCJjcm9wWCI6MCwiY3JvcFkiOjc2fSwicG9ydHJhaXQiOnsiY3JvcFdpZHRoIjo5NjAsImNyb3BIZWlnaHQiOjE3MDcsImNyb3BYIjo0NTgsImNyb3BZIjowfX0=",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3095431/sporting-arrasa-benfica-no-derbi-e-deixa-aguias-a-10-pontos-do-fc-porto#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Sporting arrasa Benfica no dérbi e deixa águias a 10 pontos da liderança",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3095431/sporting-arrasa-benfica-no-derbi-e-deixa-aguias-a-10-pontos-do-fc-porto#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796597085000,
-         "created": 1796597085000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b15e44c0b28a.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyMDQ4LCJjcm9wSGVpZ2h0IjoxMTUyLCJjcm9wWCI6MCwiY3JvcFkiOjE5N30sInBvcnRyYWl0Ijp7ImNyb3BXaWR0aCI6NzY4LCJjcm9wSGVpZ2h0IjoxMzY1LCJjcm9wWCI6NzE3LCJjcm9wWSI6MH19",
                "type": "image/jpeg",
                "length": "0"
             }
