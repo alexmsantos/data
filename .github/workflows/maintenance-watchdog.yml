@@ -2,25 +2,68 @@ name: Última Hora maintenance watchdog
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13 9,21 * * *'
+    - cron: '23 * * * *'
 
 permissions:
   actions: read
+  contents: read
 
 jobs:
   heartbeat:
     if: github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_ENABLE_SCHEDULE == 'true'
+    concurrency:
+      group: ultimahora-maintenance-watchdog
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Require a recent completed observation
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Measure coverage from published observations
+        id: coverage
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          latest=$(gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts?name=maintenance-status&per_page=20" \
-            --jq '[.artifacts[] | select(.name == "maintenance-status" and .expired == false) | (.created_at | fromdateiso8601)] | max // 0')
-          if (( $(date -u +%s) - latest > 32*3600 )); then
-            echo "::error::No recent maintenance report"
-            exit 1
+          if ! artifacts=$(gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts?name=maintenance-status&per_page=100"); then
+            echo "::warning::Maintenance coverage is inconclusive: Actions artifact API unavailable."
+            echo "Diagnóstico inconclusivo: API de artefactos indisponível." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          python3 scripts/maintenance_watchdog.py <<< "$artifacts" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check whether this interruption has already been reported
+        id: incident
+        if: steps.coverage.outputs.latest_overdue != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST_OBSERVATION: ${{ steps.coverage.outputs.latest_overdue }}
+        run: |
+          set -euo pipefail
+          if ! last_alert=$(gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts?name=maintenance-watchdog-alert&per_page=20" \
+              --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main") | (.created_at | fromdateiso8601)] | max // 0'); then
+            echo "::warning::Could not verify whether the interruption was already reported."
+            exit 0
+          fi
+          if (( last_alert >= LATEST_OBSERVATION )); then
+            echo "Interrupção já assinalada." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          printf '%s\n' "$LATEST_OBSERVATION" > "$RUNNER_TEMP/maintenance-watchdog-alert"
+          echo "new_incident=true" >> "$GITHUB_OUTPUT"
+      - name: Record incident before notifying
+        id: receipt
+        if: steps.incident.outputs.new_incident == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: maintenance-watchdog-alert
+          path: ${{ runner.temp }}/maintenance-watchdog-alert
+          retention-days: 3
+          if-no-files-found: error
+      - name: Notify once for this interruption
+        if: steps.receipt.outcome == 'success'
+        run: |
+          echo "::error::No recent maintenance observation after the grace period."
+          exit 1

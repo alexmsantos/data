@@ -7,9 +7,13 @@ import io
 import json
 import os
 import re
-from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import zipfile
+
+if __package__:
+    from .fetch_indicators import SERIES
+else:
+    from fetch_indicators import SERIES
 
 WORKFLOWS = {"latest-news-pt", "weather-dist", "weather-warnings", "fetch-indicators"}
 
@@ -22,7 +26,7 @@ def decision(run, siblings, status, now):
     name = run["path"].split("/")[-1].removesuffix(".yml")
     if name not in WORKFLOWS or run["head_branch"] != "main" or run["conclusion"] != "failure":
         return "outside_policy"
-    if run["event"] != "repository_dispatch" or run["run_attempt"] != 1:
+    if run["status"] != "completed" or run["event"] != "repository_dispatch" or run["run_attempt"] != 1:
         return "not_first_automatic_attempt"
     if any(row["id"] != run["id"] and (row["status"] != "completed" or
            (moment(row["created_at"]) > moment(run["created_at"]) and
@@ -41,9 +45,12 @@ def decision(run, siblings, status, now):
            (row.get("display_title") == run["display_title"] or
             now - moment(row["updated_at"]) < timedelta(hours=1)) for row in siblings):
         return "slot_already_retried"
-    if not status or status.get("successfulCollectionAt") or not status.get("failed"):
+    if not isinstance(status, dict) or status.get("successfulCollectionAt") is not None:
         return "cause_not_confirmed"
-    if set(status["failed"].values()) != {"transient_upstream"}:
+    failed = status.get("failed")
+    if (not isinstance(failed, dict) or failed.keys() != SERIES.keys()
+            or any(cause != "transient_upstream" for cause in failed.values())
+            or status.get("updated") or status.get("unchanged") or status.get("snapshotSha256")):
         return "cause_not_confirmed"
     return "eligible"
 
@@ -110,7 +117,8 @@ def main():
         # Re-read before mutation. The workflow concurrency group serializes this job.
         fresh = client.get(f"/actions/runs/{args.run_id}")
         recent = client.get(f"/actions/workflows/{name}.yml/runs?branch=main&per_page=30")["workflow_runs"]
-        if decision(fresh, recent, status, datetime.now(timezone.utc)) == "eligible":
+        outcome = decision(fresh, recent, status, datetime.now(timezone.utc))
+        if outcome == "eligible":
             client.get(f"/actions/runs/{args.run_id}/rerun-failed-jobs", method="POST")
             outcome = "rerun_requested"
     report = f"### Recovery · {name}\n\nRun {args.run_id}: `{outcome}`\n"

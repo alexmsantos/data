@@ -44,6 +44,10 @@ class CheckError(RuntimeError):
         self.retries = retries
 
 
+class ActionsReadError(CheckError):
+    pass
+
+
 def require(condition, code):
     if not condition:
         raise CheckError(code)
@@ -256,6 +260,9 @@ def workflow(data, name, now):
     failed = [r for r in completed[:3] if r["conclusion"] in {"failure", "timed_out", "action_required"}]
     if cadence and (not automatic or now - instant(automatic[0]["created_at"]) > timedelta(minutes=cadence)):
         issues.append("workflow_automatic_run_missing")
+    startup_failures = [r["id"] for r in completed if r["conclusion"] == "startup_failure"]
+    if completed and completed[0]["conclusion"] == "startup_failure":
+        issues.append("workflow_startup_failure")
     if failed and completed[0] in failed:
         issues.append("workflow_repeated_failure" if len(failed) == 3 else "workflow_failed")
     running = [r for r in runs if r["status"] == "in_progress"]
@@ -275,6 +282,7 @@ def workflow(data, name, now):
         "latestConclusion": latest.get("conclusion"), "latestRunId": latest.get("id"),
         "medianDurationSeconds": baseline[len(baseline) // 2] if baseline else None,
         "durationSamples": len(durations), "inProgress": len(running),
+        "startupFailureRunIds": startup_failures,
         "recoveryDecision": "human_review_required" if issues else None,
     }
 
@@ -346,20 +354,33 @@ def mirror_status(runs, read_jobs, instant, since):
     return [], None, {"verified": False}
 
 
-def read_actions_json(url, token):
+def read_actions_json(url, token=None):
     # Keep the read-only credential on GitHub's exact API host, without redirects.
     require(url.startswith((ACTIONS, ACTIONS_RUNS)), "unexpected_actions_url")
     opener = build_opener(ObserveRedirect()).open
-    req = Request(url, headers={"Authorization": "Bearer " + token,
-                                "Accept": "application/vnd.github+json",
-                                "User-Agent": "UltimaHora-Maintenance/1.0"})
+    headers = {"Accept": "application/vnd.github+json",
+               "User-Agent": "UltimaHora-Maintenance/1.0"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     try:
-        with opener(req, timeout=5) as response:
+        with opener(Request(url, headers=headers), timeout=5) as response:
             payload = response.read(2_000_001)
-            require(len(payload) <= 2_000_000, "unexpected_response_size")
+            require(0 < len(payload) <= 2_000_000, "unexpected_response_size")
             return json.loads(payload)
-    except (HTTPError, URLError, TimeoutError) as error:
-        raise CheckError("mirror_actions_unavailable") from error
+    except HTTPError as error:
+        with error:
+            if error.code in {403, 429} and error.headers.get("X-RateLimit-Remaining") == "0":
+                code = "actions_primary_rate_limit"
+            elif error.code in {403, 429} and error.headers.get("Retry-After"):
+                code = "actions_rate_limit_retry_after"
+            elif error.code == 403 and b"secondary rate limit" in error.read(4096).lower():
+                code = "actions_secondary_rate_limit"
+            else:
+                code = f"actions_http_{error.code}"
+        # This is an evidence read. Never retry a rejected Actions API request.
+        raise ActionsReadError(code) from error
+    except (URLError, TimeoutError, ConnectionError) as error:
+        raise ActionsReadError("actions_transport_error") from error
 
 
 def run_checks(now, previous, retries, read=request, mirror_window=None, actions_read=None):
@@ -397,10 +418,16 @@ def run_checks(now, previous, retries, read=request, mirror_window=None, actions
     ):
         checks[kind] = (55 if kind != "eurostat" else 1380,
                         lambda kind=kind, url=url: json_check(url, lambda d: upstream(d, kind)))
+    def workflow_check(name):
+        started = time.monotonic()
+        read_api = actions_read or read_actions_json
+        data = read_api(ACTIONS + name + ".yml/runs?branch=main&per_page=10")
+        issues, updated, metrics = workflow(data, name, now)
+        return issues, updated, {**metrics, "seconds": round(time.monotonic() - started, 2), "retries": 0}
+
     for name in WORKFLOWS:
         checks["actions/" + name] = (25 if name == "latest-news-pt" else 55,
-            lambda name=name: json_check(ACTIONS + name + ".yml/runs?branch=main&per_page=10",
-                                         lambda d: workflow(d, name, now)))
+            lambda name=name: workflow_check(name))
 
     if mirror_window and actions_read:
         def mirror_check(workflow_name):
@@ -417,17 +444,23 @@ def run_checks(now, previous, retries, read=request, mirror_window=None, actions
         old = previous.get(name, {})
         if old.get("checkedAt") and now - instant(old["checkedAt"]) < timedelta(minutes=minutes):
             return name, old
+        supervises_workflow = name.startswith(("actions/", "preview-mirror/"))
+        inconclusive = False
         try:
             issues, updated, metrics = probe()
         except CheckError as error:
             issues, updated, metrics = [str(error)], None, {"retries": error.retries}
+            inconclusive = supervises_workflow
         except (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
             issues, updated, metrics = ["invalid_response_schema"], None, {}
+            inconclusive = supervises_workflow
         old_issues = old.get("issues", {})
         counts = {code: old_issues.get(code, 0) + 1 for code in sorted(set(issues))}
         # A successfully retried GET is recovered only after validation succeeds.
         recovered = not counts and metrics.get("retries", 0) > 0
-        if any(n >= 3 for n in counts.values()):
+        if inconclusive:
+            state = "diagnostico_inconclusivo"
+        elif any(n >= 3 for n in counts.values()):
             state = "intervencao_humana" if name.startswith("actions/") else "falha_persistente"
         elif any(n >= 2 for n in counts.values()):
             state = "degradacao_parcial"
@@ -435,6 +468,13 @@ def run_checks(now, previous, retries, read=request, mirror_window=None, actions
             state = "falha_temporaria"
         else:
             state = "resolvido_automaticamente" if recovered else "operacional"
+        if supervises_workflow:
+            metrics["diagnosis"] = (
+                "supervision_read_failed" if inconclusive else
+                "workflow_startup_failed" if "workflow_startup_failure" in issues else
+                "workflow_failure_confirmed" if {"workflow_failed", "workflow_repeated_failure"}.intersection(issues) else
+                "workflow_issue_observed" if issues else "no_issue_observed"
+            )
         return name, {
             "checkedAt": now.isoformat(), "state": state, "issues": counts, "metrics": metrics,
             "lastSuccessfulCheck": now.isoformat() if not counts else old.get("lastSuccessfulCheck"),
@@ -465,7 +505,7 @@ def main():
     checks = run_checks(now, previous, retries, mirror_window=window if active else None,
                         actions_read=(lambda url: read_actions_json(url, token)) if token else None)
     states = ("intervencao_humana", "falha_persistente", "degradacao_parcial", "falha_temporaria",
-              "resolvido_automaticamente", "operacional")
+              "diagnostico_inconclusivo", "resolvido_automaticamente", "operacional")
     state = next(s for s in states if any(row["state"] == s for row in checks.values()))
     args.state.parent.mkdir(parents=True, exist_ok=True)
     args.state.write_text(json.dumps({"checkedAt": now.isoformat(), "checks": checks}))
@@ -491,6 +531,10 @@ def main():
                "| --- | --- | --- |"]
     for name, row in checks.items():
         issues = ", ".join(f"{key} ({count})" for key, count in row["issues"].items())
+        startup_ids = row["metrics"].get("startupFailureRunIds", [])
+        if startup_ids:
+            history = "startup_failure: " + ", ".join(f"[{run_id}](https://github.com/alexmsantos/data/actions/runs/{run_id})" for run_id in startup_ids)
+            issues = ", ".join(filter(None, (issues, history)))
         summary.append(f"| {name} | {row['state']} | {issues} |")
     if window:
         summary.extend(["", f"Preview · {window[0].isoformat()} / {window[1].isoformat()}"])
