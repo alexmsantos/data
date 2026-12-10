@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Tech",
+   "title": "Not&#xed;cias ao Minuto - Desporto",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/desporto/3097724/joao-nuno-#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "João Nuno e derrota: \"É duro, mas fizemos um trabalho fantástico\"",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/desporto/3097724/joao-nuno-#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796945829000,
+         "created": 1796945829000,
+         "category": "Desporto",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b1b36b31be76.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/tech/3097716/fenomeno-luminoso-estara-associado-a-objeto-espacial-diz-forca-aerea#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "\"Fenómeno luminoso\" estará associado a objeto espacial, diz Força Aérea",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_5964c0367134e.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/mundo/3097031/china-intensifica-esforcos-para-consolidar-controlo-sobre-mar-do-sul-da-china-financial-times#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "China intensifica esforços para controlar mar do Sul da China",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/mundo/3097031/china-intensifica-esforcos-para-consolidar-controlo-sobre-mar-do-sul-da-china-financial-times#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796878617000,
-         "created": 1796878617000,
-         "category": "Mundo",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_57d646732a861.webp",
                "type": "image/jpeg",
                "length": "0"
             }
