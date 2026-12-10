@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Pa&#xed;s",
+   "title": "Not&#xed;cias ao Minuto - Mundo",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/mundo/3097624/ucrania-sobe-para-14-numero-de-mortos-em-ataques-ucranianos-contra-cidade-russa#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Sobe para 14 número de mortos em ataques ucranianos contra cidade russa",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/mundo/3097624/ucrania-sobe-para-14-numero-de-mortos-em-ataques-ucranianos-contra-cidade-russa#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1796932644000,
+         "created": 1796932644000,
+         "category": "Mundo",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_59b2f382e8fde.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/pais/3097620/circulacao-do-metro-do-porto-retomada-entre-as-estacoes-da-trindade-e-joao-de-deus#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Circulação do metro do Porto retomada entre Trindade e João de Deus",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6aecd6ac68f5d.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/tech/3096920/fa-de-harry-potter-e-de-messi-argentino-vai-jogar-por-gryffindor#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Fã de Harry Potter? E de Messi? Argentino vai jogar por Gryffindor",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/tech/3096920/fa-de-harry-potter-e-de-messi-argentino-vai-jogar-por-gryffindor#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1796849121000,
-         "created": 1796849121000,
-         "category": "Tech",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b19b557e1e1c.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjozMTksImNyb3BIZWlnaHQiOjE4MCwiY3JvcFgiOjcsImNyb3BZIjo3NH0sInBvcnRyYWl0Ijp7ImNyb3BXaWR0aCI6MTk0LCJjcm9wSGVpZ2h0IjozNDQsImNyb3BYIjo1LCJjcm9wWSI6Mzd9fQ==",
                "type": "image/jpeg",
                "length": "0"
             }
