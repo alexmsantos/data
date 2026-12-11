@@ -14,8 +14,25 @@
          "published": 1796989875000,
          "created": 1796989875000,
          "category": "Pa&#xed;s",
-         "enclosures": [],
-         "media": {}
+         "enclosures": [
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-12-11-jogos-santa-casa.jpg-b06200c5/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "length": "0"
+            },
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-12-11-jogos-santa-casa.jpg-b06200c5/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         ],
+         "media": {
+            "thumbnail": {
+               "url": "https://images.impresa.pt/sicnot/2026-12-11-jogos-santa-casa.jpg-b06200c5/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         }
       },
       {
          "id": "c96d9b74-01f5-49f1-ab01-260e44be45e1",
