@@ -2736,8 +2736,7 @@
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=10&freq=A&unit=PC&nrg_bal=REN",
       "latest": {
         "period": "2025",
-        "value": 36.7,
-        "status": "p"
+        "value": 36.78
       },
       "previous": {
         "period": "2024",
@@ -2782,8 +2781,7 @@
         },
         {
           "period": "2025",
-          "value": 36.7,
-          "status": "p"
+          "value": 36.78
         }
       ],
       "comparison": {
@@ -2791,8 +2789,7 @@
         "label": "União Europeia (UE-27)",
         "latest": {
           "period": "2025",
-          "value": 26.2,
-          "status": "p"
+          "value": 26.697
         },
         "history": [
           {
@@ -2833,20 +2830,17 @@
           },
           {
             "period": "2025",
-            "value": 26.2,
-            "status": "p"
+            "value": 26.697
           }
         ],
         "common_period": "2025",
         "portugal": {
           "period": "2025",
-          "value": 36.7,
-          "status": "p"
+          "value": 36.78
         },
         "eu": {
           "period": "2025",
-          "value": 26.2,
-          "status": "p"
+          "value": 26.697
         }
       },
       "category": "environment",
