@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Mundo",
+   "title": "Not&#xed;cias ao Minuto - Economia",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/economia/3100261/urgente-gas-natural-com-aumento-adicional-de-cerca-de-2-em-janeiro-no-mercado-regulado#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Gás natural com aumento adicional de cerca de 2% em janeiro, diz ERSE",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/economia/3100261/urgente-gas-natural-com-aumento-adicional-de-cerca-de-2-em-janeiro-no-mercado-regulado#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1797372285000,
+         "created": 1797372285000,
+         "category": "Economia",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6a1ed12f5fb53.webp?crop_params=eyJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjk2MCwiY3JvcEhlaWdodCI6MTcwNywiY3JvcFgiOjY3NiwiY3JvcFkiOjB9fQ==",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/mundo/3100257/ataque-de-drone-israelita-contra-veiculo-em-gaza-faz-pelo-menos-1-morto#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Ataque de drone israelita contra veículo em Gaza faz pelo menos um morto",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6909d02fc7701.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3099570/choque-na-luz-horta-assistiu-e-pau-victor-fez-um-golaco-para-o-empate#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Choque na Luz. Horta assistiu e Pau Víctor fez um golaço para o empate",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3099570/choque-na-luz-horta-assistiu-e-pau-victor-fez-um-golaco-para-o-empate#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1797284435000,
-         "created": 1797284435000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b20621dc97e3.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoxMjY3LCJjcm9wSGVpZ2h0Ijo3MTMsImNyb3BYIjoxNTUsImNyb3BZIjoxNjN9LCJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjU1NSwiY3JvcEhlaWdodCI6OTg3LCJjcm9wWCI6NTU4LCJjcm9wWSI6MH19",
                "type": "image/jpeg",
                "length": "0"
             }
