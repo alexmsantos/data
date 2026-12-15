@@ -25,6 +25,8 @@ UTC = timezone.utc
 LISBON = ZoneInfo("Europe/Lisbon")
 SITE = "https://www.ultimahora.org"
 DATA = "https://raw.githubusercontent.com/alexmsantos/data/main/"
+FEEDS = {"news": "digest/digestpt.json", "weather": "weather-dist.json",
+         "warnings": "weather-warnings.json", "indicators": "digest/indicators.json"}
 ACTIONS = "https://api.github.com/repos/alexmsantos/data/actions/workflows/"
 MEDIA = set("Público|Observador|Expresso|RTP Notícias|Económico|Notícias ao Minuto|SIC Notícias|Eco|CNN Portugal|DN|CM|JN|Negócios|Renascença|SOL".split("|"))
 LOCATIONS = set("viana-do-castelo braga porto vila-real braganca aveiro viseu guarda coimbra castelo-branco leiria lisboa santarem setubal portalegre evora beja faro funchal ponta-delgada angra-do-heroismo horta".split())
@@ -80,9 +82,9 @@ class ObserveRedirect(HTTPRedirectHandler):
         return None
 
 
-def request(url, retries=False, opener=None, sleep=time.sleep, expected_redirect=None):
+def request(url, retries=False, opener=None, sleep=time.sleep, expected_redirect=None, sample=None):
     if opener is None:
-        opener = build_opener(ObserveRedirect()).open if expected_redirect else urlopen
+        opener = build_opener(ObserveRedirect()).open if expected_redirect or sample is not None else urlopen
     attempts = 0
     started = time.monotonic()
     while True:
@@ -91,6 +93,11 @@ def request(url, retries=False, opener=None, sleep=time.sleep, expected_redirect
                 require(response.status == 200, "unexpected_http_status")
                 body = response.read(2_000_001)
                 require(0 < len(body) <= 2_000_000, "unexpected_response_size")
+                if sample is not None:
+                    cache = response.headers.get("x-vercel-cache", "").upper()
+                    sample.update(status=200, bytes=len(body),
+                                  cache=cache if cache in {"HIT", "MISS", "STALE", "BYPASS"} else "UNKNOWN")
+                    require(response.headers.get_content_type() == "application/json", "feed_content_type")
                 return body, round(time.monotonic() - started, 2), attempts
         except HTTPError as exc:
             with exc:
@@ -215,13 +222,16 @@ def warnings(data, now):
     return issues, updated, {"warnings": len(data["warnings"])}
 
 
-def indicators(data):
+def indicators(data, projected=False):
     require(data["country"] == "PT" and UNITS.keys() <= data["indicators"].keys(), "missing_indicators")
     missing_comparisons = []
     for name, unit in UNITS.items():
         row = data["indicators"][name]
         frequency = row["frequency"]
-        require(frequency in PERIODS and row["unit"] == unit and text(row["dataset"]), "indicator_metadata")
+        require(frequency in PERIODS and row["unit"] == unit and
+                (text(row["label"]) if projected else text(row["dataset"])), "indicator_metadata")
+        if projected:
+            require(not {"dataset", "url"}.intersection(row), "indicator_extra_metadata")
         pattern = r"\d{4}" + PERIODS[frequency]
         def observation(point):
             require(bool(re.fullmatch(pattern, point["period"])) and finite(point["value"]), "invalid_observation")
@@ -300,6 +310,50 @@ class Assets(HTMLParser):
             self.files["css"] = attrs["href"]
 
 
+def delivery_mode(asset):
+    # Derive the contract from the deployed site, never from endpoint success.
+    # Known public bundles represent the previous deployment and the flag-off build.
+    if sha256(asset).hexdigest() in {
+        "dd2c1b66013aa55b4a66c047aa4443997021c1d4c7ceca50f5008bfbdd442269",
+        "cdf2f9322d549e9077aaf1436204a59fa29f8011ef89af580afe1a4c6cdfead5",
+    }:
+        return "raw"
+    if b"/api/feeds/" in asset:
+        return "endpoints"
+    return "unknown"
+
+
+def public_subset(data, snapshot):
+    """Compare only exposed properties, preserving list order and JSON types."""
+    if isinstance(data, dict):
+        return isinstance(snapshot, dict) and all(
+            key in snapshot and public_subset(value, snapshot[key]) for key, value in data.items())
+    if isinstance(data, list):
+        return isinstance(snapshot, list) and len(data) == len(snapshot) and all(
+            public_subset(a, b) for a, b in zip(data, snapshot))
+    return (type(data) is type(snapshot) or (finite(data) and finite(snapshot))) and data == snapshot
+
+
+def compare_snapshot(name, data, snapshot, updated, snapshot_updated, get):
+    if public_subset(data, snapshot):
+        return "match"
+    # Raw main may trail the published snapshot. Recheck using the last commit
+    # for this public path before counting a mismatch as evidence.
+    path = FEEDS[name]
+    try:
+        log, _, _ = get("https://api.github.com/repos/alexmsantos/data/commits?sha=main&per_page=1&path=" + path)
+        sha = json.loads(log)[0]["sha"]
+        require(isinstance(sha, str) and re.fullmatch(r"[a-f0-9]{40}", sha), "invalid_public_revision")
+        body, _, _ = get(f"https://raw.githubusercontent.com/alexmsantos/data/{sha}/{path}")
+        if public_subset(data, json.loads(body)):
+            return "revision_match"
+    except (CheckError, TypeError, AttributeError, IndexError, KeyError, ValueError, RecursionError):
+        return "unconfirmed"
+    if updated and snapshot_updated and updated > snapshot_updated:
+        return "endpoint_ahead"
+    return "different"
+
+
 def site(url, read):
     body, seconds, retries = read(url)
     parser = Assets()
@@ -309,8 +363,13 @@ def site(url, read):
         require(isinstance(path, str) and path.startswith("/assets/") and path.endswith("." + kind), "site_asset_url")
         asset, _, attempts = read(urljoin(url, path))
         require(not asset.lstrip().startswith(b"<"), "site_asset_returned_html")
+        if kind == "js":
+            mode = delivery_mode(asset)
         retries += attempts
-    return ["site_slow"] if seconds > 2.5 else [], None, {"seconds": seconds, "retries": retries}
+    issues = ["site_slow"] if seconds > 2.5 else []
+    if mode == "unknown":
+        issues.append("unrecognized_feed_delivery")
+    return issues, None, {"seconds": seconds, "retries": retries, "delivery": mode}
 
 
 def upstream(data, kind):
@@ -398,17 +457,71 @@ def run_checks(now, previous, retries, read=request, mirror_window=None, actions
         return issues, updated, {**metrics, "seconds": seconds, "retries": attempts}
 
     def source_clock_check():
-        return json_check(DATA + "digest/digestpt.json", lambda d: source_clock.compare(
-            d, now, lambda url: request(url, opener=build_opener(ObserveRedirect()).open)[0], instant))
+        def compare(data):
+            return source_clock.compare(
+                data, now, lambda url: request(url, opener=build_opener(ObserveRedirect()).open)[0], instant)
+        if "news" in observed:
+            return compare(observed["news"][0])
+        return json_check(DATA + FEEDS["news"], compare)
+
+    observed = {}
+    extra = {name: {} for name in FEEDS}
+
+    def validate(name, data, projected):
+        if name == "news":
+            return news(data, now, previous.get(name, {}).get("metrics", {}))
+        if name == "indicators":
+            return indicators(data, projected)
+        return (weather if name == "weather" else warnings)(data, now)
+
+    def primary(name):
+        metrics = extra[name]
+        metrics["delivery"] = mode
+        if mode == "raw":
+            return json_check(DATA + FEEDS[name], lambda data: validate(name, data, False))
+        # Never substitute a healthy public snapshot when an endpoint fails.
+        samples = metrics["samples"] = []
+        attempts = 0
+        issues = []
+        for _ in range(2):
+            sample = {}
+            samples.append(sample)
+            start = time.monotonic()
+            try:
+                payload, _, retried = get(SITE + "/api/feeds/" + name, sample=sample)
+            except CheckError as error:
+                if str(error).startswith("http_") and str(error)[5:].isdigit():
+                    sample["status"] = int(str(error)[5:])
+                error.retries += attempts
+                raise
+            finally:
+                sample["milliseconds"] = round((time.monotonic() - start) * 1000)
+            sample["retries"] = retried
+            attempts += retried
+            data = json.loads(payload)
+            problems, updated, values = validate(name, data, True)
+            issues.extend(problems)
+            sample["valid"] = not problems
+        observed[name] = (data, updated)
+        return issues, updated, {**values, "retries": attempts}
+
+    def reference(name):
+        payload, seconds, attempts = get(DATA + FEEDS[name])
+        data = json.loads(payload)
+        issues, updated, values = validate(name, data, False)
+        values.pop("articleTimes", None)
+        comparison = "primary_unavailable"
+        if name in observed:
+            primary_data, primary_updated = observed[name]
+            comparison = compare_snapshot(name, primary_data, data, primary_updated, updated, get)
+            if comparison == "different":
+                issues.append("production_snapshot_divergence")
+        return issues, updated, {**values, "seconds": seconds, "retries": attempts,
+                                 "comparison": comparison}
 
     checks = {
         "source-clock": (1380, source_clock_check),
         "site-alias": (0, verify_alias),
-        "site": (0, lambda: site(SITE, get)),
-        "news": (0, lambda: json_check(DATA + "digest/digestpt.json", lambda d: news(d, now, previous.get("news", {}).get("metrics", {})))),
-        "weather": (25, lambda: json_check(DATA + "weather-dist.json", lambda d: weather(d, now))),
-        "warnings": (25, lambda: json_check(DATA + "weather-warnings.json", lambda d: warnings(d, now))),
-        "indicators": (1380, lambda: json_check(DATA + "digest/indicators.json", indicators)),
     }
     checks["ine"] = (55, lambda: json_check(DATA + "digest/latest--ine.json", ine_news))
     for kind, url in (
@@ -451,9 +564,10 @@ def run_checks(now, previous, retries, read=request, mirror_window=None, actions
         except CheckError as error:
             issues, updated, metrics = [str(error)], None, {"retries": error.retries}
             inconclusive = supervises_workflow
-        except (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError, RecursionError):
             issues, updated, metrics = ["invalid_response_schema"], None, {}
             inconclusive = supervises_workflow
+        metrics.update(extra.get(name, {}))
         old_issues = old.get("issues", {})
         counts = {code: old_issues.get(code, 0) + 1 for code in sorted(set(issues))}
         # A successfully retried GET is recovered only after validation succeeds.
@@ -485,7 +599,17 @@ def run_checks(now, previous, retries, read=request, mirror_window=None, actions
         }
 
     with ThreadPoolExecutor(max_workers=8) as pool:
-        return dict(pool.map(check, checks.items()))
+        # Decide routing from the actual JS. Unknown or unreadable assets do
+        # not silently switch a failing production delivery back to Raw.
+        _, homepage = check(("site", (0, lambda: site(SITE, get))))
+        mode = homepage["metrics"].get("delivery", "unknown")
+        main = [(name, (0, lambda name=name: primary(name))) for name in FEEDS]
+        result = {"site": homepage, **dict(pool.map(check, main))}
+        if mode != "raw":
+            for name in FEEDS:
+                checks["snapshot/" + name] = (0, lambda name=name: reference(name))
+        result.update(pool.map(check, checks.items()))
+        return result
 
 
 def main():
@@ -536,6 +660,18 @@ def main():
             history = "startup_failure: " + ", ".join(f"[{run_id}](https://github.com/alexmsantos/data/actions/runs/{run_id})" for run_id in startup_ids)
             issues = ", ".join(filter(None, (issues, history)))
         summary.append(f"| {name} | {row['state']} | {issues} |")
+    for feed in FEEDS:
+        row = checks[feed]
+        metrics = row["metrics"]
+        reference = checks.get("snapshot/" + feed, {})
+        # Bounded operational telemetry only. No raw payload, URLs or response headers.
+        event = {"at": now.isoformat(), "feed": feed, "delivery": metrics.get("delivery"),
+                 "state": row["state"], "issues": sorted(row["issues"]),
+                 "retries": metrics.get("retries", 0), "samples": metrics.get("samples", []),
+                 "updated": row["sourceUpdatedAt"] if not row["issues"] else None,
+                 "comparison": reference.get("metrics", {}).get("comparison"),
+                 "referenceState": reference.get("state")}
+        print("FEED_METRIC " + json.dumps(event, separators=(",", ":")))
     if window:
         summary.extend(["", f"Preview · {window[0].isoformat()} / {window[1].isoformat()}"])
         for name, row in checks.items():

@@ -62,7 +62,7 @@ jobs:
           path: .maintenance/state.json
           key: maintenance-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: maintenance-v1-
-      - name: Observe production and Preview mirror
+      - name: Observe production feeds and public references
         id: health
         if: steps.window.outputs.artifact != ''
         env:
@@ -80,7 +80,7 @@ jobs:
         with:
           name: maintenance-status
           path: .maintenance/maintenance-status.json
-          retention-days: 2
+          retention-days: 4
           if-no-files-found: error
       - name: Mark UTC window complete
         uses: actions/upload-artifact@v4
