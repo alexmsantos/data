@@ -31,7 +31,14 @@ def coverage(artifacts, now):
 
 def main():
     try:
-        stamps, gaps, age = coverage(json.load(sys.stdin)["artifacts"], datetime.now(timezone.utc))
+        inventory = json.load(sys.stdin)
+        rows = inventory["artifacts"]
+        stamps, gaps, age = coverage(rows, datetime.now(timezone.utc))
+        # Filtered endpoint in an established monitor with two days of retention.
+        # Only an explicitly empty result proves that no reports remain.
+        if not stamps and (rows or type(inventory.get("total_count")) is not int
+                           or inventory["total_count"] != 0):
+            raise ValueError("Missing or ambiguous report inventory")
     except (KeyError, TypeError, ValueError, AttributeError):
         print("::error::Diagnóstico inconclusivo: inventário de artefactos inválido.")
         return 2
@@ -44,14 +51,17 @@ def main():
     if age is not None:
         lines.append(f"Última observação: {stamps[-1].isoformat()} (idade {age}).")
     if age is None:
-        lines.append("Diagnóstico inconclusivo: nenhum relatório válido no inventário.")
+        lines.append("Não há relatórios no inventário de dois dias do monitor ativo.")
     elif age > GAP + GRACE:
         lines.append("Falta uma observação recente após a tolerância de 10 minutos.")
-        if output := os.getenv("GITHUB_OUTPUT"):
-            with open(output, "a") as stream:
-                stream.write(f"latest_overdue={int(stamps[-1].timestamp())}\n")
     elif age > GAP:
         lines.append("Lacuna em curso superior a 60 minutos, dentro da tolerância de alerta.")
+    if (age is None or age > GAP + GRACE) and (output := os.getenv("GITHUB_OUTPUT")):
+        # A positive sentinel allows the first notification while retaining an
+        # older receipt when the last report of an ongoing outage expires.
+        latest = int(stamps[-1].timestamp()) if stamps else 1
+        with open(output, "a") as stream:
+            stream.write(f"latest_overdue={latest}\n")
     print("\n".join(lines))
     return 0
 

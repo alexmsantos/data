@@ -1,8 +1,12 @@
 name: Última Hora maintenance watchdog
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Fetch IPMA weather warnings']
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: '23 * * * *'
+    - cron: '39 * * * *'
 
 permissions:
   actions: read
@@ -10,18 +14,54 @@ permissions:
 
 jobs:
   heartbeat:
-    if: github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_ENABLE_SCHEDULE == 'true'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (vars.MAINTENANCE_ENABLE_SCHEDULE == 'true' &&
+          (github.event_name == 'schedule' ||
+            (github.event_name == 'workflow_run' &&
+              github.event.workflow_run.event == 'repository_dispatch' &&
+              github.event.workflow_run.head_repository.full_name == github.repository))))
     concurrency:
       group: ultimahora-maintenance-watchdog
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
+      - name: Admit one watchdog observation per UTC hour
+        id: window
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IPMA_CREATED_AT: ${{ github.event.workflow_run.created_at }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          slot=$((now / 3600 * 3600))
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            source=$(date -u -d "$IPMA_CREATED_AT" +%s)
+            if (( source < slot || source > now )); then
+              echo "IPMA run outside this UTC hour."
+              exit 0
+            fi
+          elif [[ "$GITHUB_EVENT_NAME" == schedule ]] && (( now < slot + 1500 )); then
+            echo "Delayed fallback before this hour's IPMA dispatch."
+            exit 0
+          fi
+          name="maintenance-watchdog-window-$(date -u -d "@$slot" +%Y%m%dT%H00Z)"
+          existing=$(gh api --method GET "/repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name="$name" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | length')
+          if [[ "$existing" != 0 ]]; then
+            echo "Watchdog already observed for $name."
+            exit 0
+          fi
+          echo "artifact=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.window.outputs.artifact != ''
         with:
           persist-credentials: false
       - name: Measure coverage from published observations
         id: coverage
+        if: steps.window.outputs.artifact != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -31,11 +71,21 @@ jobs:
             echo "Diagnóstico inconclusivo: API de artefactos indisponível." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          python3 scripts/maintenance_watchdog.py <<< "$artifacts" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/maintenance_watchdog.py <<< "$artifacts" | tee "$RUNNER_TEMP/coverage.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/coverage.md"
+          echo "measured=true" >> "$GITHUB_OUTPUT"
+      - name: Record a completed coverage check
+        if: steps.coverage.outputs.measured == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.window.outputs.artifact }}
+          path: ${{ runner.temp }}/coverage.md
+          retention-days: 5
+          if-no-files-found: error
 
       - name: Check whether this interruption has already been reported
         id: incident
-        if: steps.coverage.outputs.latest_overdue != ''
+        if: always() && !cancelled() && steps.coverage.outputs.latest_overdue != ''
         env:
           GH_TOKEN: ${{ github.token }}
           LATEST_OBSERVATION: ${{ steps.coverage.outputs.latest_overdue }}
@@ -54,16 +104,16 @@ jobs:
           echo "new_incident=true" >> "$GITHUB_OUTPUT"
       - name: Record incident before notifying
         id: receipt
-        if: steps.incident.outputs.new_incident == 'true'
+        if: always() && !cancelled() && steps.incident.outputs.new_incident == 'true'
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: maintenance-watchdog-alert
           path: ${{ runner.temp }}/maintenance-watchdog-alert
-          retention-days: 3
+          retention-days: 30
           if-no-files-found: error
       - name: Notify once for this interruption
-        if: steps.receipt.outcome == 'success'
+        if: always() && !cancelled() && steps.receipt.outcome == 'success'
         run: |
           echo "::error::No recent maintenance observation after the grace period."
           exit 1
