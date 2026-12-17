@@ -1,29 +1,25 @@
-const { publisherTime } = require('./scripts/news-time.cjs');
+const { parsePublication } = require('./scripts/news-time.cjs');
 const rp = require('request-promise');
 const fs = require('fs');
 const cheerio = require('cheerio');
-const url = 'https://eco.sapo.pt/ultimas/';
+const url = 'https://eco.sapo.pt/feed/';
 
 rp(url)
-  .then(function(html){
-    const $ = cheerio.load(html);
-
+  .then(function(xml){
+    const $ = cheerio.load(xml, { xml: true });
     const articles = [];
-    $('.card__info > a > h3.card__title').slice(0, 12).each((i, title) => {
-      const articleUrl = $('.card__info > a').eq(i).attr('href');
-      const published = $('.meta__time > time').eq(i).attr('datetime');
-      const timestamp = publisherTime(published);
-      if (articleUrl && Number.isFinite(timestamp)) {
-        articles.push($(title).text(), articleUrl, new Date(timestamp).toISOString());
+    $('channel > item').slice(0, 12).each((_, node) => {
+      const item = $(node);
+      const title = item.children('title').text().trim();
+      const articleUrl = item.children('link').text().trim();
+      const timestamp = parsePublication(item.children('pubDate').text());
+      if (title && articleUrl && Number.isFinite(timestamp)) {
+        articles.push(title, articleUrl, new Date(timestamp).toISOString());
       }
     });
-    if (!articles.length) throw new Error('ECO: nenhuma data válida');
+    if (!articles.length) throw new Error('ECO: nenhuma notícia válida');
 
-    const jsonString = JSON.stringify(Object.assign({}, articles))
-    fs.writeFile('eco.json', jsonString, function(err){
-      console.log('File successfully written! - Check your project directory for the eco.json file');
-    });
-
+    fs.writeFileSync('eco.json', JSON.stringify(Object.assign({}, articles)));
   })
   .catch(function(err){
     console.error(err.message);
