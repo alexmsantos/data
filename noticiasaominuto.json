@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Economia",
+   "title": "Not&#xed;cias ao Minuto - Mundo",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/mundo/3101050/1406-criancas-reunificadas-com-familias-em-mocambique-ate-setembro#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "1.406 crianças reunificadas com famílias em Moçambique até setembro",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/mundo/3101050/1406-criancas-reunificadas-com-familias-em-mocambique-ate-setembro#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1797488810000,
+         "created": 1797488810000,
+         "category": "Mundo",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b2380b899c06.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/economia/3101049/conflito-no-medio-oriente-levou-consumo-mundial-de-carvao-a-novo-recorde#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Conflito no Médio Oriente levou consumo mundial de carvão a novo recorde",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_65b66d7ab247f.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3100337/roger-schmidt-volta-ao-benfica-do-selvagem-as-batalhas-com-amorim#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Roger Schmidt 'volta' ao Benfica. Do \"selvagem\" às \"batalhas\" com Amorim",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3100337/roger-schmidt-volta-ao-benfica-do-selvagem-as-batalhas-com-amorim#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1797403624000,
-         "created": 1797403624000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b2230407e4b7.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyMDQ4LCJjcm9wSGVpZ2h0IjoxMTUyLCJjcm9wWCI6MzAyLCJjcm9wWSI6MTh9fQ==",
                "type": "image/jpeg",
                "length": "0"
             }
