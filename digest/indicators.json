@@ -9,8 +9,7 @@
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=24&unit=RCH_A&coicop18=TOTAL",
       "latest": {
         "period": "2026-11",
-        "value": 3.4,
-        "status": "e"
+        "value": 3.4
       },
       "previous": {
         "period": "2026-10",
@@ -111,16 +110,15 @@
         },
         {
           "period": "2026-11",
-          "value": 3.4,
-          "status": "e"
+          "value": 3.4
         }
       ],
       "comparison": {
         "geo": "EU27_2020",
         "label": "União Europeia (UE-27)",
         "latest": {
-          "period": "2026-10",
-          "value": 4.0
+          "period": "2026-11",
+          "value": 3.7
         },
         "history": [
           {
@@ -214,16 +212,20 @@
           {
             "period": "2026-10",
             "value": 4.0
+          },
+          {
+            "period": "2026-11",
+            "value": 3.7
           }
         ],
-        "common_period": "2026-10",
+        "common_period": "2026-11",
         "portugal": {
-          "period": "2026-10",
-          "value": 3.9
+          "period": "2026-11",
+          "value": 3.4
         },
         "eu": {
-          "period": "2026-10",
-          "value": 4.0
+          "period": "2026-11",
+          "value": 3.7
         }
       },
       "category": "economy",
@@ -244,10 +246,6 @@
         "value": 5.5
       },
       "history": [
-        {
-          "period": "2024-11",
-          "value": 6.6
-        },
         {
           "period": "2024-12",
           "value": 6.5
@@ -349,10 +347,6 @@
           "value": 6.2
         },
         "history": [
-          {
-            "period": "2024-11",
-            "value": 5.9
-          },
           {
             "period": "2024-12",
             "value": 5.9
@@ -1300,12 +1294,12 @@
       "dataset": "prc_hicp_minr",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&geo=PT&geo=EU27_2020&lastTimePeriod=24&unit=RCH_A&coicop18=CP041",
       "latest": {
-        "period": "2026-10",
-        "value": 5.1
+        "period": "2026-11",
+        "value": 5.2
       },
       "previous": {
-        "period": "2026-09",
-        "value": 5.2
+        "period": "2026-10",
+        "value": 5.1
       },
       "history": [
         {
@@ -1399,14 +1393,18 @@
         {
           "period": "2026-10",
           "value": 5.1
+        },
+        {
+          "period": "2026-11",
+          "value": 5.2
         }
       ],
       "comparison": {
         "geo": "EU27_2020",
         "label": "União Europeia (UE-27)",
         "latest": {
-          "period": "2026-10",
-          "value": 2.9
+          "period": "2026-11",
+          "value": 2.8
         },
         "history": [
           {
@@ -1500,16 +1498,20 @@
           {
             "period": "2026-10",
             "value": 2.9
+          },
+          {
+            "period": "2026-11",
+            "value": 2.8
           }
         ],
-        "common_period": "2026-10",
+        "common_period": "2026-11",
         "portugal": {
-          "period": "2026-10",
-          "value": 5.1
+          "period": "2026-11",
+          "value": 5.2
         },
         "eu": {
-          "period": "2026-10",
-          "value": 2.9
+          "period": "2026-11",
+          "value": 2.8
         }
       },
       "category": "housing",
@@ -2048,10 +2050,6 @@
       },
       "history": [
         {
-          "period": "2024-11",
-          "value": 21.0
-        },
-        {
           "period": "2024-12",
           "value": 20.5
         },
@@ -2152,10 +2150,6 @@
           "value": 15.9
         },
         "history": [
-          {
-            "period": "2024-11",
-            "value": 14.9
-          },
           {
             "period": "2024-12",
             "value": 14.7
