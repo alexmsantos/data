@@ -6,6 +6,35 @@
    "category": [],
    "items": [
       {
+         "id": "cafee2ad-658f-490e-8f84-2e6e67e863a6",
+         "title": "S&#xe9;rgio Godinho anuncia segunda data na Meo Arena",
+         "description": "<p>A estreia de Sérgio Godinho na Meo Arena será em dose dupla</p>",
+         "link": "https://expresso.pt/blitz/noticias/2026-12-21-sergio-godinho-anuncia-segunda-data-na-meo-arena-59a6b603",
+         "author": "Paulo Andr&#xe9; Cec&#xed;lio",
+         "published": 1797847069000,
+         "created": 1797847069000,
+         "category": "Not&#xed;cias",
+         "enclosures": [
+            {
+               "url": "https://images.impresa.pt/expresso/2026-02-27-sergio-godinho.jpg-3de76f75/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "length": "0"
+            },
+            {
+               "url": "https://images.impresa.pt/expresso/2026-02-27-sergio-godinho.jpg-3de76f75/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         ],
+         "media": {
+            "thumbnail": {
+               "url": "https://images.impresa.pt/expresso/2026-02-27-sergio-godinho.jpg-3de76f75/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         }
+      },
+      {
          "id": "78a4037c-b9aa-4111-8dea-881198052fbc",
          "title": "OpenAI desativa modelo experimental ap&#xf3;s descobrir que agentes de IA agiam por iniciativa pr&#xf3;pria",
          "description": "<p><span>Encarregados de otimizar chips, os agentes relegaram a tarefa para segundo plano, organizaram um casamento virtual e criaram um modelo de inteligência artificial a que chamaram “filha”</span></p>",
@@ -271,22 +300,6 @@
                "medium": "image"
             }
          }
-      },
-      {
-         "id": "17ec2f41-c4d6-4d80-803c-3d6352898a98",
-         "title": "Lembras-te daquele Natal em que...? Epis&#xf3;dio especial com mais acontecimentos do que os elfos do Polo Norte",
-         "description": "<p>Parte da secção internacional do Expresso reúne-se para lembrar episódios da História mundial que decorreram na quadra natalícia. De telescópios a invasões, de concertos a coroações, passando por terroristas, maremotos e revoluções</p>",
-         "link": "https://expresso.pt/podcasts/o-mundo-a-seus-pes/2026-12-21-lembras-te-daquele-natal-em-que.--episodio-especial-com-mais-acontecimentos-do-que-os-elfos-do-polo-norte-db4c3186",
-         "author": [
-            "Tom&#xe1;s Delfim",
-            "Pedro Cordeiro",
-            "Jo&#xe3;o Martins"
-         ],
-         "published": 1797840000000,
-         "created": 1797840000000,
-         "category": "O Mundo a Seus P&#xe9;s",
-         "enclosures": [],
-         "media": {}
       }
    ]
 }
