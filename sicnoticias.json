@@ -188,8 +188,25 @@
          "published": 1797843600000,
          "created": 1797843600000,
          "category": "O Mundo a seus P&#xe9;s",
-         "enclosures": [],
-         "media": {}
+         "enclosures": [
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-12-04-podcast--masp-2025--3x2-copy.jpg-b0ee8692/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "length": "0"
+            },
+            {
+               "url": "https://images.impresa.pt/sicnot/2026-12-04-podcast--masp-2025--3x2-copy.jpg-b0ee8692/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         ],
+         "media": {
+            "thumbnail": {
+               "url": "https://images.impresa.pt/sicnot/2026-12-04-podcast--masp-2025--3x2-copy.jpg-b0ee8692/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         }
       },
       {
          "id": "19ccd888-5a01-4d0a-9dc3-c9b5a73383a1",
