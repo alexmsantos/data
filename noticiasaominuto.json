@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Pa&#xed;s",
+   "title": "Not&#xed;cias ao Minuto - Mundo",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/mundo/3104441/pelo-menos-17-mortos-em-ataques-russos-contra-a-ucrania#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Pelo menos 17 mortos em ataques russos contra a Ucrânia",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/mundo/3104441/pelo-menos-17-mortos-em-ataques-russos-contra-a-ucrania#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1798040506000,
+         "created": 1798040506000,
+         "category": "Mundo",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b2bebcda6aa6.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/pais/3103832/boia-de-leixoes-regista-maximo-historico-de-ondulacao-com-11-61-metros#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "Boia de Leixões regista máximo histórico de ondulação com 11,61 metros",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_6b2a2bf7f25d1.webp?crop_params=eyJwb3J0cmFpdCI6eyJjcm9wV2lkdGgiOjk2MCwiY3JvcEhlaWdodCI6MTcwNywiY3JvcFgiOjk1MiwiY3JvcFkiOjB9fQ==",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/desporto/3103527/evra-arrasa-bruno-fernandes-e-culpa-o-pela-saida-de-cr7-da-selecao#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Evra arrasa Bruno Fernandes e culpa-o pela saída de CR7 da seleção",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/desporto/3103527/evra-arrasa-bruno-fernandes-e-culpa-o-pela-saida-de-cr7-da-selecao#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1797925799000,
-         "created": 1797925799000,
-         "category": "Desporto",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_6b2a214ee737b.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyNDc4LCJjcm9wSGVpZ2h0IjoxMzk0LCJjcm9wWCI6NDksImNyb3BZIjo0Nn19",
                "type": "image/jpeg",
                "length": "0"
             }
