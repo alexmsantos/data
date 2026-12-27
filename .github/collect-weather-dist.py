@@ -1,14 +1,16 @@
 """Collect and merge the Open-Meteo feed used by Última Hora."""
 
 import argparse
-from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException
+import errno
 import json
 import math
 import os
 from pathlib import Path
+import signal
 import socket
 import ssl
 import sys
@@ -173,6 +175,10 @@ def failure_result(error):
     return "connection_error"
 
 
+def request_timeout(signum, frame):
+    raise TimeoutError
+
+
 def download(places, deadline, attempt):
     api_key = os.environ.get("OPEN_METEO_API_KEY")
     host = "customer-api.open-meteo.com" if api_key else "api.open-meteo.com"
@@ -191,8 +197,16 @@ def download(places, deadline, attempt):
         raise TimeoutError
     started = time.monotonic()
     try:
-        with urlopen(f"https://{host}/v1/forecast?{urlencode(params)}", timeout=min(8, remaining)) as response:
-            raw = json.load(response)
+        # Socket timeouts alone reset on each read. Bound the whole request
+        # on the Linux runner, including DNS, TLS and slow response bodies.
+        previous = signal.signal(signal.SIGALRM, request_timeout)
+        signal.setitimer(signal.ITIMER_REAL, min(8, remaining))
+        try:
+            with urlopen(f"https://{host}/v1/forecast?{urlencode(params)}", timeout=min(8, remaining)) as response:
+                raw = json.load(response)
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
     except (OSError, ValueError, HTTPException) as error:
         print(f"Open-Meteo {attempt}: {failure_result(error)}; "
               f"{time.monotonic() - started:.2f}s; 0/{len(places)} valid", file=sys.stderr)
@@ -211,57 +225,81 @@ def download(places, deadline, attempt):
     return updates
 
 
-def collect():
-    deadline = time.monotonic() + 35
-    updates = {}
-    rejected = False
-    for attempt in range(2):
-        try:
-            updates = download(LOCATIONS, deadline, f"batch attempt {attempt + 1}/2")
-            break
-        except HTTPError as error:
-            if error.code == 400:
-                rejected = True
-                break
-            if error.code < 500:
-                return updates
-        except (URLError, TimeoutError, ValueError):
-            pass
-        except (OSError, HTTPException):
-            # These failures previously terminated collection immediately.
-            return updates
-        if attempt == 1:
-            return updates
-        time.sleep(1)
+def retry_after(error):
+    value = (error.headers or {}).get("Retry-After", "").strip()
+    if value.isascii() and value.isdigit():
+        return float(value)
+    try:
+        return max(0, (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        return 0
 
-    # A partial response or rejected input is recoverable. Avoid fanning out
-    # requests when the upstream service is unavailable or rate-limiting.
-    if not updates and not rejected:
-        return updates
 
-    regions = defaultdict(list)
-    for place in LOCATIONS:
-        if place.id not in updates:
-            regions[place.time_zone].append(place)
-
-    def recover(places):
+def isolate_rejection(places, updates, deadline, attempt):
+    # Never repeat a rejected query. Probe disjoint small groups, then only
+    # individual members of rejected groups, within three calls per location.
+    if len(places) < 2 or attempt >= 3:
+        return True
+    size = min(5, (len(places) + 1) // 2) if attempt == 1 else 1
+    groups = [places[i:i + size] for i in range(0, len(places), size)]
+    rejected = []
+    for group in groups:
         if deadline - time.monotonic() < 1:
             return False
         try:
-            updates.update(download(places, deadline, f"recovery ({places[0].time_zone})"))
+            updates.update(download(group, deadline, f"isolation {attempt + 1}/3"))
         except HTTPError as error:
             if error.code != 400:
                 return False
-            if len(places) > 1:
-                middle = len(places) // 2
-                return recover(places[:middle]) and recover(places[middle:])
+            rejected.append(group)
         except (OSError, ValueError, HTTPException):
             return False
-        return True
+    # A universal rejection suggests invalid shared parameters.
+    if len(rejected) < len(groups):
+        for group in rejected:
+            if not isolate_rejection(group, updates, deadline, attempt + 1):
+                return False
+    return True
 
-    for places in regions.values():
-        if not recover(places):
+
+def collect():
+    # Three 8s requests plus 10s and 20s backoff, inside the workflow's 60s cap.
+    deadline = time.monotonic() + 55
+    updates = {}
+    pending = LOCATIONS
+    for attempt, delay in enumerate((10, 20, None), 1):
+        try:
+            updates.update(download(pending, deadline, f"batch attempt {attempt}/3"))
+            pending = [place for place in pending if place.id not in updates]
+            if not pending:
+                break
+        except HTTPError as error:
+            if error.code == 400:
+                isolate_rejection(pending, updates, deadline, attempt)
+                break
+            if error.code not in (408, 429) and not 500 <= error.code < 600:
+                break
+            if delay is not None:
+                delay = max(delay, retry_after(error))
+        except (OSError, ValueError, HTTPException) as error:
+            reason = error.reason if isinstance(error, URLError) else error
+            if isinstance(reason, socket.gaierror):
+                transient = reason.errno == socket.EAI_AGAIN
+            else:
+                transient = (isinstance(reason, (TimeoutError, ConnectionError, ssl.SSLEOFError,
+                                                 ValueError, HTTPException))
+                             or getattr(reason, "errno", None) in
+                             (errno.ENETDOWN, errno.ENETUNREACH, errno.EHOSTUNREACH))
+            if not transient or isinstance(reason, ssl.SSLCertVerificationError):
+                break
+
+        if delay is None:
             break
+        if time.monotonic() + delay + 1 > deadline:
+            print("Open-Meteo: retry exceeds collection deadline", file=sys.stderr)
+            break
+        print(f"Open-Meteo: retrying {len(pending)} locations in {delay:g}s", file=sys.stderr)
+        time.sleep(delay)
     return updates
 
 

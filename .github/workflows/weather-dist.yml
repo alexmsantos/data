@@ -56,7 +56,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         env:
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
-        run: timeout 42s python3 .github/collect-weather-dist.py collect "$RUNNER_TEMP/weather-dist-updates.json"
+        run: timeout 60s python3 .github/collect-weather-dist.py collect "$RUNNER_TEMP/weather-dist-updates.json"
       - name: Publish weather-dist.json
         if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.due == 'true'
         shell: bash
