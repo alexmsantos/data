@@ -6,6 +6,35 @@
    "category": [],
    "items": [
       {
+         "id": "a9fcc2f2-ea5f-4e94-9bda-7bc920c6998d",
+         "title": "Todos os concertos marcados para 2027 em Portugal",
+         "description": "<p>Tudo o que precisa de saber sobre os concertos e festivais marcados para os próximos meses: uma agenda sempre em atualização</p>",
+         "link": "https://expresso.pt/blitz/agenda/2026-12-28-todos-os-concertos-marcados-para-2027-em-portugal-53436cea",
+         "author": "BLITZ",
+         "published": 1798447500000,
+         "created": 1798447500000,
+         "category": "Agenda",
+         "enclosures": [
+            {
+               "url": "https://images.impresa.pt/expresso/2026-06-21-_rc05204ritacarmo.jpg-f786033f/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "length": "0"
+            },
+            {
+               "url": "https://images.impresa.pt/expresso/2026-06-21-_rc05204ritacarmo.jpg-f786033f/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         ],
+         "media": {
+            "thumbnail": {
+               "url": "https://images.impresa.pt/expresso/2026-06-21-_rc05204ritacarmo.jpg-f786033f/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         }
+      },
+      {
          "id": "28c6e114-2a51-47f5-a3b5-e725886bf306",
          "title": "Os 20 melhores &#xe1;lbuns portugueses de 2026 para os leitores da BLITZ",
          "description": "<p>Depois de uma votação renhida, as ‘urnas’ fecharam e os resultados foram apurados. Para os leitores da BLITZ, esta foi a melhor música feita em Portugal este ano: 20 discos que fizeram história em 2026</p>",
@@ -255,35 +284,6 @@
          "category": "Opini&#xe3;o",
          "enclosures": [],
          "media": {}
-      },
-      {
-         "id": "a3d60bd9-54c5-4f63-a023-6efa6eb48f48",
-         "title": "&#x201c;As pessoas t&#xea;m as paredes negras&#x201d;: mais de um ter&#xe7;o dos portugueses vive em casas com infiltra&#xe7;&#xf5;es, humidade ou sinais de apodrecimento",
-         "description": "<p><span>Quase dois terços das casas em Portugal foram construídas antes de o país adotar, em 1990, as primeiras regras de desempenho térmico dos edifícios. Entre os imóveis com certificado energético, cerca de três em cada quatro ficam aquém dos padrões de conforto atuais</span></p>",
-         "link": "https://expresso.pt/sociedade/2026-12-28-as-pessoas-tem-as-paredes-negras-mais-de-um-terco-dos-portugueses-vive-em-casas-com-infiltracoes-humidade-ou-sinais-de-apodrecimento-2e94b213",
-         "author": "Andr&#xe9; Manuel Correia",
-         "published": 1798441200000,
-         "created": 1798441200000,
-         "category": "Sociedade",
-         "enclosures": [
-            {
-               "url": "https://images.impresa.pt/expresso/2024-03-15-casas-pobreza-habitacional-74820812/1.91x1/mw-1200?outputFormat=jpeg",
-               "type": "image/jpeg",
-               "length": "0"
-            },
-            {
-               "url": "https://images.impresa.pt/expresso/2024-03-15-casas-pobreza-habitacional-74820812/1.91x1/mw-1200?outputFormat=jpeg",
-               "type": "image/jpeg",
-               "medium": "image"
-            }
-         ],
-         "media": {
-            "thumbnail": {
-               "url": "https://images.impresa.pt/expresso/2024-03-15-casas-pobreza-habitacional-74820812/1.91x1/mw-1200?outputFormat=jpeg",
-               "type": "image/jpeg",
-               "medium": "image"
-            }
-         }
       }
    ]
 }
