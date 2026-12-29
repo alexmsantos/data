@@ -1,10 +1,31 @@
 {
-   "title": "Not&#xed;cias ao Minuto - Mundo",
+   "title": "Not&#xed;cias ao Minuto - Tech",
    "description": "Portugal e o Mundo ao minuto",
    "link": "https://www.noticiasaominuto.com/ultima-hora",
    "image": "",
    "category": [],
    "items": [
+      {
+         "id": "https://www.noticiasaominuto.com/tech/3106436/google-sofreu-ciberataque-entre-24-e-25-de-dezembro#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "title": "Google sofreu ciberataque no Natal. Dados dos clientes não comprometidos",
+         "description": "",
+         "link": "https://www.noticiasaominuto.com/tech/3106436/google-sofreu-ciberataque-entre-24-e-25-de-dezembro#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
+         "author": {
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
+         },
+         "published": 1798568952000,
+         "created": 1798568952000,
+         "category": "Tech",
+         "content": "",
+         "enclosures": [
+            {
+               "url": "https://media-manager.noticiasaominuto.com/640/naom_5c73b41644839.webp",
+               "type": "image/jpeg",
+               "length": "0"
+            }
+         ],
+         "media": {}
+      },
       {
          "id": "https://www.noticiasaominuto.com/mundo/3106437/pr-cabo-verdiano-apela-a-serenidade-apos-abertura-de-investigacao-ao-pm#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
          "title": "PR cabo-verdiano apela à serenidade após abertura de investigação ao PM",
@@ -10268,27 +10289,6 @@
          "enclosures": [
             {
                "url": "https://media-manager.noticiasaominuto.com/640/naom_5b5515363b2c5.webp",
-               "type": "image/jpeg",
-               "length": "0"
-            }
-         ],
-         "media": {}
-      },
-      {
-         "id": "https://www.noticiasaominuto.com/tech/3105620/os-crimes-mais-mediaticos-de-portugal-chegaram-a-netflix#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "title": "Os crimes mais mediáticos de Portugal chegaram à Netflix",
-         "description": "",
-         "link": "https://www.noticiasaominuto.com/tech/3105620/os-crimes-mais-mediaticos-de-portugal-chegaram-a-netflix#utm_source=rss-ultima-hora&utm_medium=rss&utm_campaign=rssfeed",
-         "author": {
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/"
-         },
-         "published": 1798453675000,
-         "created": 1798453675000,
-         "category": "Tech",
-         "content": "",
-         "enclosures": [
-            {
-               "url": "https://media-manager.noticiasaominuto.com/640/naom_5df12f74e8dc0.webp?crop_params=eyJsYW5kc2NhcGUiOnsiY3JvcFdpZHRoIjoyMDQ4LCJjcm9wSGVpZ2h0IjoxMTUyLCJjcm9wWCI6MzM1LCJjcm9wWSI6MjQxfSwicG9ydHJhaXQiOnsiY3JvcFdpZHRoIjo3NjgsImNyb3BIZWlnaHQiOjEzNjUsImNyb3BYIjoxMTI0LCJjcm9wWSI6MTl9fQ==",
                "type": "image/jpeg",
                "length": "0"
             }
