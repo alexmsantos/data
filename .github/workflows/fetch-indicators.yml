@@ -34,9 +34,11 @@ jobs:
             echo "::error::Invalid indicator date."
             exit 1
           fi
+          # Include successes from the old 07:25 window on the transition day.
+          # The exact operational date in the run title separates adjacent days.
           previous=$(timeout 10s gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-indicators.yml/runs" \
             -f branch=main -f event=repository_dispatch -f status=success \
-            -f created=">=${INDICATORS_DAY}T07:24:00Z" -F per_page=100 \
+            -f created=">=${INDICATORS_DAY}T00:00:00Z" -F per_page=100 \
             --jq ".workflow_runs[] | select(.display_title == \"Indicadores $INDICATORS_DAY\") | .id")
           if [[ -z "$previous" ]]; then
             echo "due=true" >> "$GITHUB_OUTPUT"

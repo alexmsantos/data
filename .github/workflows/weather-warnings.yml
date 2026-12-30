@@ -110,9 +110,9 @@ jobs:
             exit 1
           fi
 
-          # A daily window starts at 07:25 UTC. Later sends can repair a failed
+          # A daily window starts at 12:25 UTC. Later sends can repair a failed
           # or missed dispatch, while replays from a previous window expire.
-          day_offset=$((7 * 3600 + 25 * 60))
+          day_offset=$((12 * 3600 + 25 * 60))
           day=$(date -u -d "@$((SLOT_START - day_offset))" +%F)
           current_day=$(date -u -d "@$((now + 60 - day_offset))" +%F)
           if [[ "$day" != "$current_day" ]]; then
@@ -120,8 +120,10 @@ jobs:
             exit 0
           fi
 
+          # Include successes from the old 07:25 window on the transition day.
+          # The exact operational date in the run title separates adjacent days.
           existing=$(timeout 10s gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-indicators.yml/runs" \
-            -f branch=main -f event=repository_dispatch -f created=">=${day}T07:24:00Z" -F per_page=100 \
+            -f branch=main -f event=repository_dispatch -f created=">=${day}T00:00:00Z" -F per_page=100 \
             --jq ".workflow_runs[] | select(.display_title == \"Indicadores $day\" and (.status != \"completed\" or .conclusion == \"success\")) | .id")
           if [[ -n "$existing" ]]; then
             echo "Indicators already dispatched for $day."
