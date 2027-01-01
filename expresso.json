@@ -14,8 +14,25 @@
          "published": 1798792452000,
          "created": 1798792452000,
          "category": "Fran&#xe7;a",
-         "enclosures": [],
-         "media": {}
+         "enclosures": [
+            {
+               "url": "https://images.impresa.pt/expresso/2027-01-01-bombeiros-geral-.jpg-40673440/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "length": "0"
+            },
+            {
+               "url": "https://images.impresa.pt/expresso/2027-01-01-bombeiros-geral-.jpg-40673440/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         ],
+         "media": {
+            "thumbnail": {
+               "url": "https://images.impresa.pt/expresso/2027-01-01-bombeiros-geral-.jpg-40673440/1.91x1/mw-1200?outputFormat=jpeg",
+               "type": "image/jpeg",
+               "medium": "image"
+            }
+         }
       },
       {
          "id": "7308fd3b-6149-4f91-a6ae-78c600f855d6",
